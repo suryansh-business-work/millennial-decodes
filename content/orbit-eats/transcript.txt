@@ -1,4 +1,6 @@
-This candidate got rejected from a system design interview, for saying one MySQL database could run an entire food delivery app. The next candidate said a single order needs six databases. And got the job. Let's see why. And stay for the last one, because it can guess your next craving.
+This candidate got rejected from a system design interview, for saying one MySQL database could run an entire food delivery app.
+
+The next candidate said a single order needs six databases. And got the job. Let's see why. And stay for the last one, because it can guess your next craving.
 
 It's late, you're hungry, and you open the app. To log in, you get a one-time code. That code is stored in Redis, which keeps data in memory instead of on disk, so it's extremely fast. Five minutes later, Redis deletes the code on its own. But memory is expensive, so you can't keep everything in there.
 

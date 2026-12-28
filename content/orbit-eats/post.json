@@ -62,7 +62,7 @@
       "title": "Garlic bread: a vector database"
     },
     {
-      "at": 118.4,
+      "at": 118.5,
       "title": "The real mistake"
     }
   ],
@@ -92,5 +92,42 @@
       "question": "Do I need a separate vector database for recommendations?",
       "answer": "Not always. Extensions such as pgvector add vector search to Postgres. A separate vector database starts to make sense when you have a very large number of items or searches."
     }
-  ]
+  ],
+  "hindi": {
+    "posterAtSeconds": 11.9,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "The interview"
+      },
+      {
+        "at": 21,
+        "title": "Logging in: Redis"
+      },
+      {
+        "at": 39.5,
+        "title": "Search: Elasticsearch"
+      },
+      {
+        "at": 57.1,
+        "title": "The menu: MongoDB"
+      },
+      {
+        "at": 72.6,
+        "title": "Payment: Postgres"
+      },
+      {
+        "at": 94.2,
+        "title": "The courier map: Cassandra"
+      },
+      {
+        "at": 113,
+        "title": "Garlic bread: a vector database"
+      },
+      {
+        "at": 130.7,
+        "title": "The real mistake"
+      }
+    ]
+  }
 }
