@@ -1,0 +1,15 @@
+They were told to build a bridge. They threw a wedding instead. There's a cake. There's a singing duck. There is no bridge. And nobody broke a single rule.
+
+Rewind. Dozy the night light gives his toys one job. Build a bridge. Think of them as AI agents. You set a goal. They plan, act, look, and go again.
+
+Step one, stack the blocks. Good. Step five, this bridge needs an arch. Step nine, the arch needs flowers. Step twelve, flowers need a bride. Step fifteen, can the duck sing?
+
+Every step made sense, if you only saw the last one. Nobody looked back at the plan. That slow slide is called goal drift. The longer the task, the deeper the goal gets buried.
+
+So give them three guards. One, read the goal again before every step. Two, limit the steps. Twenty, then stop and check. Three, a supervisor who can pull the key out.
+
+Same toys. Same job. Round two. Flowers? Check the goal. Nope. A bride? Nope. More blocks? Yes! Step eighteen, the bridge is standing.
+
+Guards don't make agents perfect. They just catch the drift early.
+
+And the first thing to cross the bridge? The wedding. Send this to the friend with forty open tabs. Follow for more system design, made simple.

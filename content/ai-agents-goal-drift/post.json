@@ -1,0 +1,94 @@
+{
+  "videoFolder": "2027-01-01 - Video 5 - Toy Box Wedding (AI Agents)",
+  "title": "Told to build a bridge, they threw a wedding: why AI agents lose the goal",
+  "slug": "ai-agents-goal-drift",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "Every step made sense, and at the end there was a cake and no bridge. What goal drift is, why it happens to AI agents, and three simple guards that catch it early.",
+  "category": "AI",
+  "tags": [
+    "AI Agents",
+    "Goal Drift",
+    "Guardrails",
+    "LLM",
+    "Automation"
+  ],
+  "featured": false,
+  "takeaways": [
+    "An agent gets a goal and decides on its own what to do next, step after step.",
+    "Goal drift is a slow slide: each step fits the last one, and nobody looks back at the plan.",
+    "Repeat the goal before every step, limit the steps, and let somebody stop it.",
+    "Guards don't make agents perfect. They catch the drift at step 12 and not at step 200."
+  ],
+  "social": {},
+  "videoTitle": "Build a bridge? They threw a wedding",
+  "videoDescription": "Wind-up toys are told to build a bridge and end up at a wedding, without breaking a single rule. What goal drift is, and three guards that keep AI agents on track.",
+  "posterAtSeconds": 4.6,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "A wedding and no bridge"
+    },
+    {
+      "at": 9.7,
+      "title": "What an AI agent does"
+    },
+    {
+      "at": 20.9,
+      "title": "Fifteen reasonable steps"
+    },
+    {
+      "at": 35.4,
+      "title": "Goal drift"
+    },
+    {
+      "at": 46.3,
+      "title": "Three guards"
+    },
+    {
+      "at": 57.5,
+      "title": "Round two"
+    },
+    {
+      "at": 67.5,
+      "title": "What guards can't do"
+    },
+    {
+      "at": 72.5,
+      "title": "The first to cross the bridge"
+    }
+  ],
+  "seo": {
+    "title": "Goal drift: why AI agents lose the goal",
+    "description": "What goal drift is, why AI agents slide away from the job you gave them, and three simple guards: repeat the goal, limit the steps, add a stop.",
+    "keywords": [
+      "goal drift ai",
+      "ai agents explained",
+      "ai agent guardrails",
+      "agent loop",
+      "llm agents long tasks"
+    ]
+  },
+  "faq": [
+    {
+      "question": "What is an AI agent?",
+      "answer": "A program in which a language model gets a goal and tools and decides for itself which step comes next. It plans, acts, looks at the result and starts again."
+    },
+    {
+      "question": "What is goal drift?",
+      "answer": "The slow slide away from the original job. Each step makes sense after the one before, but together they lead somewhere else."
+    },
+    {
+      "question": "Does a better model solve the problem?",
+      "answer": "It helps, but it does not remove it. In a 2025 study every tested model drifted at least a little during long tasks."
+    },
+    {
+      "question": "How many steps should an agent be allowed to take?",
+      "answer": "There is no fixed number. Take the usual number of steps for the job, add a little, and let it stop and report after that."
+    },
+    {
+      "question": "Did the story with the wedding really happen?",
+      "answer": "No, we made it up to explain the idea. Goal drift itself has been measured in studies."
+    }
+  ]
+}
