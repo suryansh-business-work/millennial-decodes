@@ -16,7 +16,8 @@ import ProfileLinks from './ProfileLinks.astro';
 import Reels from './Reels.astro';
 import ShareRow from './ShareRow.astro';
 import Watch from './Watch.astro';
-import { langName, langOf } from '@/lib/lang';
+import { LANGUAGES, langName, langOf } from '@/lib/lang';
+import { partOf } from '@/lib/tracks';
 const { post: p } = Astro.props as { post: PostView };
 const [s, related, n] = await Promise.all([getSettings(), relatedPosts(p), engagement([p.thread])]);
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Articles', url: '/blog' }, ...(p.categoryDoc ? [{ name: p.categoryDoc.name, url: `/category/${p.categoryDoc.slug}` }] : []), { name: p.title, url: p.url }];
@@ -36,7 +37,7 @@ const changed = p.publishedAt && p.updatedAt.getTime() - p.publishedAt.getTime()
       <div class="by">
         {p.authorDoc && <Face author={p.authorDoc} />}
         <div>{p.authorDoc && <a rel="author" href={`/author/${p.authorDoc.slug}`}>{p.authorDoc.name}</a>}
-          <div class="meta"><time datetime={p.publishedAt?.toISOString()}>{fmtDate(p.publishedAt) || 'Not published'}</time>{changed && <span>Updated <time datetime={p.updatedAt.toISOString()}>{fmtDate(p.updatedAt)}</time></span>}<span>{p.readingMinutes} min read</span><span>{main && langOf(main) !== langOf(p) ? `Article in ${langName(p)}, video in ${langName(main)}` : `In ${langName(p)}`}</span></div></div>
+          <div class="meta"><time datetime={p.publishedAt?.toISOString()}>{fmtDate(p.publishedAt) || 'Not published'}</time>{changed && <span>Updated <time datetime={p.updatedAt.toISOString()}>{fmtDate(p.updatedAt)}</time></span>}<span>{p.readingMinutes} min read</span><span>{main && main.tracks.length > 1 ? `Article in ${langName(p)}, video in ${main.tracks.map((t) => LANGUAGES[t.language]).join(' and ')}` : main && langOf(main) !== langOf(p) ? `Article in ${langName(p)}, video in ${langName(main)}` : `In ${langName(p)}`}</span></div></div>
       </div>
     </div></header>
     <div class="wrap read">
@@ -55,7 +56,7 @@ const changed = p.publishedAt && p.updatedAt.getTime() - p.publishedAt.getTime()
       </div>
       <aside class="side"><div class="stick">
         {showMain && <div class="screenside"><Player video={main} /><Engage thread={p.thread} url={p.url} title={p.title} n={n[p.thread]} /></div>}
-        <Watch social={p.social} />
+        {showMain && main.tracks.length > 1 ? main.tracks.map((t, i) => <div {...partOf(main, i)}><Watch social={i && Object.keys(t.social).length ? t.social : p.social} /></div>) : <Watch social={p.social} />}
         {p.toc.length > 1 && <nav class="toc" aria-label="In this article"><h2>In this article</h2><ol>{p.toc.map((t) => <li class={`l${t.level}`}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol></nav>}
       </div></aside>
     </div>

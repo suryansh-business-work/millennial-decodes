@@ -1,28 +1,42 @@
 ---
+import Upload from '@/components/admin/Upload.astro';
 import Admin from '@/layouts/Admin.astro';
 import { runAction } from '@/lib/actions';
 import { env } from '@/lib/env';
-import { LANGUAGES } from '@/lib/lang';
+import { LANGS, LANGUAGES, type Lang } from '@/lib/lang';
 import { fmtDuration } from '@/lib/util';
 const b = Astro.locals.adminBase;
 const v = (await runAction('get_video', { video: Astro.params.id }, { actor: 'panel', via: 'admin' }).catch(() => null)) as any;
 if (!v) return Astro.redirect(`${b}/videos`);
 const local = (u?: string) => u?.replace(env.siteUrl, '');
 const mmss = (n: number) => `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, '0')}`;
+const mainLang = v.language as Lang, free = LANGS.filter((l) => l !== mainLang && !v.otherLanguages.some((x: any) => x.language === l));
 const links = [['instagram', 'Instagram'], ['youtube', 'YouTube Short or video'], ['facebook', 'Facebook'], ['linkedin', 'LinkedIn']] as const;
 ---
 <Admin title={v.title}><div class="bar"><h1>Edit video <span class={`st ${v.state}`} style="vertical-align:middle">{v.state}</span></h1>{v.state === 'live' && <a class="btn" href={v.url} target="_blank" rel="noopener">View</a>}
   {v.state === 'draft' ? <button class="btn go" data-do="update_video" data-args={JSON.stringify({ video: v.id, status: 'published' })}>Publish</button> : <button class="btn" data-do="update_video" data-args={JSON.stringify({ video: v.id, status: 'draft' })}>Unpublish</button>}</div>
   <div class="editor"><form class="box" data-action="update_video"><input type="hidden" name="video" value={v.id} />
     <label class="f"><span>Title</span><span class="hint">Shown under the reel and on the video page.</span><input name="title" required maxlength="200" value={v.title} data-count="20-60" /></label><label class="f"><span>Description</span><span class="hint">One or two sentences about what people learn. Search engines read it too.</span><textarea name="description" maxlength="2000" data-count="70-160">{v.description}</textarea></label>
-    <label class="f"><span>Language spoken in the video</span><span class="hint">What people hear in the video. It is shown next to it.</span><select name="language">{Object.entries(LANGUAGES).map(([k, n]) => <option value={k} selected={k === (v.language ?? 'en')}>{n}</option>)}</select></label>
+    <label class="f"><span>Language spoken in this video</span><span class="hint">What people hear in the main file. Add the same video in another language under Languages.</span><select name="language">{Object.entries(LANGUAGES).map(([k, n]) => <option value={k} selected={k === (v.language ?? 'en')}>{n}</option>)}</select></label>
     <label class="check"><input type="checkbox" name="endCard" checked={v.endCard} />Show the outro when the video ends</label><p class="hint under">"Millennial Decoded", "Subscribe to us" and your four social links. Switch it off if the file itself already ends with the outro.</p>
     <h2 class="mini">Where else is it?</h2><p class="hint" style="margin-bottom:.8rem">Paste the link of the same video on each platform. Buttons appear next to the video.</p>
     {links.map(([k, n]) => <label class="f"><span>{n}</span><input name={`social.${k}`} type="url" value={v.social[k]} /></label>)}
     <label class="f"><span>Chapters</span><span class="hint">One per line, start time first, like on YouTube. They show as marks on the player and as a list.</span><textarea name="chapters" data-t="chapters" rows="7" placeholder={'0:00 The question\n0:18 Logging in'}>{v.chapters.map((c: any) => `${mmss(c.at)} ${c.title}`).join('\n')}</textarea></label>
     <label class="f"><span>Transcript</span><span class="hint">Helps search engines and people who watch without sound.</span><textarea name="transcript" rows="10">{v.transcript}</textarea></label><label class="f"><span>Address</span><input name="slug" value={v.slug} /></label>
     <p class="error"></p><button class="btn go">Save</button></form>
-  <div>{v.media && <section class="box"><video src={local(v.media.url)} poster={local(v.media.poster)} controls preload="none" style="width:100%;max-height:60vh;border-radius:10px;background:#111"></video><p class="hint" style="margin:.6rem 0">{v.media.width} x {v.media.height}, {fmtDuration(v.media.duration)}<br />{v.media.webVersion === 'being made' ? 'The light copy for phones is being made right now.' : v.media.webVersion ? 'A light copy for phones is ready.' : 'The file is light enough for phones as it is.'}</p><button class="btn small" data-do="set_video_poster" data-args={JSON.stringify({ video: v.id })} data-ask="Take the thumbnail at which second?" data-ask-key="atSeconds">Change the thumbnail</button></section>}
+  <div>{v.media && <section class="box" id="languages"><h2>Languages</h2><p class="hint" style="margin-bottom:.8rem">Upload the same video in Hindi and in English. Visitors get a switch on the player and in the reels, and it goes on from the same moment.</p>
+      <p><b>{LANGUAGES[mainLang]}</b> <span class="hint">plays first, {fmtDuration(v.media.duration)}</span></p>
+      {v.otherLanguages.map((x: any) => { const name = LANGUAGES[x.language as Lang], args = { video: v.id, language: x.language }; return <details class="version" style="margin-top:.8rem"><summary><b>{name}</b> <span class="hint">{fmtDuration(x.duration)}{!x.transcript && ', no transcript yet'}</span></summary>
+        <video src={local(x.url)} poster={local(x.poster)} controls preload="none" aria-label={`${v.title}, ${name}`} style="width:100%;max-height:44vh;border-radius:10px;background:#111;margin:.6rem 0"></video>
+        <form data-action="set_video_version"><input type="hidden" name="video" value={v.id} /><input type="hidden" name="language" value={x.language} />
+          <label class="f"><span>Chapters in {name}</span><span class="hint">The same number of chapters as the main version makes the switch land on the exact moment.</span><textarea name="chapters" data-t="chapters" rows="5" placeholder={'0:00 The question\n0:18 Logging in'}>{x.chapters.map((c: any) => `${mmss(c.at)} ${c.title}`).join('\n')}</textarea></label>
+          <label class="f"><span>Transcript in {name}</span><textarea name="transcript" rows="6" lang={x.language}>{x.transcript}</textarea></label>
+          <label class="f"><span>Thumbnail from second</span><input name="posterAtSeconds" data-t="num" type="number" min="0" step="0.1" /></label>
+          <details><summary>Links of the {name} video</summary><p class="hint">Only when it has its own posts. Otherwise the links of the main version are shown.</p>{links.map(([k, n]) => <label class="f"><span>{n}</span><input name={`social.${k}`} type="url" value={x.social[k]} /></label>)}</details>
+          <p class="error"></p><div class="row"><button class="btn small go">Save {name}</button><button type="button" class="btn small" data-do="set_main_language" data-args={JSON.stringify(args)}>Play {name} first</button><button type="button" class="btn small bad" data-do="remove_video_version" data-args={JSON.stringify(args)} data-confirm={`Remove the ${name} version? The file stays in Media.`}>Remove</button></div></form></details>; })}
+      {free.length > 0 && <div style="margin-top:1rem"><Upload to="version" video={v.id} accept="video/mp4,video/quicktime,video/webm" text="Add another language" hint="Drop the file here, or click to choose"><label class="f"><span>Language of the new file</span><select>{(mainLang === 'en' ? free : [...free].sort((a) => (a === 'en' ? -1 : 1))).map((l) => <option value={l}>{LANGUAGES[l]}</option>)}</select></label></Upload></div>}
+    </section>}
+    {v.media && <section class="box"><video src={local(v.media.url)} poster={local(v.media.poster)} controls preload="none" style="width:100%;max-height:60vh;border-radius:10px;background:#111"></video><p class="hint" style="margin:.6rem 0">{v.media.width} x {v.media.height}, {fmtDuration(v.media.duration)}<br />{v.media.webVersion === 'being made' ? 'The light copy for phones is being made right now.' : v.media.webVersion ? 'A light copy for phones is ready.' : 'The file is light enough for phones as it is.'}</p><button class="btn small" data-do="set_video_poster" data-args={JSON.stringify({ video: v.id })} data-ask="Take the thumbnail at which second?" data-ask-key="atSeconds">Change the thumbnail</button></section>}
     <section class="box"><h2>Used in</h2>{v.posts.length ? <ul>{v.posts.map((p: any) => <li><a href={`${b}/posts/${p.id}`}>{p.title}</a></li>)}</ul> : <p class="hint">No post yet. Attach it from the post editor.</p>}</section>
     <section class="box"><button class="btn small bad" data-do="delete_video" data-args={JSON.stringify({ video: v.id })} data-confirm="Delete this video entry? The file stays in Media." data-then="/videos">Delete video entry</button></section></div></div>
 </Admin>

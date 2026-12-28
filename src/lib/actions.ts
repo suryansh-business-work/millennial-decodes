@@ -10,10 +10,10 @@ import { bytesOf, checkStore, fetchToTemp, ingest, ingestImage, removeFiles, set
 import { disconnectIntegration, saveIntegration, testIntegration } from './integrations';
 import { emailField, firstError } from './address';
 import { getKeys } from './keys';
-import { LANGS, langOf } from './lang';
+import { LANGS, LANGUAGES, langOf } from './lang';
 import { addByHand, listRuns, removeSubscriber, resendConfirm, sendAgain, sendPost, sendTest, sendWeekly, stats, tickAfterPublish } from './newsletter';
 import { SLACK_EVENTS, announce, createRooms, listChannels, sendExample, setAlerts, slackAlerts } from './slack';
-import type { Author, Category, Chapter, Comment, Media, Post, PostView, SlackEvent, Social, Tag, UploadTicket, Video } from './types';
+import type { Author, Category, Chapter, Comment, Media, Post, PostView, SlackEvent, Social, Tag, UploadTicket, Video, Version } from './types';
 import { dropThread, moveThread, threadPage } from './community';
 import { MODELS, askAi, moderate, modelInUse, why } from './moderate';
 import { threadOf } from './content';
@@ -279,12 +279,13 @@ const outPost = async (p: Post, full = false) => postOut((await hydrate([p]))[0]
 const outVideo = async (v: Video) => {
   const [x] = await hydrateVideos([v]);
   return { id: v._id, slug: v.slug, url: abs(x!.url), title: v.title, description: v.description, state: state(v), publishedAt: v.publishedAt, social: v.social, language: langOf(v), endCard: v.endCard !== false,
+    otherLanguages: x!.tracks.slice(1).map((t) => ({ language: t.language, mediaId: t.media._id, url: abs(t.media.url), poster: abs(t.poster), duration: t.media.duration, width: t.media.width, height: t.media.height, chapters: t.chapters, transcript: t.transcript, social: t.social })),
     chapters: v.chapters ?? [], transcript: v.transcript, media: x!.media && { mediaId: x!.media._id, url: abs(x!.media.url), poster: abs(x!.poster), webVersion: x!.media.webUrl === undefined ? 'being made' : abs(x!.media.webUrl), preview: abs(x!.media.previewUrl), duration: x!.media.duration, width: x!.media.width, height: x!.media.height } };
 };
 
 /* ------------------------------------------------------------------ overview */
 
-define('get_overview', 'Site overview', 'Counts, the latest posts, drafts, scheduled posts, and posts still missing social links. Call this first.', {}, async () => {
+define('get_overview', 'Site overview', 'Counts, the latest posts, drafts, scheduled posts, posts still missing social links, and videos that exist in one language only. Call this first.', {}, async () => {
   const posts = await col.posts();
   const now = new Date();
   const recent = async (f: Filter<Post>) => (await posts.find(f).sort({ updatedAt: -1 }).limit(8).toArray()).map((p) => ({ id: p._id, slug: p.slug, title: p.title, state: state(p), publishedAt: p.publishedAt, updatedAt: p.updatedAt }));
@@ -299,6 +300,7 @@ define('get_overview', 'Site overview', 'Counts, the latest posts, drafts, sched
     recentlyUpdated: await recent({ status: { $ne: 'trash' } }), drafts: await recent({ status: 'draft' }), scheduled: await recent({ status: 'published', publishedAt: { $gt: now } }),
     missingSocialLinks: (await posts.find({ status: 'published', $or: (['instagram', 'facebook', 'linkedin', 'youtube'] as const).map((k) => ({ [`social.${k}`]: { $exists: false } })) } as Filter<Post>).sort({ publishedAt: -1 }).limit(10).toArray())
       .map((p) => ({ id: p._id, slug: p.slug, title: p.title, missing: (['instagram', 'facebook', 'linkedin', 'youtube'] as const).filter((k) => !p.social[k]) })),
+    videosInOneLanguage: (await (await col.videos()).find({ mediaId: { $exists: true }, 'versions.0': { $exists: false } }).sort({ createdAt: -1 }).limit(10).toArray()).map((v) => ({ id: v._id, slug: v.slug, title: v.title, language: langOf(v) })),
   };
 }, 'read');
 
@@ -425,18 +427,22 @@ define('seo_audit', 'SEO check for a post', 'Checks title, description, headings
   return { score: Math.round((passed / checks.length) * 100), passed: checks.filter((c) => c[0]).map((c) => c[1]), fix: checks.filter((c) => !c[0]).map((c) => ({ check: c[1], how: c[2] })) };
 }, 'read');
 
+const versionLang = z.enum(LANGS).describe('Language spoken in this version: en English, hi Hindi, hi-Latn Hinglish.');
+const versionShape = { language: versionLang, mediaId: z.string().optional().describe('Media id of the uploaded file. Needed the first time.'), transcript: z.string().max(60_000).optional(), chapters: chaptersField.optional(), social: socialShape.optional(), posterAtSeconds: z.number().min(0).optional().describe('Second to take the thumbnail from') };
 define('publish_video_post', 'Publish a video with its article, in one step', 'The full workflow in one call: takes a video (an uploaded mediaId, or a direct file URL), creates the video entry, writes the post with category, tags and social links, draws the banner, and publishes, schedules or keeps it as a draft. For a file on your own computer, call create_upload_link first.', {
   title: z.string().trim().min(3).max(200), ...postFields, excerpt: z.string().min(10).max(400), content: md.min(20), category: z.string().trim().min(1), tags: z.array(z.string().trim().min(1).max(60)).min(1).max(20),
   videoMediaId: z.string().optional().describe('Media id of an uploaded video'), videoUrl: httpUrl.optional().describe('Direct URL of an MP4, MOV or WebM file to import'),
   videoTitle: z.string().max(200).optional(), videoDescription: z.string().max(2000).optional(), transcript: z.string().max(60_000).optional(), chapters: chaptersField.optional(), videoLanguage: z.enum(LANGS).optional().describe('Language spoken in the video. The language of the article when omitted.'), posterAtSeconds: z.number().min(0).optional(),
+  otherLanguages: z.array(z.strictObject({ ...versionShape, mediaId: z.string() })).max(LANGS.length - 1).optional().describe('The same video spoken in other languages, each with its uploaded mediaId.'),
   mode: z.enum(['publish', 'draft']).default('publish'), publishAt: dateField.optional(),
 }, async (i, ctx) => {
-  const { videoMediaId, videoUrl, videoTitle, videoDescription, transcript, chapters, videoLanguage, posterAtSeconds, mode, publishAt, ...post } = i;
+  const { otherLanguages, videoMediaId, videoUrl, videoTitle, videoDescription, transcript, chapters, videoLanguage, posterAtSeconds, mode, publishAt, ...post } = i;
   if (!videoMediaId === !videoUrl) throw new UserError('Pass exactly one of videoMediaId and videoUrl.');
   const media = videoMediaId ? await findMedia(videoMediaId, 'video') : await importUrl(videoUrl!, { alt: videoTitle ?? i.title });
   if (media.kind !== 'video') throw new UserError('That URL is an image, not a video.');
   if (posterAtSeconds !== undefined) await setPoster(media, posterAtSeconds);
   const v = await createVideo({ title: videoTitle ?? i.title, description: videoDescription ?? i.excerpt, mediaId: media._id, transcript, chapters, language: videoLanguage ?? i.language, social: i.social });
+  for (const x of otherLanguages ?? []) await saveVersion(await findVideo(v._id), x);
   const p = await createPost({ ...post, videoIds: [v._id, ...(post.videoIds ?? [])] });
   const done = mode === 'publish' ? await publishPost(p._id, publishAt) : p;
   return { post: await outPost(done), video: await outVideo(await findVideo(v._id)), audit: await actions.get('seo_audit')!.run({ post: p._id }, ctx) };
@@ -485,11 +491,41 @@ define('update_video', 'Update a video entry', 'Change only the fields you pass.
   const v = await findVideo(video);
   if (i.mediaId) await findMedia(i.mediaId, 'video');
   const next = { ...v, ...i, social: merge(v.social, social) };
+  if (i.language && v.versions?.some((x) => x.language === i.language)) throw new UserError(`This video already has a version in ${LANGUAGES[i.language]}. Use set_main_language to swap the two.`, 409);
   if (i.status === 'published' && !next.mediaId && !youtubeId(next.social.youtube)) throw new UserError('Add a video file or a YouTube link before publishing.', 422);
   if (i.slug && i.slug !== v.slug && v.publishedAt) await saveRedirect(`/videos/${v.slug}`, `/videos/${i.slug}`, true);
   await (await col.videos()).updateOne({ _id: v._id }, { $set: { ...i, ...(i.chapters ? { chapters: sortChapters(i.chapters) } : {}), social: next.social, updatedAt: new Date(), ...(i.status === 'published' && !v.publishedAt ? { publishedAt: new Date() } : {}) } });
   return outVideo(await findVideo(v._id));
 });
+type VersionInput = z.output<z.ZodObject<typeof versionShape>>;
+async function saveVersion(v: Video, { language, mediaId, posterAtSeconds, ...i }: VersionInput) {
+  if (language === langOf(v)) throw new UserError(`The main version is already in ${LANGUAGES[language]}. Change its language first, or choose another one.`, 409);
+  const old = v.versions?.find((x) => x.language === language), id = mediaId ?? old?.mediaId;
+  if (!id) throw new UserError('Add a video file for this language.', 422);
+  if (!v.mediaId) throw new UserError('This entry has no video file of its own yet. Add that first.', 422);
+  if (id === v.mediaId || v.versions?.some((x) => x !== old && x.mediaId === id)) throw new UserError('That file is already used for another language of this video.', 409);
+  const media = await findMedia(id, 'video');
+  if (posterAtSeconds !== undefined) await setPoster(media, posterAtSeconds);
+  const next: Version = { language, mediaId: id, transcript: i.transcript ?? old?.transcript ?? '', chapters: sortChapters(i.chapters ?? old?.chapters), social: merge(old?.social ?? {}, i.social) };
+  await (await col.videos()).updateOne({ _id: v._id }, { $set: { versions: [...(v.versions ?? []).filter((x) => x !== old), next], updatedAt: new Date() } });
+}
+define('set_video_version', 'Add or edit another language of a video', 'Attaches the same video spoken in another language, for example the Hindi reel next to the English one. Visitors get a language switch on the player. Call it again to change only the fields you pass.', { video: videoRef, ...versionShape }, async ({ video, ...i }) => {
+  await saveVersion(await findVideo(video), i);
+  return outVideo(await findVideo((await findVideo(video))._id));
+});
+define('set_main_language', 'Choose the language that plays first', 'Makes another language of the video the main one. The language that was the main one stays as the other version.', { video: videoRef, language: versionLang }, async (i) => {
+  const v = await findVideo(i.video), to = v.versions?.find((x) => x.language === i.language);
+  if (!to) throw new UserError(langOf(v) === i.language ? `${LANGUAGES[i.language]} plays first already.` : `This video has no version in ${LANGUAGES[i.language]}.`, 409);
+  const was: Version = { language: langOf(v), mediaId: v.mediaId!, transcript: v.transcript, chapters: v.chapters ?? [], social: v.social };
+  await (await col.videos()).updateOne({ _id: v._id }, { $set: { language: to.language, mediaId: to.mediaId, transcript: to.transcript, chapters: to.chapters ?? [], social: to.social ?? {}, versions: v.versions!.map((x) => (x === to ? was : x)), updatedAt: new Date() } });
+  return outVideo(await findVideo(v._id));
+});
+define('remove_video_version', 'Remove a language of a video', 'Detaches one language from the video. The file stays in the media library.', { video: videoRef, language: versionLang }, async (i) => {
+  const v = await findVideo(i.video);
+  if (!v.versions?.some((x) => x.language === i.language)) throw new UserError(`This video has no other version in ${LANGUAGES[i.language]}.`, 404);
+  await (await col.videos()).updateOne({ _id: v._id }, { $set: { versions: v.versions.filter((x) => x.language !== i.language), updatedAt: new Date() } });
+  return outVideo(await findVideo(v._id));
+}, 'destroy');
 define('set_video_poster', 'Set the video thumbnail', 'Take the thumbnail from a moment in the video, or from an image in the library.', { video: videoRef, atSeconds: z.number().min(0).optional(), imageMediaId: z.string().optional() }, async (i) => {
   if ((i.atSeconds === undefined) === !i.imageMediaId) throw new UserError('Pass exactly one of atSeconds and imageMediaId.');
   const v = await findVideo(i.video);
@@ -555,7 +591,7 @@ define('update_media', 'Edit alt text and caption', 'Change the alt text or capt
 async function mediaUse(m: Media) {
   const inText = { content: { $regex: escapeRegex(m.url.split('?')[0]!.replace(/\.[a-z0-9]+$/i, '')) } };
   const [p, v, a] = await Promise.all([
-    (await col.posts()).find({ $or: [{ coverId: m._id }, inText] }).toArray(), (await col.videos()).find({ mediaId: m._id }).toArray(), (await col.authors()).find({ avatarId: m._id }).toArray(),
+    (await col.posts()).find({ $or: [{ coverId: m._id }, inText] }).toArray(), (await col.videos()).find({ $or: [{ mediaId: m._id }, { 'versions.mediaId': m._id }] }).toArray(), (await col.authors()).find({ avatarId: m._id }).toArray(),
   ]);
   return [...p.map((x) => `post: ${x.title}`), ...v.map((x) => `video: ${x.title}`), ...a.map((x) => `author: ${x.name}`)];
 }

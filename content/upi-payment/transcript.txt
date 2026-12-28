@@ -1,0 +1,17 @@
+The kite is sold. The speaker says paid. And not one rupee has crossed the river. So what did Auntie Fold just get?
+
+Momo keeps his savings in a bank on this side. Auntie's bank is on the other side. Momo scans the code, types two fifty, and enters his PIN.
+
+That doesn't send money. It sends a message. The message flies to NPCI, the post office behind every UPI payment. NPCI looks up the UPI ID, and finds the right bank.
+
+First stop, Momo's bank. PIN correct? Enough balance? Then it writes one line. Minus two fifty. Next, Auntie's bank writes one line. Plus two fifty. Two books changed. The bridge is still empty.
+
+Word flies back, and the speaker shouts, paid! But wait. Auntie's bank just added money it hasn't received. Why would any bank do that?
+
+Because NPCI keeps the list of who owes whom. And all day long, people on both sides keep buying. By sunset, this side owes a thousand. That side owes seven hundred.
+
+So do two bags cross the bridge? Nope. They cancel out. Only three hundred crosses. That's net settlement, and it happens in the banks' own accounts at the RBI.
+
+Now the scary part. What if the message gets lost halfway? The minus is written. The plus isn't. Your money isn't gone. It's stuck between two books. So the banks compare their books with NPCI's list, and a minus with no plus gets reversed. Payment pending? Check its status before you pay again.
+
+So the speaker never lied. It just read out a promise. Has your payment ever got stuck? Tell me how long it took. Follow for more system design, made simple.

@@ -1,0 +1,7 @@
+---
+/** English or Hindi: shown on a video that exists in more than one language. scripts/player.ts makes it work. */
+import { LANGUAGES, OWN_NAMES } from '@/lib/lang';
+import type { VideoView } from '@/lib/types';
+const { video: v } = Astro.props as { video: VideoView };
+---
+{v.tracks.length > 1 && <div class="langs" role="group" aria-label="Language of the video" data-langs>{v.tracks.map((t, i) => <button type="button" data-lang={t.language} lang={t.language} aria-pressed={i === 0 ? 'true' : 'false'} title={`Play in ${LANGUAGES[t.language]}`}>{t.language === 'en' ? <><span aria-hidden="true">EN</span><span class="sr">English</span></> : OWN_NAMES[t.language]}</button>)}</div>}

@@ -1,9 +1,9 @@
 // Integration test. Starts the built site with a throwaway database and stand-ins for OpenAI, ImageKit and a mail server.
 // Usage: npm run build && npm test          (MONGO_URL can point to a running test MongoDB)
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import http from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -137,6 +137,22 @@ await ok('post: wrong social host and unknown fields are refused', async () => {
   await refuses('set_social_links', { post: post.id, instagram: 'https://evil.test/x' }, /instagram/i); await refuses('update_post', { post: post.id, nope: 1 }, /nope|unrecognized/i);
 });
 await ok('post: new slug redirects', async () => { await call('update_post', { post: post.id, slug: `moved-${tag}` }); const r = await page(`/blog/${post.slug}`); assert.equal(r.status, 301); assert.equal(r.loc, `/blog/moved-${tag}`); });
+await ok('video: English and Hindi in one player', async () => {
+  const film = async (name, seconds) => {
+    const f = path.join(media, `${name}.mp4`), { status } = spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', `testsrc=size=180x320:rate=10:duration=${seconds}`, '-pix_fmt', 'yuv420p', f]); assert.equal(status, 0);
+    const l = await call('create_upload_link', { filename: `${name}.mp4` }), r = await fetch(l.uploadUrl, { method: 'PUT', body: readFileSync(f) }); assert.equal(r.status, 200); return r.json();
+  };
+  const [en, hi] = await Promise.all([film(`film-en-${tag}`, 4), film(`film-hi-${tag}`, 6)]), at = (n) => [{ at: 0, title: 'Start' }, { at: n, title: 'Later' }];
+  const out = await call('publish_video_post', { title: `Two languages ${tag}`, excerpt: 'A video that exists in two languages.', content: 'Some words about a video in two languages.', category: `Cat ${tag}`, tags: ['Redis'], videoMediaId: en.id, transcript: 'Hello', chapters: at(2), otherLanguages: [{ language: 'hi', mediaId: hi.id, transcript: 'नमस्ते', chapters: at(3) }] });
+  assert.deepEqual(out.video.otherLanguages.map((x) => [x.language, x.mediaId]), [['hi', hi.id]]);
+  const { slug, id } = out.video, r = await page(`/videos/${slug}`); assert.match(r.html, /data-lang="hi"/); assert.match(r.html, /नमस्ते/); assert.match(r.html, /in English and Hindi/);
+  assert.match((await page(`/blog/${out.post.slug}`)).html, /data-langs/); assert.match((await page(`/reels?v=${slug}`)).html, /data-tracks/);
+  await refuses('set_video_version', { video: id, language: 'en', mediaId: hi.id }, /already in English/); await refuses('update_video', { video: id, language: 'hi' }, /already has a version/); await refuses('delete_media', { mediaId: hi.id }, /Still used/);
+  const swapped = await call('set_main_language', { video: id, language: 'hi' }); assert.equal(swapped.language, 'hi'); assert.equal(swapped.media.mediaId, hi.id); assert.equal(swapped.otherLanguages[0].transcript, 'Hello');
+  assert.equal((await call('remove_video_version', { video: id, language: 'en' })).otherLanguages.length, 0); assert.ok(!(await page(`/videos/${slug}`)).html.includes('data-langs'));
+  assert.ok((await call('get_overview')).videosInOneLanguage.some((v) => v.id === id));
+  await call('trash_post', { post: out.post.id }); await call('delete_video', { video: id });
+});
 await ok('post: schedule hides it until then', async () => { const s = await call('publish_post', { post: post.id, publishAt: new Date(Date.now() + 864e5).toISOString() }); assert.equal(s.state, 'scheduled'); assert.equal((await page(`/blog/moved-${tag}`)).status, 404); await call('publish_post', { post: post.id }); assert.equal((await page(`/blog/moved-${tag}`)).status, 200); });
 await ok('post: revisions', async () => { await call('update_post', { post: post.id, content: 'Changed' }); const [r] = await call('list_revisions', { post: post.id }); const back = await call('restore_revision', { revisionId: r.id }); assert.match(back.content, /## One/); });
 await ok('taxonomy: rename, merge, author move', async () => {

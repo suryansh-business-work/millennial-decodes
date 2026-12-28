@@ -30,7 +30,7 @@ npm run dev        # in a second terminal: http://localhost:4321, admin on http:
 | `npm run check` | Type check |
 | `npm run build` | Production build in `dist` |
 | `npm test` | Starts the build with a test database and fake services, and checks it from the outside |
-| `npm run publish:video -- content/<folder> video.mp4` | Publishes an article, its pictures and its video over MCP. Run it again to update. |
+| `npm run publish:video` | Publishes the articles in `content` with their pictures and videos (English and Hindi) over MCP. Run it again to update. |
 
 ## Deployment
 

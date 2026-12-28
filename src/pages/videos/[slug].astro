@@ -10,13 +10,16 @@ import Watch from '@/components/Watch.astro';
 import Site from '@/layouts/Site.astro';
 import { engagement } from '@/lib/community';
 import { getLiveVideo, listLiveVideos } from '@/lib/content';
-import { langName, langOf } from '@/lib/lang';
+import { LANGUAGES, langOf } from '@/lib/lang';
+import { partOf } from '@/lib/tracks';
 import { crumbsNode, videoNode } from '@/lib/seo';
 import { fmtDate } from '@/lib/util';
 const r = await getLiveVideo(Astro.params.slug!);
 if (!r) return Astro.rewrite('/404');
 const { video: v, posts } = r;
 const n = await engagement([v._id]);
+const parts = v.tracks.length ? v.tracks : [{ language: langOf(v), transcript: v.transcript, chapters: v.chapters ?? [], social: v.social }];
+const spoken = parts.map((t) => LANGUAGES[t.language]).join(' and ');
 const more = (await listLiveVideos(1, 7)).videos.filter((x) => x._id !== v._id).slice(0, 6);
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Videos', url: '/videos' }, { name: v.title, url: v.url }];
 const wide = v.media ? v.media.width > v.media.height : !/\/shorts\//.test(v.social.youtube ?? '');
@@ -25,11 +28,13 @@ const wide = v.media ? v.media.width > v.media.height : !/\/shorts\//.test(v.soc
   <div class:list={['wrap', 'watchpage', { wide }]}>
     <div class="screenside"><Player video={v} /><Engage thread={v._id} url={v.url} title={v.title} n={n[v._id]} /></div>
     <div class="info">
-      <div><Crumbs items={crumbs.slice(0, -1)} linkAll /><h1>{v.title}</h1><p class="lead">{v.description}</p><p class="mute" style="margin-top:.8rem"><time datetime={v.publishedAt?.toISOString()}>{fmtDate(v.publishedAt)}</time>, in {langName(v)}</p></div>
+      <div><Crumbs items={crumbs.slice(0, -1)} linkAll /><h1>{v.title}</h1><p class="lead">{v.description}</p><p class="mute" style="margin-top:.8rem"><time datetime={v.publishedAt?.toISOString()}>{fmtDate(v.publishedAt)}</time>, in {spoken}</p></div>
       {posts[0] && <div class="teaser"><h2>The full story</h2><p>{posts[0].excerpt}</p>{posts[0].takeaways?.length ? <ul>{posts[0].takeaways.map((t) => <li>{t}</li>)}</ul> : null}<a class="btn go" href={posts[0].url}>Read it, {posts[0].readingMinutes} minutes</a></div>}
-      <Chapters chapters={v.chapters} />
-      <Watch social={v.social} />
-      {v.transcript && <div class="script-box"><details class="qa"><summary>Transcript</summary><p class="script" lang={langOf(v)}>{v.transcript}</p></details></div>}
+      {parts.map((t, i) => <div class="part" {...partOf(v, i)}>
+        <Chapters chapters={t.chapters} />
+        <Watch social={Object.keys(t.social).length ? t.social : v.social} />
+        {t.transcript && <div class="script-box"><details class="qa"><summary>Transcript</summary><p class="script" lang={t.language}>{t.transcript}</p></details></div>}
+      </div>)}
     </div>
   </div>
   <div class="wrap"><Comments thread={v._id} /></div>

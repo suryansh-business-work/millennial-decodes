@@ -99,11 +99,23 @@ for (const box of document.querySelectorAll<HTMLElement>('.uploader')) {
     input.value = '';
     if (!got.length) return;
     if ('pickerUpload' in input.dataset) { if (pickKind !== 'any' && got[0]!.kind !== pickKind) { toast(`Choose ${pickKind === 'image' ? 'an image' : 'a video'}.`, true); return fill(); } return close(got[0]!); }
+    if (box.dataset.upload === 'version') {
+      if (got[0]!.kind !== 'video') { toast('Choose a video.', true); return; }
+      await act('set_video_version', { video: box.dataset.video, language: box.querySelector('select')!.value, mediaId: got[0]!.id }); return location.reload();
+    }
     if (box.dataset.upload === 'videos') {
       const made = [];
+      // "Kite - English.mp4" and "Kite - Hindi.mp4" become one entry with both languages.
+      const pairs = new Map<string, { language: 'en' | 'hi'; m: Media }[]>();
       for (const m of got) {
         if (m.kind !== 'video') { toast(`${m.filename} is not a video. It was saved in Media.`, true); continue; }
-        made.push(await act<{ id: string }>('create_video', { title: m.filename.replace(/\.\w+$/, '').replace(/[_-]+/g, ' ').trim().slice(0, 200) || 'New video', mediaId: m.id }));
+        const plain = m.filename.replace(/\.\w+$/, '').replace(/[_-]+/g, ' '), language = /\bhindi\b/i.test(plain) ? 'hi' : 'en', name = plain.replace(/\b(hindi|english)\b/gi, ' ').replace(/\s+/g, ' ').trim().slice(0, 200) || 'New video', list = pairs.get(name) ?? [];
+        pairs.set(list.some((x) => x.language === language) ? `${name} ${m.id.slice(-4)}` : name, [...(list.some((x) => x.language === language) ? [] : list), { language, m }]);
+      }
+      for (const [title, files] of pairs) {
+        const [main, other] = files.sort((a, b) => a.language.localeCompare(b.language)), v = await act<{ id: string }>('create_video', { title, mediaId: main!.m.id, language: main!.language });
+        if (other) await act('set_video_version', { video: v.id, language: other.language, mediaId: other.m.id });
+        made.push(v);
       }
       if (made.length === 1) return go('/videos/:id', made[0]!.id);
     }

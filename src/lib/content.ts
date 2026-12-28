@@ -1,6 +1,7 @@
 import type { Filter } from 'mongodb';
 import { COMMENT_DEFAULTS, NEWSLETTER_DEFAULTS, SITE_TEXT, col } from './db';
-import type { AuthorView, Category, Media, Post, PostView, Settings, Tag, Video, VideoView } from './types';
+import type { AuthorView, Category, Media, Post, PostView, Settings, Tag, Track, Version, Video, VideoView } from './types';
+import { langOf } from './lang';
 import { escapeRegex } from './util';
 
 /** A post with a future publish date is scheduled: it goes live by itself when the time comes. */
@@ -20,10 +21,12 @@ async function mediaMap(ids: (string | undefined)[]): Promise<Map<string, Media>
 }
 
 export async function hydrateVideos(videos: Video[]): Promise<VideoView[]> {
-  const media = await mediaMap(videos.map((v) => v.mediaId));
+  const media = await mediaMap(videos.flatMap((v) => [v.mediaId, ...(v.versions ?? []).map((x) => x.mediaId)]));
   return videos.map((v) => {
     const m = (v.mediaId && media.get(v.mediaId)) || null;
-    return { ...v, media: m, poster: m?.posterUrl ?? null, url: `/videos/${v.slug}` };
+    const track = (x: Omit<Version, 'mediaId'>, f: Media | null | undefined): Track[] => (f ? [{ language: x.language, media: f, poster: f.posterUrl ?? null, transcript: x.transcript, chapters: x.chapters ?? [], social: x.social ?? {} }] : []);
+    const tracks = [...track({ ...v, language: langOf(v) }, m), ...(m ? v.versions ?? [] : []).flatMap((x) => track(x, media.get(x.mediaId)))];
+    return { ...v, media: m, poster: m?.posterUrl ?? null, url: `/videos/${v.slug}`, tracks };
   });
 }
 

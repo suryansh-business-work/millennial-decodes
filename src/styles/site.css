@@ -194,7 +194,7 @@ section.block { padding: 3.2rem 0; }
 
 .profile { display: flex; gap: 2rem; align-items: center; } @media (max-width: 640px) { .profile { flex-direction: column; align-items: flex-start; gap: 1.2rem; } }
 .watchpage { display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 1fr); gap: 2.5rem 4rem; padding: 2.5rem 0 4rem; } .watchpage.wide { grid-template-columns: minmax(0, 1fr); } @media (max-width: 860px) { .watchpage { grid-template-columns: minmax(0, 1fr); } }
-.watchpage h1 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); font-weight: 800; margin: .5rem 0 1rem; } .watchpage .info > * + * { margin-top: 1.5rem; } .watchpage .watch ul { max-width: 26rem; }
+.watchpage h1 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); font-weight: 800; margin: .5rem 0 1rem; } .watchpage .info > * + *, .watchpage .part > * + * { margin-top: 1.5rem; } .watchpage .watch ul { max-width: 26rem; }
 
 .pages { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 3rem; font-weight: 700; }
 .none { border: 3px dashed var(--i); border-radius: var(--r); padding: 2.5rem 1.5rem; text-align: center; font-size: 1.1rem; }

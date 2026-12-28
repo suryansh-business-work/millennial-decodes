@@ -1,6 +1,6 @@
 ---
 import type { PostView } from '@/lib/types';
-import { langName, langOf } from '@/lib/lang';
+import { LANGUAGES, langName, langOf } from '@/lib/lang';
 import { fmtDate } from '@/lib/util';
 import Pic from './Pic.astro';
 interface Props { post: PostView; solo?: boolean }
@@ -12,6 +12,6 @@ const { post: p, solo } = Astro.props;
     {p.categoryDoc && <a class:list={['chip', `c-${p.categoryDoc.color}`]} href={`/category/${p.categoryDoc.slug}`}>{p.categoryDoc.name}</a>}
     <h3 lang={langOf(p)}><a href={p.url}>{p.title}</a></h3>
     <p lang={langOf(p)}>{p.excerpt}</p>
-    <div class="meta"><time datetime={p.publishedAt?.toISOString()}>{fmtDate(p.publishedAt)}</time><span>{p.readingMinutes} min read</span><span>{langName(p)}</span>{p.videos.length > 0 && <span>With video</span>}</div>
+    <div class="meta"><time datetime={p.publishedAt?.toISOString()}>{fmtDate(p.publishedAt)}</time><span>{p.readingMinutes} min read</span><span>{langName(p)}</span>{p.videos.length > 0 && <span>{p.videos[0]!.tracks.length > 1 ? `Video in ${p.videos[0]!.tracks.map((t) => LANGUAGES[t.language]).join(' and ')}` : 'With video'}</span>}</div>
   </div>
 </article>

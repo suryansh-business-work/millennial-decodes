@@ -1,0 +1,139 @@
+{
+  "videoFolder": "2026-12-30 - Video 3 - Paper Village (UPI Payments)",
+  "title": "The speaker says paid, but no money has moved yet",
+  "slug": "upi-paid-but-no-money-moved",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "You scan, you type your PIN, the speaker shouts \"paid\". Between the two banks nothing has happened so far. What travels in those two seconds, why banks agree to wait, and where your money is when a payment gets stuck.",
+  "category": "How Things Work",
+  "tags": [
+    "UPI",
+    "Payments",
+    "Banking",
+    "Net Settlement",
+    "Everyday Tech"
+  ],
+  "featured": true,
+  "takeaways": [
+    "A UPI payment sends a message. Each bank changes a line in its own book.",
+    "NPCI sits in the middle, passes the messages on and keeps the list of who owes whom.",
+    "Several times a day only the difference between the banks is settled, not every payment.",
+    "A stuck payment is two books that do not agree. It is found by comparing them, and it has to be reversed by a deadline."
+  ],
+  "social": {},
+  "videoTitle": "The kite is sold, but no money has moved",
+  "videoDescription": "Momo buys a kite for 250 rupees and the speaker says paid. Follow the message across the river and see when the banks really settle, and what happens when it gets lost on the way.",
+  "posterAtSeconds": 1.4,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "The kite is sold"
+    },
+    {
+      "at": 7.6,
+      "title": "Two banks, one river"
+    },
+    {
+      "at": 16.7,
+      "title": "What you really send"
+    },
+    {
+      "at": 29,
+      "title": "Two books change"
+    },
+    {
+      "at": 43.3,
+      "title": "Why would a bank do that?"
+    },
+    {
+      "at": 52.1,
+      "title": "NPCI's list"
+    },
+    {
+      "at": 62.6,
+      "title": "Only the difference crosses"
+    },
+    {
+      "at": 72.8,
+      "title": "When the message gets lost"
+    },
+    {
+      "at": 91.3,
+      "title": "The speaker never lied"
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 1.4,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "The kite is sold"
+      },
+      {
+        "at": 6.9,
+        "title": "Two banks, one river"
+      },
+      {
+        "at": 15.9,
+        "title": "What you really send"
+      },
+      {
+        "at": 27.7,
+        "title": "Two books change"
+      },
+      {
+        "at": 39.5,
+        "title": "Why would a bank do that?"
+      },
+      {
+        "at": 49.7,
+        "title": "NPCI's list"
+      },
+      {
+        "at": 60.1,
+        "title": "Only the difference crosses"
+      },
+      {
+        "at": 71.2,
+        "title": "When the message gets lost"
+      },
+      {
+        "at": 90.4,
+        "title": "The speaker never lied"
+      }
+    ]
+  },
+  "seo": {
+    "title": "How a UPI payment works: paid, but no money moved yet",
+    "description": "What happens in the two seconds of a UPI payment, when the banks really settle the money, and what to do when a payment is stuck on pending.",
+    "keywords": [
+      "how upi payment works",
+      "upi net settlement",
+      "upi payment pending money deducted",
+      "what is npci",
+      "upi reversal time"
+    ]
+  },
+  "faq": [
+    {
+      "question": "Does UPI send money instantly?",
+      "answer": "Your balance and the balance of the other person change within seconds. The banks settle the money between themselves later, in several rounds a day."
+    },
+    {
+      "question": "Can my payment app read my PIN?",
+      "answer": "No. The PIN is encrypted on your phone, and only your own bank can check it."
+    },
+    {
+      "question": "Money was deducted but the other person did not get it. Is it gone?",
+      "answer": "No. The two banks compare their books and the amount is reversed. For a payment to a person the limit set by the RBI is the day after the payment, for a payment to a shop it is five days."
+    },
+    {
+      "question": "Should I pay again when a payment is pending?",
+      "answer": "Not straight away. Pending means that the result is not known yet. Check the status first, or you may pay twice."
+    },
+    {
+      "question": "What does net settlement mean?",
+      "answer": "The payments in both directions are added up, and only the difference is transferred. If one side owes 1,000 and the other 700, a single transfer of 300 settles everything."
+    }
+  ]
+}

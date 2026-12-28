@@ -19,6 +19,7 @@ Publish a new video with its article:
 
 What else runs here:
 - Languages: every post and every video has its own language, en, hi or hi-Latn (Hinglish). Set the one that is really written or spoken.
+- Hindi and English: a video can have both. The owner wants both for every video, so ask for the second file when only one is there. Pass it as otherLanguages in publish_video_post, or add it later with set_video_version, with its own transcript and the same number of chapters. Visitors switch on the player. set_main_language decides which one plays first. The article stays in English.
 - Outro: when a video ends, the site shows "Millennial Decoded", "Subscribe to us" and the four social links. They come from the profile links in update_settings, or else from the video's own links. A file that already ends with the outro needs endCard: false in update_video.
 - Uploads: get_storage shows the space left on the server, list_uploads what takes it. An unused file can go with delete_media, after the user agrees.
 - Newsletter: get_newsletter_stats has the numbers and the last mails. send_post_to_subscribers and send_weekly_now reach real inboxes and cannot be undone: ask first, every time. update_settings changes the schedule. You never see addresses.
@@ -35,7 +36,7 @@ Rules:
 const clean = (v: unknown): unknown => JSON.parse(JSON.stringify(v ?? null, (_k, x) => (x === undefined ? undefined : x)));
 
 function build(actor: string): McpServer {
-  const s = new McpServer({ name: 'millennial-decodes-blog', title: 'Millennial Decodes blog', version: '2.0.0' }, { instructions: INSTRUCTIONS });
+  const s = new McpServer({ name: 'millennial-decodes-blog', title: 'Millennial Decodes blog', version: '2.1.0' }, { instructions: INSTRUCTIONS });
   for (const a of actions.values()) {
     if (a.panelOnly) continue;
     s.registerTool(a.name, {

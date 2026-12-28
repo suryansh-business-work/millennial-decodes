@@ -42,8 +42,11 @@ export type Color = 'yellow' | 'pink' | 'ink' | 'white';
 export interface Tag { _id: string; slug: string; name: string; description: string }
 export interface Author { _id: string; slug: string; name: string; role: string; bio: string; avatarId?: string; links: ProfileLinks }
 export interface Chapter { at: number; title: string }
+export interface Version { language: Lang; mediaId: string; transcript: string; chapters?: Chapter[]; social?: Social }
 export interface Video {
   _id: string; slug: string; title: string; description: string; mediaId?: string; transcript: string; chapters?: Chapter[]; language?: Lang;
+  /** The same video spoken in other languages. The fields above are the main version, the one that plays first. */
+  versions?: Version[];
   /** Show the outro when it ends. Missing means yes. */
   endCard?: boolean;
   social: Social; status: 'draft' | 'published'; publishedAt: Date | null; createdAt: Date; updatedAt: Date;
@@ -134,7 +137,9 @@ export interface Delivery {
 }
 export interface Engagement { likes: number; comments: number; shares: number }
 
-export type VideoView = Video & { media: Media | null; poster: string | null; url: string };
+/** One language of a video, ready to play. The main one comes first. */
+export interface Track { language: Lang; media: Media; poster: string | null; transcript: string; chapters: Chapter[]; social: Social }
+export type VideoView = Video & { media: Media | null; poster: string | null; url: string; tracks: Track[] };
 export type PostView = Post & {
   url: string;
   /** Where likes and comments live: the main video, so the article and its reel share them. */

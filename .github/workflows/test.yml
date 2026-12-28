@@ -31,7 +31,7 @@ jobs:
           cache: npm
       - name: Install
         run: |
-          sudo apt-get install --yes --no-install-recommends ffmpeg > /tmp/apt.log 2>&1 &
+          { sudo apt-get update && sudo apt-get install --yes --no-install-recommends ffmpeg; } > /tmp/apt.log 2>&1 &
           apt=$!
           npm ci --ignore-scripts --no-audit --no-fund
           wait $apt || { cat /tmp/apt.log; exit 1; }

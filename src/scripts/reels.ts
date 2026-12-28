@@ -1,4 +1,4 @@
-import { calm, h, outro, scrubber } from './player';
+import { calm, h, languages, outro, scrubber } from './player';
 import { like, openTalk, refresh } from './talk';
 
 /** The full-screen feed. One reel plays at a time, and only the next one is loaded ahead. */
@@ -49,6 +49,7 @@ if (feed) {
     for (const e of ['play', 'pause']) v.addEventListener(e, () => c.classList.toggle('on', !v.paused));
     v.addEventListener('waiting', () => c.classList.add('slow')); v.addEventListener('playing', () => c.classList.remove('slow'));
     v.muted = !sound;
+    languages(v);
     // The outro stays for a few seconds, then the reel starts again, unless somebody is busy with it.
     const card = outro(v, c);
     let next = 0;

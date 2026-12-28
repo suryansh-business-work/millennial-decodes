@@ -3,13 +3,16 @@ import type { VideoView } from '@/lib/types';
 import { youtubeId } from '@/lib/util';
 import EndCard from './EndCard.astro';
 import Icon from './Icon.astro';
+import LangSwitch from './LangSwitch.astro';
+import { tracksJson } from '@/lib/tracks';
 const { video: v } = Astro.props as { video: VideoView };
 const yt = youtubeId(v.social.youtube), m = v.media;
 const ar = m ? `${m.width} / ${m.height}` : /\/shorts\//.test(v.social.youtube ?? '') ? '9 / 16' : '16 / 9';
 ---
 {/* Works as a plain video without JavaScript. scripts/player.ts swaps the browser controls for ours. */}
 <div class:list={['player', { tall: m && m.height > m.width }]} style={`--ar: ${ar}`} data-player={m ? '' : undefined}>
-  {m ? <video src={m.webUrl || m.url} data-hd={m.webUrl ? m.url : undefined} data-length={m.duration} data-chapters={v.chapters?.length ? JSON.stringify(v.chapters) : undefined} poster={v.poster ?? undefined} controls playsinline preload="none" aria-label={v.title}></video>
+  {m ? <video src={m.webUrl || m.url} data-hd={m.webUrl ? m.url : undefined} data-length={m.duration} data-chapters={v.chapters?.length ? JSON.stringify(v.chapters) : undefined} poster={v.poster ?? undefined} data-id={v._id} data-tracks={tracksJson(v)} controls playsinline preload="none" aria-label={v.title}></video>
     : yt && <button class="yt-go" type="button" data-yt={yt} aria-label={`Play: ${v.title}`}><img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt="" /><span class="play"><Icon name="play" size={30} /></span></button>}
+  {m && <LangSwitch video={v} />}
   {m && <EndCard video={v} />}
 </div>

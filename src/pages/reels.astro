@@ -5,10 +5,12 @@ import Comments from '@/components/Comments.astro';
 import Engage from '@/components/Engage.astro';
 import EndCard from '@/components/EndCard.astro';
 import Icon from '@/components/Icon.astro';
+import LangSwitch from '@/components/LangSwitch.astro';
 import Site from '@/layouts/Site.astro';
 import { engagement } from '@/lib/community';
 import { getLiveVideo, listReels, type ReelView } from '@/lib/content';
 import { abs, crumbsNode, pageParam } from '@/lib/seo';
+import { partOf, tracksJson } from '@/lib/tracks';
 import { fmtDuration } from '@/lib/util';
 const page = pageParam(Astro.url), wanted = Astro.url.searchParams.get('v');
 const r = await listReels(page, 12);
@@ -28,13 +30,14 @@ const n = await engagement(reels.map((x) => x.video._id));
         {p?.categoryDoc && <a class="chip c-yellow" href={`/category/${p.categoryDoc.slug}`}>{p.categoryDoc.name}</a>}
         <h2>{v.title}</h2><p>{v.description}</p>
         {p && <a class="btn go" href={p.url}><Icon name="read" size={18} />Read the full story</a>}
-        <Chapters chapters={v.chapters} />
+        {v.tracks.map((t, i) => <div class="part" {...partOf(v, i)}><Chapters chapters={t.chapters} /></div>)}
       </div>
       <div class="screen" style={`--w:${v.media!.width};--h:${v.media!.height}`}>
-        <video data-src={v.media!.webUrl || v.media!.url} data-length={v.media!.duration} poster={v.poster ?? undefined} loop={v.endCard === false} playsinline preload="none" aria-label={v.title}></video>
+        <video data-src={v.media!.webUrl || v.media!.url} data-length={v.media!.duration} poster={v.poster ?? undefined} data-id={v._id} data-tracks={tracksJson(v)} loop={v.endCard === false} playsinline preload="none" aria-label={v.title}></video>
         <button type="button" class="hit" data-toggle aria-label="Play or pause"></button>
         <span class="play" aria-hidden="true"><Icon name="play" size={34} /></span>
         <span class="len">{fmtDuration(v.media!.duration)}</span>
+        <LangSwitch video={v} />
         <EndCard video={v} />
         <div class="scrub"></div>
       </div>

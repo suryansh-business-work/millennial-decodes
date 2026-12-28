@@ -29,10 +29,60 @@ export function scrubber(v: HTMLVideoElement): HTMLElement {
   const run = () => { if (v.paused || v.ended) return; paint(); requestAnimationFrame(run); };
   v.addEventListener('playing', run);
   v.addEventListener('progress', () => { const b = v.buffered; if (b.length && length()) box.style.setProperty('--ready', String(b.end(b.length - 1) / length())); });
-  const marks = JSON.parse(v.dataset.chapters ?? '[]') as { at: number; title: string }[];
-  for (const c of marks) if (c.at > 0 && length()) { const m = h('i'); m.style.left = `${(c.at / length()) * 100}%`; box.append(m); }
-  box.append(r); paint();
+  const marks = () => {
+    box.querySelectorAll('i').forEach((m) => m.remove());
+    const all = Number(v.dataset.length) || length();
+    for (const c of JSON.parse(v.dataset.chapters ?? '[]') as { at: number }[]) if (c.at > 0 && all) { const m = h('i'); m.style.left = `${(c.at / all) * 100}%`; box.prepend(m); }
+  };
+  v.addEventListener('track', () => { marks(); box.style.setProperty('--ready', '0'); paint(); });
+  box.append(r); marks(); paint();
   return box;
+}
+
+interface Track { lang: string; src: string; hd: string; length: number; poster: string; chapters: { at: number }[] }
+const WISH = 'md-lang';
+/** The same moment in another language: both have the same chapters, but not the same length. */
+function sameMoment(at: number, a: Track, b: Track): number {
+  const stops = (t: Track) => [...new Set([0, ...t.chapters.map((c) => c.at)]), t.length];
+  let x = stops(a), y = stops(b);
+  if (x.length !== y.length) { x = [0, a.length]; y = [0, b.length]; }
+  const i = Math.max(0, x.findLastIndex((s, n) => s <= at && n < x.length - 1)), part = (at - x[i]!) / ((x[i + 1]! - x[i]!) || 1);
+  return Math.min(y[i]! + Math.min(1, part) * (y[i + 1]! - y[i]!), Math.max(0, b.length - 0.3));
+}
+/** The language switch on a video. It goes on from the same moment, and the choice is kept for the next videos. */
+export function languages(v: HTMLVideoElement) {
+  const all = JSON.parse(v.dataset.tracks ?? '[]') as Track[], box = v.parentElement!.querySelector<HTMLElement>('[data-langs]');
+  if (!box || all.length < 2) return;
+  let now = all[0]!, goal: { at: number; play: boolean } | null = null, stop = new AbortController();
+  const turn = (lang: string | null) => {
+    const to = all.find((t) => t.lang === lang);
+    if (!to || to === now) return;
+    // A second change can come before the file of the first one is open.
+    const at = goal ? goal.at : v.ended ? 0 : v.currentTime, play = goal ? goal.play : !v.paused && !v.ended, next = sameMoment(at, now, to), high = v.dataset.q === 'hd' && !!to.hd, rate = v.playbackRate;
+    now = to; stop.abort(); stop = new AbortController(); goal = null;
+    v.dataset.length = String(to.length); v.dataset.chapters = JSON.stringify(to.chapters); v.dataset.hd = high ? to.src : to.hd; v.poster = to.poster;
+    const src = high ? to.hd : to.src;
+    if (v.dataset.src) v.dataset.src = src;
+    if (v.hasAttribute('src')) {
+      v.src = src;
+      if (next > 0 || play) {
+        goal = { at: next, play };
+        v.addEventListener('loadedmetadata', () => { goal = null; v.currentTime = next; v.playbackRate = rate; if (play) void v.play().catch(() => {}); }, { once: true, signal: stop.signal });
+        v.preload = 'auto'; v.load();
+      }
+    }
+    for (const b of box.querySelectorAll<HTMLElement>('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === to.lang));
+    for (const p of document.querySelectorAll<HTMLElement>(`[data-part^="${CSS.escape(v.dataset.id!)} "]`)) p.hidden = p.dataset.part !== `${v.dataset.id} ${to.lang}`;
+    v.dispatchEvent(new Event('track'));
+  };
+  box.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('[data-lang]'); if (!b) return;
+    try { localStorage.setItem(WISH, b.dataset.lang!); } catch { /* private window */ }
+    turn(b.dataset.lang!); document.dispatchEvent(new CustomEvent('md-lang', { detail: b.dataset.lang }));
+  });
+  document.addEventListener('md-lang', (e) => turn((e as CustomEvent<string>).detail));
+  let wish: string | null = null; try { wish = localStorage.getItem(WISH); } catch { /* private window */ }
+  turn(new URLSearchParams(location.search).get('lang') ?? wish);
 }
 
 /** Shows the outro when a video ends, and hides it when somebody plays or moves it again. */
@@ -50,7 +100,7 @@ const SPEEDS = [1, 1.25, 1.5, 2, 0.75];
 
 export function mount(root: HTMLElement) {
   const v = root.querySelector('video')!;
-  const chapters = JSON.parse(v.dataset.chapters ?? '[]') as { at: number; title: string }[];
+  let chapters = JSON.parse(v.dataset.chapters ?? '[]') as { at: number; title: string }[];
   v.controls = false;
   root.tabIndex = 0; root.setAttribute('role', 'group'); root.setAttribute('aria-label', `Video player: ${v.getAttribute('aria-label')}`);
   const btn = (icon: string, label: string, cls = '') => { const b = h('button', cls, svg(icon)); b.type = 'button'; b.setAttribute('aria-label', label); b.title = label; return b; };
@@ -65,7 +115,7 @@ export function mount(root: HTMLElement) {
   speed.type = hd.type = 'button'; speed.setAttribute('aria-label', 'Speed'); speed.title = 'Speed';
   hd.setAttribute('aria-pressed', 'false'); hd.setAttribute('aria-label', 'High quality'); hd.title = 'High quality';
   row.append(play, mute, vol, clock, speed);
-  if (v.dataset.hd) row.append(hd);
+  row.append(hd); hd.hidden = !v.dataset.hd;
   if (document.pictureInPictureEnabled) row.append(pip);
   row.append(full);
   bar.append(chapter, scrubber(v), row);
@@ -117,7 +167,7 @@ export function mount(root: HTMLElement) {
     const at = v.currentTime, was = !v.paused, rate = v.playbackRate, other = v.dataset.hd!, on = hd.getAttribute('aria-pressed') !== 'true';
     v.dataset.hd = v.getAttribute('src')!; v.src = other; v.load();
     v.addEventListener('loadedmetadata', () => { v.currentTime = at; v.playbackRate = rate; if (was) void v.play().catch(() => {}); }, { once: true });
-    hd.setAttribute('aria-pressed', String(on)); say(on ? 'High quality' : 'Data saver');
+    v.dataset.q = on ? 'hd' : ''; hd.setAttribute('aria-pressed', String(on)); say(on ? 'High quality' : 'Data saver');
   };
   pip.onclick = () => { if (document.pictureInPictureElement) void document.exitPictureInPicture(); else void v.requestPictureInPicture().catch(() => say('Start the video first')); };
   full.onclick = fullscreen;
@@ -135,6 +185,8 @@ export function mount(root: HTMLElement) {
     };
     if (act[k]) { e.preventDefault(); act[k](); wake(); }
   });
+  v.addEventListener('track', () => { chapters = JSON.parse(v.dataset.chapters ?? '[]'); hd.hidden = !v.dataset.hd; if (hd.hidden) hd.setAttribute('aria-pressed', 'false'); tick(); });
+  languages(v);
   paint(); tick(); vol.style.setProperty('--v', '1');
 }
 
