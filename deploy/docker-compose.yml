@@ -1,7 +1,7 @@
 # Millennial Decodes blog. Separate project, network and database: nothing is shared with the other apps on this server.
 name: millennialdecodes
 services:
-  web:
+  web: &web
     # release.sh puts the image that GitHub Actions built behind this name.
     image: millennialdecodes-web:live
     pull_policy: never
@@ -16,6 +16,14 @@ services:
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+  # Runs only for some seconds during a release (see release.sh).
+  spare:
+    <<: *web
+    profiles: [release]
+    image: millennialdecodes-web:next
+    restart: "no"
+    environment: { HOST: 0.0.0.0, PORT: "4330", MEDIA_DIR: /media, SPARE: "1" }
+    ports: ["127.0.0.1:4331:4330"]
   mongo:
     image: mongo:8
     restart: unless-stopped

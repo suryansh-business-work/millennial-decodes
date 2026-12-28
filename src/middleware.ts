@@ -8,9 +8,10 @@ import { catchUpRenditions } from '@/lib/media';
 import { startMail } from '@/lib/newsletter';
 import { startSlack } from '@/lib/slack';
 
-/* Once per start, a little after the first request, so a restart never slows the first page. */
+/* Once per start, a little after the first request, so a restart never slows the first page.
+   The spare that helps out during a release (see deploy/release.sh) leaves mails and other background work to the main one. */
 let started = false;
-function onStart() { if (started) return; started = true; setTimeout(() => { void catchUpRenditions().catch((e) => console.error(e)); void startMail().catch((e) => console.error(e)); startSlack(); }, 5000).unref(); }
+function onStart() { if (started || process.env.SPARE) return; started = true; setTimeout(() => { void catchUpRenditions().catch((e) => console.error(e)); void startMail().catch((e) => console.error(e)); startSlack(); }, 5000).unref(); }
 
 const ADMIN_ONLY = /^\/(admin|api|mcp|oauth|\.well-known\/oauth-[^/]*)(\/|$)/;
 const SHARED = /^\/(api|mcp|oauth|\.well-known|media|_astro|fonts)(\/|$)|^\/(favicon\.\w+|icon-\d+\.png|apple-touch-icon\.png|logo\.png|og\.jpg)$/;
