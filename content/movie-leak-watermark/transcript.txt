@@ -1,0 +1,15 @@
+Snip just recorded the ending on his phone. What he doesn't know? The ending recorded him. By morning, the clip is everywhere. And the inspector knows exactly which show. How?
+
+Why not just steal the film file? It reaches the cinema locked, as an encrypted package. The key comes separately. One server, fixed dates, that's it.
+
+Without that key, you've stolen a box of noise. So Snip films the screen instead. And that's the trap.
+
+Next to the lamp sits a small sealed box. It hides a faint pattern in the moving picture. A touch brighter. A touch darker. Your eyes miss it. Your phone doesn't.
+
+Say bright is one, and dark is zero. Now it's a code. This hall. This date. This time. It's called a forensic watermark. Next hall, same film, different code.
+
+One frame tells you nothing. The change is too small. So the studio compares the leak with the original, across thousands of frames. The noise fades. The code stays. Hall three. Late show.
+
+But the code doesn't know your name. It only says where and when. The rest is detective work. Luckily, Snip's ears are in every shot.
+
+Your turn. These five lamps hide a number. Bright is one, dark is zero. What is it? Follow for more system design, made simple.

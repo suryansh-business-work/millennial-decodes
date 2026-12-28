@@ -1,0 +1,94 @@
+{
+  "videoFolder": "2026-12-31 - Video 4 - Shadow Theatre (Movie Leak Watermark)",
+  "title": "He filmed the ending, and the ending filmed him: how a movie leak is traced",
+  "slug": "how-movie-leaks-are-traced",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "Every cinema show hides a code in the picture: which hall, which day, which quarter of an hour. You can't see it, but a phone records it. How 35 bits of light survive a shaky video, and what they don't reveal.",
+  "category": "How Things Work",
+  "tags": [
+    "Cinema",
+    "Watermark",
+    "Encryption",
+    "Piracy",
+    "Everyday Tech"
+  ],
+  "featured": false,
+  "takeaways": [
+    "A film reaches the cinema encrypted. The key works on one machine only, and only for a few days.",
+    "During the show, a sealed box hides a code in tiny changes of brightness: the place and the time.",
+    "One frame says nothing. Over thousands of frames the noise cancels out and the code stays.",
+    "The watermark names the show, not the person. The rest is detective work."
+  ],
+  "social": {},
+  "videoTitle": "He filmed the ending. The ending filmed him.",
+  "videoDescription": "Snip records the end of a film on his phone, and by morning the inspector knows exactly which show it was. Encrypted films, picky keys and a forensic watermark, told in a shadow theatre.",
+  "posterAtSeconds": 1.6,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "The ending recorded him"
+    },
+    {
+      "at": 11.3,
+      "title": "Why not steal the file?"
+    },
+    {
+      "at": 20.8,
+      "title": "A box of noise"
+    },
+    {
+      "at": 28,
+      "title": "The sealed box"
+    },
+    {
+      "at": 38.6,
+      "title": "Bright is one, dark is zero"
+    },
+    {
+      "at": 50.2,
+      "title": "Thousands of frames"
+    },
+    {
+      "at": 62.4,
+      "title": "The code has no name"
+    },
+    {
+      "at": 70.7,
+      "title": "Five lamps for you"
+    }
+  ],
+  "seo": {
+    "title": "How a movie leak is traced to one cinema show",
+    "description": "Forensic watermarks explained: how a cinema hides the hall and the time in the picture, and how a shaky phone recording gives it away.",
+    "keywords": [
+      "forensic watermark",
+      "how movie leaks are traced",
+      "digital cinema package",
+      "kdm key cinema",
+      "cinema piracy watermark"
+    ]
+  },
+  "faq": [
+    {
+      "question": "What is a forensic watermark?",
+      "answer": "A hidden code in the picture or sound that says where a copy comes from. In a cinema it contains the serial number of the player and the time of the show."
+    },
+    {
+      "question": "Can I see the watermark in the cinema?",
+      "answer": "No. The rules for digital cinema say that even critical viewers must not notice it."
+    },
+    {
+      "question": "Does the watermark show who recorded the film?",
+      "answer": "No. It shows the hall and roughly the time, in steps of 15 minutes. Finding the person is the work of the police."
+    },
+    {
+      "question": "Why can't a stolen film file be played?",
+      "answer": "The film is encrypted. The key is sent separately, fits only one player and is valid only for a certain time."
+    },
+    {
+      "question": "Is recording a film in a cinema a crime in India?",
+      "answer": "Yes. The law was made stricter in 2023: three months to three years in prison and a fine from three lakh rupees. The attempt is an offence too."
+    }
+  ]
+}
