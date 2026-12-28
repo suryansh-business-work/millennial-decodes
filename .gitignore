@@ -1,0 +1,9 @@
+node_modules
+dist
+.astro
+.dev-data
+.env
+.env.*
+!.env.example
+ADMIN-LOGIN.txt
+*.log

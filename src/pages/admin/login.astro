@@ -1,0 +1,12 @@
+---
+import Admin from '@/layouts/Admin.astro';
+import { safeNext } from '@/lib/auth';
+const next = safeNext(Astro.url.searchParams.get('next')) ?? (Astro.locals.adminBase || '/');
+if (Astro.locals.user) return Astro.redirect(next);
+---
+<Admin title="Sign in" bare><form class="card" data-auth="login" data-next={next}>
+  <img src="/logo-mark.webp" width="229" height="192" alt="Millennial Decodes" /><h1>Sign in to the admin panel</h1>
+  <label class="f"><span>Email or username</span><input name="login" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus /></label>
+  <label class="f"><span>Password</span><input name="password" type="password" autocomplete="current-password" required /></label>
+  <p class="error" role="alert"></p><button class="btn go">Sign in</button>
+</form></Admin>

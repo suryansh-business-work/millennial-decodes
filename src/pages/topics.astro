@@ -1,0 +1,14 @@
+---
+import Site from '@/layouts/Site.astro';
+import { categoriesWithCounts, tagsWithCounts } from '@/lib/content';
+import { crumbsNode } from '@/lib/seo';
+const cats = (await categoriesWithCounts()).filter((c) => c.count), tags = (await tagsWithCounts()).filter((t) => t.count);
+const max = Math.max(1, ...tags.map((t) => t.count));
+---
+<Site title="Topics and tags" description="Browse every topic and tag on Millennial Decodes." path="/topics" ld={[crumbsNode([{ name: 'Home', url: '/' }, { name: 'Topics', url: '/topics' }])]}>
+  <div class="band"><div class="wrap"><h1 class="fat">Topics</h1><p class="lead">Pick a subject. A bigger tag has more articles.</p></div></div>
+  <section class="block wrap topics">
+    <div><h2 class="h2" style="margin-bottom:1rem">Topics</h2>{cats.length ? <ul class="toplist">{cats.map((c) => <li><a href={`/category/${c.slug}`}>{c.name}<small>{c.count} {c.count === 1 ? 'article' : 'articles'}</small></a></li>)}</ul> : <p class="none">No topics yet.</p>}</div>
+    <div><h2 class="h2" style="margin-bottom:1.4rem">Tags</h2><div class="cloud">{tags.map((t) => <a href={`/tag/${t.slug}`} style={`--n:${max > 1 ? ((t.count - 1) / (max - 1)).toFixed(2) : 0.25}`}>{t.name}</a>)}</div></div>
+  </section>
+</Site>

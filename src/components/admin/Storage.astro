@@ -1,0 +1,15 @@
+---
+/** How full the server is, and what the uploads take. */
+import { storage } from '@/lib/media';
+import { fmtBytes } from '@/lib/util';
+const { server: s, imagekit: k } = await storage();
+const b = Astro.locals.adminBase, pc = (n: number) => `${Math.max(0, (n / s.total) * 100).toFixed(2)}%`;
+const low = s.canUpload < 5 * 1024 ** 3;
+---
+<section class="box store" aria-label="Storage">
+  <div class="store-top"><h2>{fmtBytes(s.canUpload)} left for uploads</h2><span class="hint">{fmtBytes(s.uploads)} uploaded in {s.files} files</span></div>
+  <div class="meter" role="img" aria-label={`${fmtBytes(s.uploads)} of uploads, ${fmtBytes(s.others)} used by everything else, ${fmtBytes(s.free)} free of ${fmtBytes(s.total)}`}><i class="mine" style={`width:max(${pc(s.uploads)}, 4px)`}></i><i class="else" style={`width:${pc(s.others)}`}></i></div>
+  <ul class="key"><li><i class="mine"></i>Your uploads <b>{fmtBytes(s.uploads)}</b></li><li><i class="else"></i>Other apps and system <b>{fmtBytes(s.others)}</b></li><li><i></i>Free on the VPS <b>{fmtBytes(s.free)}</b> of {fmtBytes(s.total)}</li></ul>
+  <p class="hint">{fmtBytes(s.reserve)} always stays free, so the server never fills up. One file can be up to {fmtBytes(s.maxFile)}.{low && <b class="error"> Space is getting low. Delete old files, or save new ones to ImageKit.</b>}</p>
+  <p class="store-ik"><img src="/logos/imagekit.svg" width="86" height="18" alt="ImageKit" />{k.connected || k.items ? <span>{k.items} {k.items === 1 ? 'file' : 'files'}, {fmtBytes(k.bytes)}</span> : <span>Not connected. <a href={`${b}/integrations#imagekit`}>Connect it</a> to keep files outside your server.</span>}</p>
+</section>

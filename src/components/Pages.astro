@@ -1,0 +1,10 @@
+---
+interface Props { page: number; pages: number }
+const { page, pages } = Astro.props;
+const to = (n: number) => { const u = new URL(Astro.url); n === 1 ? u.searchParams.delete('page') : u.searchParams.set('page', String(n)); return u.pathname + u.search; };
+---
+{pages > 1 && <nav class="pages" aria-label="Pages">
+  {page > 1 && <a class="btn" rel="prev" href={to(page - 1)}>Newer</a>}
+  <span>Page {page} of {pages}</span>
+  {page < pages && <a class="btn" rel="next" href={to(page + 1)}>Older</a>}
+</nav>}

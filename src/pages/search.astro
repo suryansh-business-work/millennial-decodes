@@ -1,0 +1,14 @@
+---
+import Listing from '@/components/Listing.astro';
+import Site from '@/layouts/Site.astro';
+import { searchLive } from '@/lib/content';
+import { pageParam } from '@/lib/seo';
+const q = (Astro.url.searchParams.get('q') ?? '').trim().slice(0, 100);
+const r = await searchLive(q, pageParam(Astro.url));
+---
+<Site title={q ? `Search: ${q}` : 'Search'} path="/search" noindex>
+  <div class="band"><div class="wrap"><h1 class="fat">Search</h1>
+    <form action="/search" class="btns" style="margin-top:1.4rem"><label class="sr" for="big-q">Search articles</label><input id="big-q" class="btn" style="cursor:text;flex:1 1 16rem;max-width:32rem" name="q" type="search" value={q} maxlength="100" required /><button class="btn go">Search</button></form>
+    {q && <p class="lead">{r.total} {r.total === 1 ? 'article matches' : 'articles match'} “{q}”.</p>}</div></div>
+  {q && <Listing {...r} empty="Nothing matches that. Try a shorter word, or browse the topics." />}
+</Site>

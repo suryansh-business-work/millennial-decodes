@@ -1,0 +1,22 @@
+---
+import { captchaKeys } from '@/lib/keys';
+import { getSettings } from '@/lib/content';
+interface Props { thread?: string; title?: string }
+const { thread = '', title = 'Comments' } = Astro.props;
+const [s, keys] = await Promise.all([getSettings(), captchaKeys()]);
+---
+{s.comments.enabled && <section class="talk" id="comments" data-comments data-of={thread} data-captcha={keys?.siteKey}>
+  <h2 class="h2">{title} <span class="count" data-total></span></h2>
+  <form class="say" novalidate>
+    <p class="to" hidden><span></span> <button type="button" data-untie>Cancel</button></p>
+    <label><span>Your name</span><input name="name" autocomplete="nickname" minlength="2" maxlength="40" required /></label>
+    <label><span>Your comment</span><textarea name="body" rows="3" minlength="2" maxlength="1000" required placeholder="What did you think? What should be decoded next?"></textarea></label>
+    <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+    <div class="robot"></div>
+    <div class="send"><button class="btn go">Post comment</button><p class="note">Every comment is checked{s.comments.autoPublish && ' by AI'} before it appears. Be kind, and leave out phone numbers and links.</p></div>
+    <p class="told" role="status"></p>
+  </form>
+  <div class="list" aria-live="polite"></div>
+  <button type="button" class="btn more-talk" hidden>Show more comments</button>
+  <noscript><p class="none">Turn on JavaScript to read and write comments.</p></noscript>
+</section>}

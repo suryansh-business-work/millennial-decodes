@@ -1,0 +1,7 @@
+---
+import PostPage from '@/components/PostPage.astro';
+import { getLivePost } from '@/lib/content';
+const post = await getLivePost(Astro.params.slug!);
+if (!post) return Astro.rewrite('/404');
+---
+<PostPage post={post} />

@@ -1,0 +1,40 @@
+---
+import Card from '@/components/Card.astro';
+import Deck from '@/components/Deck.astro';
+import Reels from '@/components/Reels.astro';
+import Site from '@/layouts/Site.astro';
+import SignUp from '@/components/SignUp.astro';
+import { engagement } from '@/lib/community';
+import { categoriesWithCounts, getSettings, listLive, listReels, tagsWithCounts } from '@/lib/content';
+import { orgNode, siteNode } from '@/lib/seo';
+const [s, latest, { reels }, cats, tags] = await Promise.all([getSettings(), listLive({ size: 6 }), listReels(1, 12), categoriesWithCounts(), tagsWithCounts()]);
+const n = await engagement(reels.map((r) => r.video._id));
+const ready = reels.filter((r) => r.video.media);
+// The featured post leads the slider, the newest reels follow.
+const slides = [...ready].sort((a, b) => Number(b.post?.featured ?? false) - Number(a.post?.featured ?? false)).slice(0, 6);
+const topics = cats.filter((c) => c.count), cloud = tags.filter((t) => t.count).sort((a, b) => b.count - a.count).slice(0, 40).sort((a, b) => a.name.localeCompare(b.name));
+const max = Math.max(1, ...cloud.map((t) => t.count));
+---
+<Site path="/" description={s.description} ld={[siteNode(s), orgNode(s)]}>
+  <Deck reels={slides} title={s.heroTitle} text={s.heroText} />
+
+  {reels.length > 0 && <section class="shelf block" id="reels"><div class:list={['wrap', { few: reels.length < 4 }]}>
+    <div class="head"><h2 data-decode>Reels</h2><p>Two minutes each. Swipe through them all, leave a like, and tell me what to decode next.</p><a class="btn go" href="/reels">Start scrolling</a></div>
+    <Reels videos={reels.map((r) => r.video)} n={n} feed />
+  </div></section>}
+
+  <section class="block wrap">
+    <div class="head"><h2 data-decode>Full stories</h2>{latest.total > 6 && <a class="more" href="/blog">All articles</a>}</div>
+    {latest.posts.length ? <div class:list={['grid', { pair: latest.posts.length === 2 }]}>{latest.posts.map((p) => <Card post={p} solo={latest.posts.length === 1} />)}</div> : <p class="none">The first article is on its way.</p>}
+  </section>
+
+  {s.newsletter.enabled && <section class="post-box" id="newsletter" aria-labelledby="nl-title"><div class="wrap">
+    <div><h2 class="fat" id="nl-title">Get it by mail</h2><p>{s.newsletter.weekly ? 'New stories the moment they are out, and a few random picks once a week.' : 'New stories the moment they are out.'} You choose which of the two you want.</p></div>
+    <SignUp source="home" />
+  </div></section>}
+
+  {(topics.length > 0 || cloud.length > 0) && <section class="block wrap topics">
+    <div><div class="head"><h2 data-decode>Topics</h2></div><ul class="toplist">{topics.map((c) => <li><a href={`/category/${c.slug}`}>{c.name}<small>{c.count} {c.count === 1 ? 'article' : 'articles'}</small></a></li>)}</ul></div>
+    <div><div class="head"><h2 data-decode>Tags</h2><a class="more" href="/topics">All tags</a></div><div class="cloud">{cloud.map((t) => <a href={`/tag/${t.slug}`} style={`--n:${max > 1 ? ((t.count - 1) / (max - 1)).toFixed(2) : 0.25}`}>{t.name}</a>)}</div></div>
+  </section>}
+</Site>

@@ -1,0 +1,33 @@
+---
+import Admin from '@/layouts/Admin.astro';
+import { runAction } from '@/lib/actions';
+import { getSettings } from '@/lib/content';
+import { col } from '@/lib/db';
+import { getKeys } from '@/lib/keys';
+import { fmtDateTime } from '@/lib/util';
+const b = Astro.locals.adminBase, q = Astro.url.searchParams, tabs = { held: 'Waiting', published: 'Published', rejected: 'Rejected', any: 'All' } as const;
+const status = (q.get('status') ?? '') in tabs ? (q.get('status') as keyof typeof tabs) : 'held', search = q.get('q') ?? '', page = Math.max(1, Number(q.get('page')) || 1);
+const c = await col.comments();
+const [r, held, published, rejected, k, s] = await Promise.all([runAction('list_comments', { status, page, pageSize: 30, ...(search ? { search } : {}) }, { actor: 'panel', via: 'admin' }) as Promise<any>, c.countDocuments({ status: 'held' }), c.countDocuments({ status: 'published' }), c.countDocuments({ status: 'rejected' }), getKeys(), getSettings()]);
+const n = { held, published, rejected, any: held + published + rejected };
+const link = (o: Record<string, string>) => `${b}/comments?${new URLSearchParams({ status, ...(search ? { q: search } : {}), ...o })}`;
+const by = { ai: 'AI check', rules: 'Your rules', person: 'You', none: 'Not checked' } as Record<string, string>;
+---
+<Admin title="Comments"><div class="bar"><h1>Comments</h1><form><input type="hidden" name="status" value={status} /><input name="q" type="search" placeholder="Search comments" aria-label="Search comments" value={search} style="width:15rem" /></form><a class="btn" href={`${b}/settings#comments`}>Comment rules</a></div>
+  {!k.openaiKey && <p class="box alert"><b>The AI check is off.</b> Every comment waits here until you decide. <a href={`${b}/integrations#openai`}>Connect OpenAI</a> to publish the good ones automatically.</p>}
+  {k.openaiKey && !s.comments.autoPublish && <p class="box alert"><b>Automatic publishing is off,</b> so every comment waits for you.</p>}
+  <nav class="tabs" aria-label="Comments by state">{(Object.keys(tabs) as (keyof typeof tabs)[]).map((t) => <a href={link({ status: t, page: '1' })} aria-current={t === status ? 'page' : undefined}>{tabs[t]} <b>{n[t]}</b></a>)}</nav>
+  {r.comments.length ? <ul class="said-list">{r.comments.map((x: any) => <li class="box">
+    <div class="who"><b>{x.name}</b>{x.by === 'team' && <span class="st scheduled">You</span>}<span class={`st ${x.status}`}>{x.status === 'held' ? 'waiting' : x.status}</span><span class="hint">{fmtDateTime(x.createdAt)}{x.page && <> on <a href={x.page.url} target="_blank" rel="noopener">{x.page.title}</a></>}</span></div>
+    {x.answers && <p class="hint quoted">Answer to: {x.answers}</p>}
+    <p class="words">{x.body}</p>
+    <p class="hint"><b>{by[x.check.by]}{x.check.by === 'person' ? '' : `: ${x.check.label}`}.</b> {x.check.by === 'person' ? '' : x.check.reason}</p>
+    <div class="row">
+      {x.status !== 'published' && <button class="btn small go" data-do="moderate_comment" data-args={JSON.stringify({ id: x.id, status: 'published' })}>Publish</button>}
+      {x.status !== 'rejected' && x.by !== 'team' && <button class="btn small" data-do="moderate_comment" data-args={JSON.stringify({ id: x.id, status: 'rejected' })}>Reject</button>}
+      {x.status === 'held' && k.openaiKey && <button class="btn small" data-do="recheck_comment" data-args={JSON.stringify({ id: x.id })}>Check with AI again</button>}
+      {x.status === 'published' && x.by !== 'team' && <details class="reply"><summary class="btn small">Answer</summary><form data-action="reply_to_comment"><input type="hidden" name="id" value={x.id} /><textarea name="body" required minlength="2" maxlength="2000" rows="3" aria-label={`Answer to ${x.name}`} placeholder="Your answer appears with the MD badge."></textarea><p class="error"></p><button class="btn small go">Post answer</button></form></details>}
+      <button class="btn small bad" data-do="delete_comment" data-args={JSON.stringify({ id: x.id })} data-confirm="Delete this comment and its answers forever?">Delete</button>
+    </div></li>)}</ul> : <p class="box empty">{search ? 'No comment matches.' : status === 'held' ? 'Nothing is waiting for you.' : 'No comments here yet.'}</p>}
+  {r.pages > 1 && <div class="row" style="margin-top:1rem">{page > 1 && <a class="btn" href={link({ page: String(page - 1) })}>Newer</a>}<span>Page {page} of {r.pages}</span>{page < r.pages && <a class="btn" href={link({ page: String(page + 1) })}>Older</a>}</div>}
+</Admin>

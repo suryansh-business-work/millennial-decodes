@@ -1,0 +1,27 @@
+---
+import Site from '@/layouts/Site.astro';
+import { getSettings } from '@/lib/content';
+import { getKeys, smtpKeys } from '@/lib/keys';
+const [s, k, mail] = await Promise.all([getSettings(), getKeys(), smtpKeys()]), robot = !!(k.captchaSiteKey && k.captchaSecret);
+---
+<Site title="Privacy and cookies" description={`What ${s.siteName} stores about you, why, and how to get rid of it.`} path="/privacy">
+  <div class="band"><div class="wrap"><h1 class="fat">Privacy</h1><p class="lead">What this site stores about you, in plain words.</p></div></div>
+  <section class="block wrap"><div class="prose" style="max-width:42rem">
+    <h2>Reading and watching</h2>
+    <p>You can read every article and watch every reel without an account. Our server keeps the usual technical log: the page, the time, your IP address and your browser. We use it to keep the site running and to stop abuse.</p>
+    <h2>Likes and comments</h2>
+    <p>When you like or comment, we set one cookie named <code>md_visitor</code>. It holds a random number for up to a year. That number is how your like stays yours, and how you can delete your own comment. The name and text of a comment are public. {k.openaiKey && 'Before a comment appears, its name and text are sent to OpenAI, which checks it for insults and spam.'} {k.slackToken && 'We get a message about new comments in our own Slack.'}</p>
+    <h2>Newsletter</h2>
+    <p>If you sign up, we store your email address, the date, the mails you chose and which mails we sent you. We use it to send you the newsletter and nothing else. {mail && 'The mails go out through our email provider.'} {k.slackToken && 'When you join or leave, we get a note in our own Slack with part of your address.'} Every mail has a link to change your choices and a link to leave. We do not track whether you open a mail or tap a link in it.</p>
+    <h2>Statistics</h2>
+    {k.analyticsId ? <p>We use Google Analytics to see which pages people read. If you say no to statistics, it stores nothing on your device, but Google still receives a short signal, without cookies, that a page was opened. If you say yes, it sets cookies that start with <code>_ga</code>. We never use them for ads.</p> : <p>We do not measure visitors at the moment.</p>}
+    <p><button type="button" class="btn" data-cookies>Change my cookie choice</button></p>
+    {robot && <><h2>Robot check</h2><p>The forms use Google reCAPTCHA to keep bots out. It loads only when you start to fill in a form. Google then receives your IP address and details of your browser, and may set cookies of its own. Google's <a href="https://policies.google.com/privacy">privacy policy</a> and <a href="https://policies.google.com/terms">terms</a> apply to it.</p></>}
+    <h2>Videos and other sites</h2>
+    <p>Our reels play from our own storage. A YouTube video loads only after you press play. When you follow a link to Instagram, YouTube, LinkedIn, Facebook or another site, their rules apply.</p>
+    <h2>Stored in your browser</h2>
+    <p>Your cookie choice, your reading settings, the sound setting of the reels and the name you typed under a comment stay in your own browser. They are not sent to us, apart from the name when you post a comment.</p>
+    <h2>Your data, your call</h2>
+    <p>You can delete your own comments under the article, from the browser you wrote them in. To have your address removed from the newsletter list, use the unsubscribe link in any mail. {s.newsletter.footer && `You can write to us here: ${s.newsletter.footer}.`}</p>
+  </div></section>
+</Site>

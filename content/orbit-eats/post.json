@@ -1,0 +1,95 @@
+{
+  "title": "Why one pizza order can need six databases",
+  "slug": "one-pizza-order-six-databases",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "A login code, a typo, a payment and a moving dot on a map. One late-night pizza order asks a computer six very different questions. Here is what answers each one, and when a single database is plenty.",
+  "category": "System Design",
+  "tags": [
+    "Databases",
+    "Redis",
+    "Elasticsearch",
+    "MongoDB",
+    "PostgreSQL",
+    "Cassandra",
+    "Vector Database",
+    "Interview Prep"
+  ],
+  "featured": false,
+  "takeaways": [
+    "Pick a database by the question it has to answer, not by how famous it is.",
+    "Short-lived data such as a login code fits in memory. Money belongs in a database with transactions.",
+    "Search needs its own index, because people make typos and an exact match does not forgive them.",
+    "A small app can run on one database. Split off a job when you can measure that it hurts."
+  ],
+  "social": {
+    "youtube": "https://youtube.com/shorts/Da1zAXjMAVc",
+    "instagram": "https://instagram.com/p/DhgPshLRVx6",
+    "facebook": "https://facebook.com/reel/1454834230063586",
+    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7543397389269704704"
+  },
+  "videoTitle": "One pizza order, six databases",
+  "videoDescription": "Two candidates, one system design question. Follow a pizza order through Redis, Elasticsearch, MongoDB, Postgres, Cassandra and a vector database in two minutes.",
+  "posterAtSeconds": 11.9,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "The interview"
+    },
+    {
+      "at": 18,
+      "title": "Logging in: Redis"
+    },
+    {
+      "at": 35.5,
+      "title": "Search: Elasticsearch"
+    },
+    {
+      "at": 50.8,
+      "title": "The menu: MongoDB"
+    },
+    {
+      "at": 66.1,
+      "title": "Payment: Postgres"
+    },
+    {
+      "at": 85.9,
+      "title": "The courier map: Cassandra"
+    },
+    {
+      "at": 103.7,
+      "title": "Garlic bread: a vector database"
+    },
+    {
+      "at": 118.4,
+      "title": "The real mistake"
+    }
+  ],
+  "seo": {
+    "title": "Why one pizza order can need six databases",
+    "description": "Redis, Elasticsearch, MongoDB, Postgres, Cassandra and a vector database: what each does in a food delivery app, and when one is enough.",
+    "keywords": [
+      "system design food delivery app",
+      "which database to use",
+      "polyglot persistence"
+    ]
+  },
+  "faq": [
+    {
+      "question": "Can one MySQL or Postgres database run a food delivery app?",
+      "answer": "Yes, for a small or medium app. Both can store menus, orders, payments and login codes. Split off a job only when it becomes too slow or too costly to keep in the main database."
+    },
+    {
+      "question": "What is it called when an app uses several kinds of databases?",
+      "answer": "Polyglot persistence. Each kind of data is kept in the store that fits it best."
+    },
+    {
+      "question": "Why store a one-time code in Redis and not in SQL?",
+      "answer": "Redis answers from memory and can delete the code by itself after a set time. An SQL table works too, but you have to check the expiry time and clean up old rows yourself."
+    },
+    {
+      "question": "Do I need a separate vector database for recommendations?",
+      "answer": "Not always. Extensions such as pgvector add vector search to Postgres. A separate vector database starts to make sense when you have a very large number of items or searches."
+    }
+  ]
+}

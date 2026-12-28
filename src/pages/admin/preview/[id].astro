@@ -1,0 +1,8 @@
+---
+import PostPage from '@/components/PostPage.astro';
+import { hydrate } from '@/lib/content';
+import { col } from '@/lib/db';
+const [post] = await hydrate(await (await col.posts()).find({ _id: Astro.params.id! }).toArray());
+if (!post) return Astro.redirect(`${Astro.locals.adminBase}/posts`);
+---
+<PostPage post={post} />

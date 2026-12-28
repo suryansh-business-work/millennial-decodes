@@ -1,0 +1,14 @@
+---
+import Pages from '@/components/Pages.astro';
+import Reels from '@/components/Reels.astro';
+import Site from '@/layouts/Site.astro';
+import { listLiveVideos } from '@/lib/content';
+import { abs, crumbsNode, pageParam } from '@/lib/seo';
+const r = await listLiveVideos(pageParam(Astro.url), 24);
+if (r.page > r.pages) return Astro.rewrite('/404');
+---
+<Site title={`Videos${r.page > 1 ? `, page ${r.page}` : ''}: everyday things explained in minutes`} description="Short videos that explain the things we use every day in plain words. Every video comes with a full article." path={`/videos${r.page > 1 ? `?page=${r.page}` : ''}`}
+  ld={[crumbsNode([{ name: 'Home', url: '/' }, { name: 'Videos', url: '/videos' }]), { '@type': 'ItemList', itemListElement: r.videos.map((v, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(v.url) })) }]}>
+  <div class="band"><div class="wrap"><h1 class="fat">Videos</h1><p class="lead">Two minutes each. Every one has a full story next to it.</p></div></div>
+  <section class="block wrap"><h2 class="sr">All videos</h2>{r.videos.length ? <Reels videos={r.videos} /> : <p class="none">The first video is on its way.</p>}<Pages page={r.page} pages={r.pages} /></section>
+</Site>

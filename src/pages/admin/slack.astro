@@ -1,0 +1,23 @@
+---
+import Admin from '@/layouts/Admin.astro';
+import { listChannels, slackAlerts, type Room } from '@/lib/slack';
+const b = Astro.locals.adminBase, s = await slackAlerts();
+let rooms: Room[] = [], error = '';
+if (s.connected) try { rooms = await listChannels(Astro.url.searchParams.has('fresh')); } catch (e) { error = (e as Error).message; }
+const open = s.alerts.filter((x) => !x.channel).length;
+// A chosen channel stays in the list, also when Slack no longer shows it.
+const choices = (c: { id: string; name: string } | null) => (c && !rooms.some((r) => r.id === c.id) ? [{ ...c, private: false }, ...rooms] : rooms);
+---
+<Admin title="Slack alerts"><div class="bar"><div class="head"><h1>Slack alerts</h1><p class="mute">Choose what you want to hear about, and in which channel. Every message links to the post, comment or log it is about.</p></div>
+  {s.connected && !error && open > 0 && <button class="btn" data-do="create_slack_channels" data-args="{}" data-confirm="Create public channels such as #blog-comments and #blog-likes in your workspace, and use them for every alert that has no channel yet?">Create channels for me</button>}</div>
+  {!s.connected ? <section class="box alert"><h2>Slack is not connected yet</h2><p>It takes about two minutes. You create a small app in your own workspace and paste its token.</p><p style="margin-top:.9rem"><a class="btn go" href={`${b}/integrations#slack`}>Connect Slack</a></p></section> : <>
+    {error && <p class="box alert" role="alert"><b>Your channels could not be read.</b> {error} <a href={`${b}/integrations#slack`}>Check the connection</a></p>}
+    {s.problem && <p class="box alert" role="alert"><b>The last message did not arrive.</b> {s.problem}</p>}</>}
+  <form class="box flush alerts" data-action="set_slack_alerts">
+    {s.alerts.map((x) => <div class="alert-row"><label for={`ev-${x.event}`}><b>{x.title}</b><span class="hint">{x.when}</span></label>
+      <select id={`ev-${x.event}`} name={`channels.${x.event}`} data-was={x.channel?.id ?? ''} disabled={!s.connected || !!error}><option value="">Do not send</option>{choices(x.channel).map((r) => <option value={r.id} selected={r.id === x.channel?.id}>{r.private ? 'Private: ' : '#'}{r.name}</option>)}</select>
+      <button type="button" class="btn small" data-do="send_slack_example" data-args={JSON.stringify({ event: x.event })} data-then="stay" disabled={!x.channel || !s.connected} aria-label={`Send example: ${x.title}`}>Send example</button></div>)}
+    <div class="alert-foot"><p class="error"></p><div class="row"><button class="btn go" disabled={!s.connected || !!error}>Save</button>{s.connected && <a class="btn" href={`${b}/slack?fresh`}>Reload channels</a>}</div></div>
+  </form>
+  <section class="box"><h2>Good to know</h2><ul class="know"><li>A private channel appears here after you type <code>/invite @Millennial Decodes</code> in it.</li><li>Likes and shares within a minute come as one message, so a busy post does not flood the channel.</li><li>Addresses of subscribers are partly hidden, because everyone in the channel can read them.</li></ul></section>
+</Admin>

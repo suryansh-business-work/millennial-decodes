@@ -1,0 +1,52 @@
+# Millennial Decoded
+
+The blog behind [millennialdecodes.com](https://millennialdecodes.com): everyday tech, explained with a short reel and a full article for every topic.
+
+One app serves two hostnames: the public site, and an admin panel with an MCP server on `admin.`. Everything the panel can do with content, an AI client can do over MCP too.
+
+## What is inside
+
+- **Site**: Astro with server rendering, TypeScript, MongoDB. Reels feed, own video player with chapters and an outro, topics, tags, related posts, search, RSS, sitemap, structured data.
+- **Community**: likes, shares and comments. Comments pass reCAPTCHA and an AI check before they appear.
+- **Newsletter**: double opt-in, a mail for every new post, a weekly mail with random posts, preferences, unsubscribe with a reason, delivery logs. Templates in MJML.
+- **Admin**: posts, videos, uploads and disk space, topics, comments, newsletter, Slack alerts, integrations with a connection test, profile, activity log.
+- **Accessibility**: checked against WCAG 2.2 AA with axe, plus a reading menu for text size, contrast, motion and spacing.
+
+Service keys (OpenAI, reCAPTCHA, Google Analytics, ImageKit, SMTP, Slack) are not environment variables. They are added in **Admin > Integrations**, tested, and stored in the database.
+
+## Run it on your computer
+
+Needs Node 22.24 or newer and ffmpeg.
+
+```bash
+npm ci
+cp .env.example .env
+npm run dev:db     # a local MongoDB, leave it running
+npm run dev        # in a second terminal: http://localhost:4321, admin on http://127.0.0.1:4321
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run check` | Type check |
+| `npm run build` | Production build in `dist` |
+| `npm test` | Starts the build with a test database and fake services, and checks it from the outside |
+| `npm run publish:video -- content/<folder> video.mp4` | Publishes an article, its pictures and its video over MCP. Run it again to update. |
+
+## Deployment
+
+A push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml):
+
+1. **Test** and **Docker image** run side by side. The image goes to Docker Hub.
+2. **Go live** connects to the server and calls [`release.sh`](deploy/release.sh), which pulls that exact image and starts it. If it is not healthy, the version before is started again and the run fails.
+3. The run checks the live site, and the result goes to Slack when a channel is chosen in the admin panel.
+
+The deploy key can do nothing on the server except start an image of this repository.
+
+| Repository secret | Value |
+| --- | --- |
+| `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN` | Docker Hub login that may push the image |
+| `VPS_HOST`, `VPS_HOST_KEY` | Address of the server, and its public SSH key (`ssh-ed25519 AAAA...`) |
+| `VPS_SSH_KEY` | Private deploy key. Its public half is in `authorized_keys`, limited to `release.sh` |
+| `DEPLOY_HOOK_SECRET` | The same value as in the `.env` on the server |
+
+Files on the server, in `/opt/millennialdecodes`: `docker-compose.yml`, `release.sh` and `backup.sh` from [`deploy`](deploy), plus `.env` and `mongo.env`. Uploads are in `/srv/millennialdecodes/media`, nightly database backups in `/srv/millennialdecodes/backups`. A change to a file in `deploy` has to be copied to the server by hand.

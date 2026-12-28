@@ -1,0 +1,17 @@
+---
+import Admin from '@/layouts/Admin.astro';
+import { runAction } from '@/lib/actions';
+import { LANGUAGES } from '@/lib/lang';
+import { fmtDateTime } from '@/lib/util';
+const b = Astro.locals.adminBase, q = Astro.url.searchParams;
+const states = ['any', 'live', 'scheduled', 'draft', 'trash'], state = states.includes(q.get('state') ?? '') ? q.get('state')! : 'any', search = q.get('q') ?? '', page = Math.max(1, Number(q.get('page')) || 1);
+const r = (await runAction('list_posts', { state, page, pageSize: 30, ...(search ? { search } : {}) }, { actor: 'panel', via: 'admin' })) as any;
+const link = (o: Record<string, string>) => `${b}/posts?${new URLSearchParams({ state, ...(search ? { q: search } : {}), ...o })}`;
+---
+<Admin title="Posts"><div class="bar"><h1>Posts</h1><form class="row"><input type="hidden" name="state" value={state} /><input name="q" type="search" placeholder="Search posts" aria-label="Search posts" value={search} style="width:14rem" /></form><a class="btn go" href={`${b}/posts/new`}>New post</a></div>
+  <div class="row" style="margin-bottom:1rem">{states.map((s) => <a class:list={['btn', 'small', { go: s === state }]} href={link({ state: s, page: '1' })}>{s === 'any' ? 'All' : s[0]!.toUpperCase() + s.slice(1)}</a>)}</div>
+  <div class="box flush scroll" tabindex="0" role="region" aria-label="Posts">{r.posts.length ? <table><thead><tr><th>Title</th><th>State</th><th>Category</th><th>Language</th><th>Videos</th><th>Links</th><th>Date</th><th><span class="sr">Actions</span></th></tr></thead><tbody>{r.posts.map((p: any) => <tr>
+    <td><a class="t" href={`${b}/posts/${p.id}`}>{p.title}</a>{p.featured && <span class="st scheduled" style="margin-left:.5rem">featured</span>}</td><td><span class={`st ${p.state}`}>{p.state}</span></td><td>{p.category}</td><td>{LANGUAGES[p.language as 'en']}</td><td>{p.videos.length || ''}</td><td>{Object.keys(p.social).length} of 4</td><td class="hint">{fmtDateTime(p.publishedAt ?? p.updatedAt)}</td>
+    <td>{p.state === 'trash' ? <span class="row"><button class="btn small" data-do="restore_post" data-args={JSON.stringify({ post: p.id })}>Restore</button><button class="btn small bad" data-do="delete_post_forever" data-args={JSON.stringify({ post: p.id })} data-confirm="Delete this post forever? This cannot be undone.">Delete</button></span> : p.state === 'live' && <a href={p.url} target="_blank" rel="noopener">View</a>}</td></tr>)}</tbody></table> : <p class="empty">No posts match.</p>}</div>
+  {r.pages > 1 && <div class="row" style="margin-top:1rem">{page > 1 && <a class="btn" href={link({ page: String(page - 1) })}>Newer</a>}<span>Page {page} of {r.pages}</span>{page < r.pages && <a class="btn" href={link({ page: String(page + 1) })}>Older</a>}</div>}
+</Admin>

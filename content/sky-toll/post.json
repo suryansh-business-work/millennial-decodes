@@ -1,0 +1,103 @@
+{
+  "title": "Why the FASTag gate opens before you have paid",
+  "slug": "why-fastag-gate-opens-before-you-pay",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "The barrier lifts, your balance has not moved, and the text arrives miles later. It is not a bug. A look at the queue, the ID and the list that let millions of cars go first and pay after.",
+  "category": "How Things Work",
+  "tags": [
+    "FASTag",
+    "Payments",
+    "Queues",
+    "Idempotency",
+    "Caching",
+    "Everyday Tech"
+  ],
+  "featured": true,
+  "takeaways": [
+    "The gate never asks your bank for permission. It lets you go and settles the bill afterwards.",
+    "A queue takes the waiting away from the driver and gives it to a computer.",
+    "Every crossing has its own ID, so a message that arrives twice is still paid once.",
+    "The lane checks a list of blocked tags, not your balance. That list can be a little old, and the one-hour rule decides who pays for it."
+  ],
+  "social": {
+    "youtube": "https://youtube.com/shorts/binEzKVZkMw",
+    "instagram": "https://www.instagram.com/reel/DhgcAiQsX7k/",
+    "facebook": "https://www.facebook.com/reel/1639580057855467/",
+    "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7543424142268645376/"
+  },
+  "videoTitle": "You drove through the toll without paying",
+  "videoDescription": "The barrier opened, but the money did not move. Kit the fox finds out why a FASTag gate lets you go first, how it avoids charging twice, and who pays when the list is out of date.",
+  "posterAtSeconds": 4.2,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "Through for free?"
+    },
+    {
+      "at": 10.2,
+      "title": "What FASTag does"
+    },
+    {
+      "at": 19.1,
+      "title": "The strict version"
+    },
+    {
+      "at": 35.4,
+      "title": "A tiny record in a queue"
+    },
+    {
+      "at": 49.4,
+      "title": "Sent twice, paid once"
+    },
+    {
+      "at": 68.4,
+      "title": "Can an empty tag get through?"
+    },
+    {
+      "at": 82.5,
+      "title": "When the network is gone"
+    },
+    {
+      "at": 99.4,
+      "title": "The one-hour rule"
+    },
+    {
+      "at": 118.4,
+      "title": "Your turn"
+    }
+  ],
+  "seo": {
+    "title": "Why FASTag opens the gate before you have paid",
+    "description": "How a FASTag toll gate works: why the money leaves later, why you are not charged twice, what the blacklist does, and what the 60-minute rule really says.",
+    "keywords": [
+      "how does fastag work",
+      "fastag late deduction",
+      "fastag 60 minute rule",
+      "idempotency example",
+      "asynchronous processing example"
+    ]
+  },
+  "faq": [
+    {
+      "question": "Why does the FASTag message come so late?",
+      "answer": "The gate opens first and the payment is settled afterwards. Your crossing waits in a queue until your bank has handled it. If the bank or the network is slow, the message is late, but the car is not."
+    },
+    {
+      "question": "Can I be charged twice for one crossing?",
+      "answer": "The system is built to prevent it: every crossing has its own ID, so a repeated message can be recognised. If you still see two charges for one crossing, report it to the bank that issued your tag."
+    },
+    {
+      "question": "Do I have to recharge an hour before I travel?",
+      "answer": "No. The highways authority has said that plazas on national highways see the status of a tag in real time, so you can recharge any time before you cross. Some plazas on state highways use older lists, so it is safer to top up early there."
+    },
+    {
+      "question": "What does the 60-minute rule say?",
+      "answer": "A payment is declined when the tag was on the exception list for more than 60 minutes before it was read and was still on it 10 minutes after. The rule took effect on 17 February 2025."
+    },
+    {
+      "question": "Is a queue always better than an answer right away?",
+      "answer": "No. A queue fits when the person does not need the result at once and you can deal with a failure later. For a cash withdrawal, for example, the answer has to come first."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+---
+/** Newsletter form. scripts/letter.ts checks and sends it; without JavaScript the page says so. */
+import { getSettings } from '@/lib/content';
+import { captchaKeys } from '@/lib/keys';
+interface Props { source: 'home' | 'footer' }
+const { source } = Astro.props;
+const [s, keys] = await Promise.all([getSettings(), captchaKeys()]), id = `mail-${source}`;
+---
+{s.newsletter.enabled && <form class="signup" novalidate data-signup={source} data-captcha={keys?.siteKey}>
+  <label for={id}>Your email address</label>
+  <div class="signrow"><input id={id} name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="name@example.com" aria-describedby={`${id}-told ${id}-note`} /><button class="btn go">Sign me up</button></div>
+  <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+  <div class="robot"></div>
+  <p class="told" id={`${id}-told`} role="status"></p>
+  <p class="note" id={`${id}-note`}>Leave any time with one tap. <a href="/privacy">What happens to your address</a></p>
+  <noscript><p>Turn on JavaScript to sign up.</p></noscript>
+</form>}

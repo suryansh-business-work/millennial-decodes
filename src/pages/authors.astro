@@ -1,0 +1,10 @@
+---
+import Face from '@/components/Face.astro';
+import Site from '@/layouts/Site.astro';
+import { authorsWithCounts } from '@/lib/content';
+const authors = await authorsWithCounts();
+---
+<Site title="Authors" description="The people who write for Millennial Decodes." path="/authors">
+  <div class="band"><div class="wrap"><h1 class="fat">Authors</h1></div></div>
+  <section class="block wrap grid">{authors.map((a) => <div class="bio"><Face author={a} /><div><h2><a href={`/author/${a.slug}`}>{a.name}</a></h2><p class="mute">{[a.role, `${a.count} ${a.count === 1 ? 'article' : 'articles'}`].filter(Boolean).join(', ')}</p><p>{a.bio}</p></div></div>)}</section>
+</Site>

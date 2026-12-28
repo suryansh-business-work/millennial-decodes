@@ -1,0 +1,9 @@
+---
+import Admin from '@/layouts/Admin.astro';
+import { runAction } from '@/lib/actions';
+import { fmtDateTime } from '@/lib/util';
+const page = Math.max(1, Number(Astro.url.searchParams.get('page')) || 1);
+const rows = (await runAction('list_activity', { page, pageSize: 60 }, { actor: 'panel', via: 'admin' })) as any[];
+---
+<Admin title="Activity"><div class="bar"><h1>Activity</h1></div><div class="box flush scroll" tabindex="0" role="region" aria-label="Activity">{rows.length ? <table><thead><tr><th>When</th><th>Who</th><th>From</th><th>What</th><th>Details</th><th>Result</th></tr></thead><tbody>{rows.map((l) => <tr><td class="hint">{fmtDateTime(l.at)}</td><td>{l.actor}</td><td>{l.via === 'mcp' ? 'MCP' : 'Panel'}</td><td>{l.action.replaceAll('_', ' ')}</td><td>{l.summary}</td><td><span class={`st ${l.ok ? 'live' : 'trash'}`}>{l.ok ? 'done' : 'failed'}</span></td></tr>)}</tbody></table> : <p class="empty">Nothing yet.</p>}</div>
+  <div class="row" style="margin-top:1rem">{page > 1 && <a class="btn" href={`?page=${page - 1}`}>Newer</a>}{rows.length === 60 && <a class="btn" href={`?page=${page + 1}`}>Older</a>}</div></Admin>

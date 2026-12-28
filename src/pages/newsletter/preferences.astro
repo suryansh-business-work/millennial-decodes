@@ -1,0 +1,20 @@
+---
+import Site from '@/layouts/Site.astro';
+import { getSettings } from '@/lib/content';
+import { letterPage } from '@/lib/letterpage';
+import { setChoices } from '@/lib/newsletter';
+const { who, done, error } = await letterPage(Astro, (s, f) => setChoices(s, { newPosts: f.has('newPosts'), weekly: f.has('weekly') }));
+const t = Astro.url.searchParams.get('t') ?? '', { newsletter: n } = await getSettings(), day = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][n.weekday];
+---
+<Site title="Choose your mails" path="/newsletter/preferences" noindex quiet>
+  <div class="band"><div class="wrap"><h1 class="fat">Your mails</h1>{who && <p class="lead">Settings for {who.email}</p>}</div></div>
+  <section class="block wrap letter">
+    {!who ? <><p>The link does not work any more. Open the one in our newest mail to you.</p><a class="btn" href="/">Go to the home page</a></>
+      : who.status !== 'active' ? <><p>{who.status === 'pending' ? 'Confirm your address first. After that you can choose.' : 'You are not subscribed at the moment.'}</p><a class="btn go" href={`/newsletter/confirm?t=${t}`}>{who.status === 'pending' ? 'Confirm my address' : 'Subscribe again'}</a></>
+      : <>{done && <p class="saved" role="status">Saved. {who.prefs.newPosts || who.prefs.weekly ? 'You only get what is ticked.' : 'Nothing is ticked, so no more newsletters come.'}</p>}{error && <p class="told bad" role="alert">{error}</p>}
+        <form method="post"><fieldset><legend>What should we send you?</legend>
+          <label class="tick"><input type="checkbox" name="newPosts" checked={who.prefs.newPosts} /><span><b>New stories</b>A mail when a new reel and article are out.</span></label>
+          <label class="tick"><input type="checkbox" name="weekly" checked={who.prefs.weekly} /><span><b>Weekly picks</b>A few stories from the archive, every {day}.</span></label></fieldset>
+          <p class="btns"><button class="btn go">Save</button><a class="btn" href={`/newsletter/unsubscribe?t=${t}`}>Stop all mails</a></p></form></>}
+  </section>
+</Site>

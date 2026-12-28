@@ -1,0 +1,17 @@
+You just drove through a toll gate without paying. The barrier opened, but your balance didn't move. The ninety rupee text only showed up miles later. So who let you through for free?
+
+This is FASTag, India's toll sticker. It lifts barriers more than ten million times a day. And nobody forgot to charge you. It was designed this way.
+
+Picture the strict version. The gate reads your tag, asks your bank, waits for the money, and only then opens. That works, until the bank's server has a slow day. Now every lane is stuck, waiting on one computer. So the toll flips the order. Let the car go, and settle the bill later.
+
+As you pass, the gate writes a tiny record: your tag, the lane, and the time. That record joins a queue, and the queue feeds the bank, one record at a time. This is called asynchronous processing. The work still gets done, just not while you wait.
+
+But what if the network drops halfway? The toll can't tell if the record arrived, so it sends it again. Two records, one crossing. Do you pay twice? No. Every crossing carries a unique ID. If the bank sees the same ID again, it throws the copy away. That's idempotency. Same request, any number of times, one charge.
+
+So can an empty tag sneak through too? Not for long. The gate never checks your balance. It checks a denylist: a list of tags to stop. Drop below your bank's limit, and the bank adds your tag to that list. Next time, the barrier stays shut.
+
+But out on the highway, the network is unreliable. So every lane keeps its own copy of the list. That's a cache. If the network dies, cars keep moving, and the records wait until it's back. The catch? A copy can be out of date. Your balance can hit zero, and the lane won't know yet.
+
+So NPCI, the network behind FASTag, set a one hour rule. Listed less than an hour before you crossed? The toll is valid, and you pay. Listed for more than an hour, and the gate still opened? The payment is rejected, and the toll takes the loss. But recharge within ten minutes of crossing, and it goes through after all.
+
+So next time, count the seconds until that text arrives, and tell me in the comments. Send this to the friend who thinks the toll was free. And follow for more system design, made simple.

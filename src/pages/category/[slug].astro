@@ -1,0 +1,18 @@
+---
+import Crumbs from '@/components/Crumbs.astro';
+import Listing from '@/components/Listing.astro';
+import Site from '@/layouts/Site.astro';
+import { categoriesWithCounts, getSettings, listLive } from '@/lib/content';
+import { crumbsNode, pageParam } from '@/lib/seo';
+const c = (await categoriesWithCounts()).find((x) => x.slug === Astro.params.slug);
+if (!c) return Astro.rewrite('/404');
+const r = await listLive({ filter: { category: c.slug }, page: pageParam(Astro.url), size: (await getSettings()).postsPerPage });
+if (r.page > r.pages) return Astro.rewrite('/404');
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Topics', url: '/topics' }, { name: c.name, url: `/category/${c.slug}` }];
+const n = r.page > 1 ? `, page ${r.page}` : '';
+---
+<Site title={(c.seoTitle || `${c.name}: articles and videos`) + n} description={c.seoDescription || c.description || `Articles and short videos about ${c.name}, explained in plain language.`} path={`/category/${c.slug}${r.page > 1 ? `?page=${r.page}` : ''}`} noindex={!r.total}
+  ld={[crumbsNode(crumbs), { '@type': 'CollectionPage', name: c.name, description: c.description || undefined }]}>
+  <div class:list={['band', `on-${c.color}`]}><div class="wrap"><Crumbs items={crumbs} /><h1 class="fat">{c.name}</h1>{c.description && <p class="lead">{c.description}</p>}</div></div>
+  <Listing {...r} />
+</Site>

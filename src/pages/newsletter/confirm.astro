@@ -1,0 +1,15 @@
+---
+import Site from '@/layouts/Site.astro';
+import { letterPage } from '@/lib/letterpage';
+import { confirm } from '@/lib/newsletter';
+const { who } = await letterPage(Astro, confirm);
+const t = Astro.url.searchParams.get('t') ?? '', on = who?.status === 'active';
+---
+<Site title="Confirm your address" path="/newsletter/confirm" noindex quiet>
+  <div class="band"><div class="wrap"><h1 class="fat">{!who ? 'This link is old' : on ? 'You are in!' : 'One last tap'}</h1></div></div>
+  <section class="block wrap letter">
+    {!who ? <><p>The link does not work any more. Sign up again and you get a fresh one.</p><a class="btn go" href="/#newsletter">Sign up again</a></>
+      : on ? <><p>A welcome mail is on its way to <b>{who.email}</b>. Meanwhile, there is plenty to read.</p><p class="btns"><a class="btn go" href="/blog">Read something</a><a class="btn" href={`/newsletter/preferences?t=${t}`}>Choose your mails</a></p></>
+      : <form method="post"><p>Send new stories to <b>{who.email}</b>?</p><button class="btn go">Yes, sign me up</button></form>}
+  </section>
+</Site>

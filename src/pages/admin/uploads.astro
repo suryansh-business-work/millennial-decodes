@@ -1,0 +1,27 @@
+---
+/** Everything that was uploaded, and the space it takes. */
+import Storage from '@/components/admin/Storage.astro';
+import Upload from '@/components/admin/Upload.astro';
+import Admin from '@/layouts/Admin.astro';
+import { runAction } from '@/lib/actions';
+import { fmtBytes, fmtDateTime, fmtDuration } from '@/lib/util';
+const b = Astro.locals.adminBase, q = Astro.url.searchParams, page = Math.max(1, Number(q.get('page')) || 1);
+const kinds = { any: 'Everything', video: 'Videos', image: 'Images' } as const, kind = (q.get('kind') ?? '') in kinds ? (q.get('kind') as keyof typeof kinds) : 'any', sort = q.get('sort') === 'largest' ? 'largest' : 'newest';
+const r = (await runAction('list_uploads', { kind, sort, page, pageSize: 40 }, { actor: 'panel', via: 'admin' })) as any;
+const link = (o: Record<string, string>) => `${b}/uploads?${new URLSearchParams({ kind, sort, ...o })}`;
+const parts = ([['Videos', r.totals.videos], ['Light copies for phones', r.totals.phoneCopies], ['Short previews', r.totals.previews], ['Images', r.totals.images], ['Thumbnails and smaller sizes', r.totals.pictures]] as [string, number][]).filter((p) => p[1]);
+---
+<Admin title="Uploads and space"><div class="bar"><div class="head"><h1>Uploads and space</h1><p class="mute">What you uploaded, how big it is, and what is left.</p></div></div>
+  <div class="upload-row"><Upload to="media" accept="image/*,video/mp4,video/quicktime,video/webm" multiple text="Drop images or videos here, or click to choose" hint="You see the progress here. Videos also get a light copy for phones." /><Storage /></div>
+  {parts.length > 0 && <section class="box parts"><h2>{fmtBytes(r.totals.all)} in {kinds[kind].toLowerCase()}</h2><ul>{parts.map(([n, v]) => <li><span>{n}</span><i style={`width:${Math.max(1, (v / Math.max(...parts.map((p) => p[1]))) * 100).toFixed(1)}%`}></i><b>{fmtBytes(v)}</b></li>)}</ul></section>}
+  <div class="bar" style="margin:1.4rem 0 0"><nav class="tabs" aria-label="Kind of file" style="flex:1;margin:0">{(Object.keys(kinds) as (keyof typeof kinds)[]).map((k) => <a href={link({ kind: k, page: '1' })} aria-current={k === kind ? 'page' : undefined}>{kinds[k]}</a>)}</nav>
+    <span class="row"><span class="hint">Show first</span>{(['newest', 'largest'] as const).map((s) => <a class:list={['btn', 'small', { go: s === sort }]} href={link({ sort: s, page: '1' })} aria-current={s === sort ? 'true' : undefined}>{s === 'newest' ? 'Newest' : 'Largest'}</a>)}</span></div>
+  {r.uploads.length ? <div class="box flush scroll" tabindex="0" role="region" aria-label="Uploads"><table class="ups"><thead><tr><th>File</th><th>Space</th><th>Kept on</th><th>Used in</th><th>Uploaded</th><th><span class="sr">Delete</span></th></tr></thead><tbody>{r.uploads.map((u: any) => <tr>
+    <td><div class="upfile">{u.thumb ? <img src={u.thumb} alt="" loading="lazy" /> : <span class="noimg"></span>}<div><a class="t" href={u.url} target="_blank" rel="noopener">{u.filename}</a><div class="hint">{u.kind === 'video' ? `Video, ${fmtDuration(u.duration)}, ` : u.generated ? 'Drawn banner, ' : 'Image, '}{u.width} x {u.height}</div></div></div></td>
+    <td class="num"><b>{fmtBytes(u.bytes.total)}</b>{u.bytes.total > u.bytes.main && <details class="hint"><summary>Details</summary>File {fmtBytes(u.bytes.main)}{u.bytes.phone > 0 && <><br />Phone copy {fmtBytes(u.bytes.phone)}</>}{u.bytes.preview > 0 && <><br />Preview {fmtBytes(u.bytes.preview)}</>}{u.bytes.pictures > 0 && <><br />Pictures {fmtBytes(u.bytes.pictures)}</>}</details>}</td>
+    <td>{u.store === 'imagekit' ? 'ImageKit' : 'My server'}</td>
+    <td>{u.usedBy.length ? u.usedBy.map((x: string) => <div class="hint">{x}</div>) : <span class="st">Not used</span>}</td>
+    <td class="hint">{fmtDateTime(u.uploadedAt)}</td>
+    <td>{!u.usedBy.length && <button class="btn small bad" data-do="delete_media" data-args={JSON.stringify({ mediaId: u.id })} data-confirm={`Delete "${u.filename}" forever? This frees ${fmtBytes(u.bytes.total)}.`} aria-label={`Delete ${u.filename}`}>Delete</button>}</td></tr>)}</tbody></table></div> : <p class="box empty">Nothing uploaded yet.</p>}
+  {r.pages > 1 && <div class="row" style="margin-top:1rem">{page > 1 && <a class="btn" href={link({ page: String(page - 1) })}>Back</a>}<span>Page {page} of {r.pages}</span>{page < r.pages && <a class="btn" href={link({ page: String(page + 1) })}>Next</a>}</div>}
+</Admin>

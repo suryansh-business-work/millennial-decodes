@@ -1,0 +1,114 @@
+name: Deploy
+
+# Every push to main: test and build the image side by side, then start it on the server.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time. A newer push waits for the running one and replaces any that still waits.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+env:
+  IMAGE: suryanshbusiness/millennial-decodes
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  image:
+    name: Docker image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Tell Slack
+        run: .github/tell-slack.sh started
+        env:
+          DEPLOY_HOOK_SECRET: ${{ secrets.DEPLOY_HOOK_SECRET }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build the site
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+        env:
+          ASTRO_TELEMETRY_DISABLED: 1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build and push
+        id: push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          push: true
+          provenance: false
+          build-args: COMMIT=${{ github.sha }}
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+        env:
+          DOCKER_BUILD_RECORD_UPLOAD: false
+
+  deploy:
+    name: Go live
+    needs: [test, image]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://millennialdecodes.com
+    steps:
+      - name: Start the new version on the server
+        run: |
+          install -m 700 -d ~/.ssh
+          install -m 600 /dev/null ~/.ssh/deploy
+          printf '%s\n' "$KEY" > ~/.ssh/deploy
+          printf 'blog %s\n' "$HOST_KEY" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes -o HostKeyAlias=blog -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=20 -o ConnectionAttempts=3 -o ServerAliveInterval=15 "root@$HOST" "release $DIGEST"
+        env:
+          KEY: ${{ secrets.VPS_SSH_KEY }}
+          HOST: ${{ secrets.VPS_HOST }}
+          HOST_KEY: ${{ secrets.VPS_HOST_KEY }}
+          DIGEST: ${{ needs.image.outputs.digest }}
+      - name: Check the live site
+        run: |
+          for _ in $(seq 20); do
+            [ "$(curl -s --max-time 10 https://millennialdecodes.com/healthz)" = "ok $GITHUB_SHA" ] && ok=1 && break
+            sleep 3
+          done
+          [ -n "${ok:-}" ] || { echo "The new version does not answer"; exit 1; }
+          for url in https://millennialdecodes.com/ https://millennialdecodes.com/reels https://millennialdecodes.com/blog https://millennialdecodes.com/sitemap.xml https://admin.millennialdecodes.com/login; do
+            curl -sS --fail --max-time 20 --output /dev/null --write-out "%{http_code} %{time_total}s $url\n" "$url"
+          done
+
+  report:
+    name: Tell Slack
+    if: always()
+    needs: [test, image, deploy]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: .github/tell-slack.sh ${{ needs.deploy.result == 'success' && 'finished' || 'failed' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_HOOK_SECRET: ${{ secrets.DEPLOY_HOOK_SECRET }}

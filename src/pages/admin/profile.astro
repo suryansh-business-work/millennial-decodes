@@ -1,0 +1,25 @@
+---
+import Admin from '@/layouts/Admin.astro';
+import { col } from '@/lib/db';
+import { fmtDateTime } from '@/lib/util';
+const u = (await (await col.users()).findOne({ _id: Astro.locals.user!.id }))!;
+const devices = await (await col.sessions()).countDocuments({ userId: u._id, expiresAt: { $gt: new Date() } });
+---
+<Admin title="Profile"><div class="bar"><div class="head"><h1>Profile</h1><p class="mute">What you use to sign in to this admin panel. Visitors never see it.</p></div></div>
+  {!u.passwordChangedAt && <p class="box alert"><b>You still use the first password.</b> Choose your own below.</p>}
+  <div class="two">
+    <form class="box" data-auth="profile"><h2>Your account</h2>
+      <label class="f"><span>Name</span><span class="hint">Shown in the activity log.</span><input name="name" value={u.name} required minlength="2" maxlength="60" autocomplete="name" /></label>
+      <label class="f"><span>Username</span><span class="hint">3 to 30 characters. You can sign in with this or with your email.</span><input name="username" value={u.username} required minlength="3" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9._\-]+" autocomplete="username" autocapitalize="none" spellcheck="false" /></label>
+      <label class="f"><span>Email</span><input name="email" type="email" value={u.email} required autocomplete="email" /></label>
+      <label class="f"><span>Current password</span><span class="hint">Needed to save these changes.</span><input name="current" type="password" required autocomplete="current-password" /></label>
+      <p class="error" role="alert"></p><button class="btn go">Save account</button></form>
+    <form class="box" data-auth="password"><h2>Password</h2><input type="text" name="username-hint" value={u.username ?? u.email} autocomplete="username" hidden data-skip />
+      <p class="hint" style="margin-bottom:1rem">{u.passwordChangedAt ? `Last changed ${fmtDateTime(u.passwordChangedAt)}.` : 'Never changed.'} After a change you sign in again on every device.</p>
+      <label class="f"><span>Current password</span><input name="current" type="password" autocomplete="current-password" required /></label>
+      <label class="f"><span>New password</span><span class="hint">At least 12 characters. A few random words work well.</span><input name="next" type="password" autocomplete="new-password" minlength="12" required /></label>
+      <label class="f"><span>New password again</span><input name="again" type="password" autocomplete="new-password" minlength="12" required data-same="next" /></label>
+      <p class="error" role="alert"></p><button class="btn go">Change password</button></form>
+    <form class="box" data-auth="others"><h2>Signed-in devices</h2><p style="margin-bottom:1rem">{devices === 1 ? 'Only this browser is signed in.' : `${devices} browsers are signed in, with this one.`}</p>{devices > 1 && <button class="btn">Sign out the others</button>}<p class="error" role="alert"></p></form>
+  </div>
+</Admin>

@@ -1,0 +1,6 @@
+---
+import type { Chapter } from '@/lib/types';
+import { fmtDuration } from '@/lib/util';
+const { chapters = [] } = Astro.props as { chapters?: Chapter[] };
+---
+{chapters.length > 0 && <div class="chapters"><h2>Jump to</h2><ol>{chapters.map((c) => <li><button type="button" data-seek={c.at}><time>{fmtDuration(c.at) || '0:00'}</time><span>{c.title}</span></button></li>)}</ol></div>}

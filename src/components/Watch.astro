@@ -1,0 +1,7 @@
+---
+import type { Social } from '@/lib/types';
+import Icon from './Icon.astro';
+const { social, title = 'Watch it on' } = Astro.props as { social: Social; title?: string };
+const list = ([['instagram', 'Instagram'], ['youtube', 'YouTube'], ['facebook', 'Facebook'], ['linkedin', 'LinkedIn']] as const).filter(([k]) => social[k]);
+---
+{list.length > 0 && <div class="watch"><h2>{title}</h2><ul>{list.map(([k, n]) => <li><a href={social[k]} target="_blank" rel="noopener"><Icon name={k} />{n}</a></li>)}</ul></div>}

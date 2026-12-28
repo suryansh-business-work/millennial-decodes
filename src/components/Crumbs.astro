@@ -1,0 +1,5 @@
+---
+interface Props { items: { name: string; url: string }[]; linkAll?: boolean }
+const { items, linkAll } = Astro.props;
+---
+<nav aria-label="Breadcrumb"><ol class="crumbs" style="padding:0;margin-top:0;list-style:none">{items.map((c, i) => <li>{linkAll || i < items.length - 1 ? <a href={c.url}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}</ol></nav>

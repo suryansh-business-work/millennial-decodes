@@ -1,0 +1,96 @@
+---
+import '@fontsource/titan-one/latin-400.css';
+import '@fontsource-variable/bricolage-grotesque/wght.css';
+import '@/styles/site.css';
+import '@/styles/play.css';
+import '@/styles/talk.css';
+import '@/styles/motion.css';
+import '@/styles/choices.css';
+import titan from '@fontsource/titan-one/files/titan-one-latin-400-normal.woff2?url';
+import body from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import Icon from '@/components/Icon.astro';
+import ProfileLinks from '@/components/ProfileLinks.astro';
+import SignUp from '@/components/SignUp.astro';
+import { getSettings } from '@/lib/content';
+import { getKeys } from '@/lib/keys';
+import { abs, jsonLd } from '@/lib/seo';
+
+interface Props {
+  title?: string; description?: string; path: string; image?: string; type?: 'website' | 'article' | 'profile' | 'video.other'; noindex?: boolean; canonical?: string;
+  ld?: unknown[]; published?: Date | null; modified?: Date; section?: string; tags?: string[]; videoUrl?: string; prev?: string; next?: string;
+  /** The full-screen reels page: slim header, no footer. */
+  feed?: boolean;
+  /** Pages with a personal link in the address: no visitor statistics, no sign-up form. */
+  quiet?: boolean;
+}
+const p = Astro.props;
+const s = await getSettings();
+/* The Google tag goes on every public page, never on previews inside the admin panel. */
+const ga = Astro.locals.isAdminHost || p.quiet ? undefined : (await getKeys()).analyticsId;
+const title = p.title ? (p.title.length > 44 ? p.title : `${p.title} | ${s.siteName}`) : `${s.siteName}: ${s.tagline}`;
+const description = (p.description || s.description).slice(0, 300);
+const canonical = p.canonical || abs(p.path);
+const image = abs(p.image ?? '/og.jpg');
+const here = Astro.url.pathname;
+const nav = [['/reels', 'Reels'], ['/blog', 'Articles'], ['/topics', 'Topics'], ['/about', 'About']] as const;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline src="/early.js"></script>
+    {ga && <><script is:inline src="/ga.js" data-id={ga}></script><script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}></script></>}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {p.noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+    {!p.noindex && <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1" />}
+    {p.prev && <link rel="prev" href={p.prev} />}{p.next && <link rel="next" href={p.next} />}
+    <meta property="og:site_name" content={s.siteName} /><meta property="og:type" content={p.type ?? 'website'} />
+    <meta property="og:title" content={p.title ?? title} /><meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} /><meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+    {p.videoUrl && <><meta property="og:video" content={abs(p.videoUrl)} /><meta property="og:video:type" content="video/mp4" /></>}
+    {p.published && <meta property="article:published_time" content={p.published.toISOString()} />}
+    {p.modified && <meta property="article:modified_time" content={p.modified.toISOString()} />}
+    {p.section && <meta property="article:section" content={p.section} />}
+    {p.tags?.map((t) => <meta property="article:tag" content={t} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    {s.googleVerification && <meta name="google-site-verification" content={s.googleVerification} />}
+    {s.bingVerification && <meta name="msvalidate.01" content={s.bingVerification} />}
+    <meta name="theme-color" content="#ffd400" />
+    <link rel="icon" href="/favicon.png" type="image/png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={s.siteName} href="/rss.xml" />
+    <link rel="preload" href={titan} as="font" type="font/woff2" crossorigin /><link rel="preload" href={body} as="font" type="font/woff2" crossorigin />
+    {p.ld && <script is:inline type="application/ld+json" set:html={jsonLd(p.ld.filter(Boolean))} />}
+  </head>
+  <body class:list={{ 'is-feed': p.feed, 'is-read': p.type === 'article' }}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top"><div class="wrap">
+      <a class="brand" href="/" aria-label={`${s.siteName}, home`}><img src="/logo-mark.webp" width="229" height="192" alt="" /></a>
+      <nav class="nav" aria-label="Main">{nav.map(([h, n]) => <a href={h} aria-current={here === h ? 'page' : undefined}>{n}</a>)}</nav>
+      <form class="find" action="/search" role="search"><label class="sr" for="q">Search articles</label><input id="q" name="q" type="search" placeholder="Search" required maxlength="100" /><button aria-label="Search"><Icon name="search" /></button></form>
+      <button type="button" class="round reader" data-open-reading aria-label="Reading settings: text size, contrast, motion" title="Reading settings"><Icon name="person" size={24} /></button>
+    </div></header>
+    <main id="main"><slot /></main>
+    {!p.feed && <footer class="foot"><div class="wrap">
+      <img src="/icon-192.png" width="192" height="192" alt="" />
+      <div><p>{s.description}</p><ProfileLinks links={s.links} /></div>
+      {!p.quiet && s.newsletter.enabled && <div class="foot-mail"><h2>New stories by mail</h2><SignUp source="footer" /></div>}
+      <nav aria-label="Footer"><a href="/reels">Reels</a><a href="/blog">Articles</a><a href="/videos">All videos</a><a href="/topics">Topics</a><a href="/authors">Authors</a><a href="/about">About</a><a href="/rss.xml">RSS</a><a href="/privacy">Privacy</a><button type="button" data-open-reading>Accessibility</button><button type="button" data-cookies>Cookies</button></nav>
+    </div></footer>}
+    <dialog class="pop" id="share" aria-labelledby="share-title"><h2 id="share-title">Share this</h2><p data-what></p>
+      <ul>{([['whatsapp', 'WhatsApp'], ['linkedin', 'LinkedIn'], ['facebook', 'Facebook'], ['x', 'X']] as const).map(([k, n]) => <li><a data-to={k} href="#" target="_blank" rel="noopener"><Icon name={k} size={24} />{n}</a></li>)}<li><button type="button" data-to="copy"><Icon name="link" size={24} /><span>Copy link</span></button></li><li hidden><button type="button" data-to="more"><Icon name="share" size={24} />More apps</button></li></ul>
+      <form method="dialog"><button class="round" aria-label="Close"><Icon name="close" size={18} /></button></form></dialog>
+    <dialog class="pop" id="reading" aria-labelledby="reading-title"><h2 id="reading-title">Make it easier to read</h2><p>Saved in this browser, for every page.</p>
+      <form data-reading><fieldset class="sizes"><legend>Text size</legend>{[['100', 'Normal'], ['115', 'Bigger'], ['130', 'Big'], ['150', 'Huge']].map(([v, n]) => <label><input type="radio" name="size" value={v} /><span>{n}</span></label>)}</fieldset>
+        {([['contrast', 'Stronger contrast', 'Plain white pages with black text'], ['calm', 'Less motion', 'No animations, no previews that play by themselves'], ['links', 'Underline every link', 'So links do not depend on colour'], ['font', 'Simpler letters', 'A plain font for all text'], ['space', 'More space', 'More room between letters, words and lines']] as const).map(([k, t, d]) => <label class="tick"><input type="checkbox" name={k} /><span><b>{t}</b>{d}</span></label>)}
+        <button type="reset" class="btn">Back to normal</button></form>
+      <form method="dialog"><button class="round" aria-label="Close"><Icon name="close" size={18} /></button></form></dialog>
+    <section id="cookies" class="cookies" aria-labelledby="cookies-title" data-measured={ga ? '' : undefined} hidden><h2 id="cookies-title" tabindex="-1">Can we count your visit?</h2>
+      <p>{ga ? 'Google Analytics shows us which stories people read. It sets cookies only if you say yes. The rest of the site works either way.' : 'Right now this site only uses what it needs to work. If we add visitor statistics, your choice here counts.'} <a href="/privacy">More about privacy</a></p><p class="mute" data-now></p>
+      <div class="btns"><button type="button" class="btn" data-allow="all">Yes, that is fine</button><button type="button" class="btn" data-allow="needed">No, only what is needed</button></div></section>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script>import '@/scripts/site';</script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+---
+import Crumbs from '@/components/Crumbs.astro';
+import Listing from '@/components/Listing.astro';
+import Site from '@/layouts/Site.astro';
+import { getSettings, listLive } from '@/lib/content';
+import { col } from '@/lib/db';
+import { crumbsNode, pageParam } from '@/lib/seo';
+const t = await (await col.tags()).findOne({ slug: Astro.params.slug! });
+if (!t) return Astro.rewrite('/404');
+const r = await listLive({ filter: { tags: t.slug }, page: pageParam(Astro.url), size: (await getSettings()).postsPerPage });
+if (r.page > r.pages) return Astro.rewrite('/404');
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Topics', url: '/topics' }, { name: t.name, url: `/tag/${t.slug}` }];
+---
+<Site title={`${t.name} explained${r.page > 1 ? `, page ${r.page}` : ''}`} description={t.description || `Every article and video about ${t.name}, explained in plain language.`} path={`/tag/${t.slug}${r.page > 1 ? `?page=${r.page}` : ''}`} noindex={!r.total} ld={[crumbsNode(crumbs)]}>
+  <div class="band"><div class="wrap"><Crumbs items={crumbs} /><h1 class="fat">{t.name}</h1><p class="lead">{t.description || `${r.total} ${r.total === 1 ? 'article' : 'articles'} with this tag.`}</p></div></div>
+  <Listing {...r} />
+</Site>

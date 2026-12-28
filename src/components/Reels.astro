@@ -1,0 +1,10 @@
+---
+import type { Engagement, VideoView } from '@/lib/types';
+import Reel from './Reel.astro';
+interface Props { videos: VideoView[]; n?: Record<string, Engagement>; feed?: boolean }
+const { videos, n, feed } = Astro.props;
+const to = (v: VideoView) => (feed && v.media ? `/reels?v=${v.slug}` : v.url);
+---
+<div class="reels">
+  {videos.map((v) => <div class="item"><Reel video={v} href={to(v)} n={n?.[v._id]} /><a href={to(v)}><h3>{v.title}</h3></a></div>)}
+</div>

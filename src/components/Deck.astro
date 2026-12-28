@@ -1,0 +1,36 @@
+---
+/** The home banner: a stack of reels you can swipe, next to the text that belongs to the one on top. */
+import type { ReelView } from '@/lib/content';
+import { fmtDuration } from '@/lib/util';
+import Glasses from './Glasses.astro';
+import Headline from './Headline.astro';
+import Icon from './Icon.astro';
+import Pic from './Pic.astro';
+interface Props { reels: ReelView[]; title: string; text: string }
+const { reels, title, text } = Astro.props;
+const many = reels.length > 1;
+---
+<section class="band hero" aria-roledescription={many ? 'carousel' : undefined} aria-label="Latest reels" data-deck={many ? '' : undefined}><div class="wrap">
+  <div class="intro"><Headline text={title} /><p class="lead">{text}</p></div>
+  {reels.length > 0 && <div class="stack" data-stack>
+    {reels.map(({ video: v }, i) => <a class="phone" href={`/reels?v=${v.slug}`} style={`--d:${i}`} data-on={i === 0 ? '' : undefined} draggable="false" tabindex={i ? -1 : undefined}>
+      <span class="sr">Watch: {v.title}</span>
+      <Glasses class="shades" />
+      <span class="shot">{v.media?.posterUrl && <Pic media={v.media} sizes="320px" alt="" eager={i === 0} />}{v.media?.previewUrl && <video class="peek" data-src={v.media.previewUrl} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>}<span class="play"><Icon name="play" size={30} /></span><span class="len">{fmtDuration(v.media?.duration)}</span></span>
+    </a>)}
+  </div>}
+  {reels.length > 0 && <div class="picks">
+    <div class="panels">{reels.map(({ video: v, post: p }, i) => <div class="pick" data-on={i === 0 ? '' : undefined} inert={i > 0} role="group" aria-label={many ? `${i + 1} of ${reels.length}` : undefined}>
+      {p?.categoryDoc && <a class="chip" href={`/category/${p.categoryDoc.slug}`}>{p.categoryDoc.name}</a>}
+      <h2><a href={p?.url ?? v.url}>{p?.title ?? v.title}</a></h2>
+      <p>{p?.excerpt ?? v.description}</p>
+      <div class="btns"><a class="btn go" href={`/reels?v=${v.slug}`}><Icon name="play" size={16} />Watch the reel</a>{p && <a class="btn" href={p.url}>Read the full story</a>}</div>
+    </div>)}</div>
+    {many && <div class="deckbar">
+      <button type="button" class="round" data-prev aria-label="Previous reel"><Icon name="left" /></button>
+      <div class="pips">{reels.map(({ video: v }, i) => <button type="button" data-to={i} aria-label={`Show reel ${i + 1}: ${v.title}`} aria-current={i === 0 ? 'true' : undefined}><i></i></button>)}</div>
+      <button type="button" class="round" data-next aria-label="Next reel"><Icon name="right" /></button>
+      <button type="button" class="round quiet" data-hold aria-pressed="false" aria-label="Pause the slider"><span class="a"><Icon name="pause" size={16} /></span><span class="b"><Icon name="play" size={16} /></span></button>
+    </div>}
+  </div>}
+</div></section>

@@ -1,0 +1,15 @@
+This candidate got rejected from a system design interview, for saying one MySQL database could run an entire food delivery app. The next candidate said a single order needs six databases. And got the job. Let's see why. And stay for the last one, because it can guess your next craving.
+
+It's late, you're hungry, and you open the app. To log in, you get a one-time code. That code is stored in Redis, which keeps data in memory instead of on disk, so it's extremely fast. Five minutes later, Redis deletes the code on its own. But memory is expensive, so you can't keep everything in there.
+
+Now you search for pepperoni pizza, but you spell it wrong. A normal MySQL query looks for the exact spelling, so it finds nothing. That's why search runs on Elasticsearch. Even with a letter or two missing, it finds the closest match, and shows you the right dish.
+
+Next, the menu. A pizza has a crust. A cake has a message. A soda has a size. Force them all into one fixed table, and half the columns sit empty. So the menu lives in MongoDB, where every item is its own JSON document, with its own fields.
+
+Now you pay eighteen dollars. The payment, the order, and the message to the restaurant all have to be saved together. Postgres wraps them in one transaction. Either all three are saved, or none of them are. If the server crashes halfway, it rolls everything back. And yes, MySQL can do this too. So on this one, the first candidate was right.
+
+Now you're watching your courier on the map. Imagine a hundred thousand couriers, each sending a location every five seconds. That's twenty thousand writes, every single second. Cassandra spreads them across many servers. And it doesn't look up the old entry first. It just adds a new one. That's how it keeps up.
+
+The next day, the app suggests garlic bread. But you never searched for it. That's a vector database. Every dish is turned into a list of numbers, called an embedding, and similar dishes get similar numbers. The closest match to your pizza? Garlic bread.
+
+So MySQL was never the mistake. The mistake was using one database for every job. For a small app, one is plenty. But at millions of orders, you pick the right database for each job. Send this to the friend who uses MySQL for everything. And follow for more system design, made simple.

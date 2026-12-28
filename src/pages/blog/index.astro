@@ -1,0 +1,14 @@
+---
+import Listing from '@/components/Listing.astro';
+import Site from '@/layouts/Site.astro';
+import { getSettings, listLive } from '@/lib/content';
+import { crumbsNode, pageParam } from '@/lib/seo';
+const s = await getSettings();
+const r = await listLive({ page: pageParam(Astro.url), size: s.postsPerPage });
+if (r.page > r.pages) return Astro.rewrite('/404');
+const q = r.page > 1 ? `?page=${r.page}` : '';
+---
+<Site title={r.page > 1 ? `All articles, page ${r.page}` : 'All articles'} description={`Every article from ${s.siteName}: ${s.heroText}`} path={`/blog${q}`} ld={[crumbsNode([{ name: 'Home', url: '/' }, { name: 'Articles', url: '/blog' }])]}>
+  <div class="band"><div class="wrap"><h1 class="fat">Articles</h1><p class="lead">{s.heroText}</p></div></div>
+  <Listing {...r} />
+</Site>

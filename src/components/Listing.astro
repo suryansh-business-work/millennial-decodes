@@ -1,0 +1,11 @@
+---
+import type { PostView } from '@/lib/types';
+import Card from './Card.astro';
+import Pages from './Pages.astro';
+const { posts, page, pages, empty = 'No articles here yet.' } = Astro.props as { posts: PostView[]; page: number; pages: number; empty?: string };
+---
+<section class="block wrap">
+  {posts.length > 0 && <h2 class="sr">Articles</h2>}
+  {posts.length ? <div class="grid">{posts.map((p) => <Card post={p} solo={posts.length === 1} />)}</div> : <p class="none">{empty}</p>}
+  <Pages page={page} pages={pages} />
+</section>

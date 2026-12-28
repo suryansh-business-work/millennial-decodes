@@ -1,0 +1,7 @@
+---
+import type { AuthorView } from '@/lib/types';
+import Glasses from './Glasses.astro';
+import Pic from './Pic.astro';
+const { author, big } = Astro.props as { author: AuthorView; big?: boolean };
+---
+<span class:list={['face', { big }]}>{author.avatar ? <Pic media={author.avatar} sizes="132px" alt="" /> : <Glasses />}</span>

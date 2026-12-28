@@ -1,0 +1,12 @@
+---
+import ProfileLinks from '@/components/ProfileLinks.astro';
+import Site from '@/layouts/Site.astro';
+import { getSettings } from '@/lib/content';
+import { renderMarkdown } from '@/lib/markdown';
+import { orgNode } from '@/lib/seo';
+const s = await getSettings();
+---
+<Site title="About" description={s.description} path="/about" ld={[{ '@type': 'AboutPage', name: `About ${s.siteName}` }, orgNode(s)]}>
+  <div class="band"><div class="wrap"><h1 class="fat">About</h1></div></div>
+  <section class="block wrap"><div class="prose" style="max-width:42rem" set:html={renderMarkdown(s.about).html} /><ProfileLinks links={s.links} /></section>
+</Site>

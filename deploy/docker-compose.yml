@@ -1,0 +1,29 @@
+# Millennial Decodes blog. Separate project, network and database: nothing is shared with the other apps on this server.
+name: millennialdecodes
+services:
+  web:
+    # release.sh puts the image that GitHub Actions built behind this name.
+    image: millennialdecodes-web:live
+    pull_policy: never
+    restart: unless-stopped
+    env_file: .env
+    environment: { HOST: 0.0.0.0, PORT: "4330", MEDIA_DIR: /media }
+    ports: ["127.0.0.1:4330:4330"]
+    volumes: ["/srv/millennialdecodes/media:/media"]
+    depends_on: { mongo: { condition: service_healthy } }
+    mem_limit: 768m
+    cpus: 1
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.25", "--bind_ip_all"]
+    env_file: mongo.env
+    volumes: ["db:/data/db"]
+    mem_limit: 640m
+    cpus: 0.75
+    healthcheck: { test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"], interval: 30s, timeout: 10s, start_period: 30s }
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+volumes: { db: {} }

@@ -1,0 +1,7 @@
+---
+/** Big lettering from the logo. Each word starts with a pink letter, so "Millennial Decoded" spells out MD. */
+const { text } = Astro.props as { text: string };
+let i = 0;
+const words = text.trim().split(/\s+/).map((w) => [...w].map((l, n) => ({ l, first: n === 0, i: n === 0 ? 0 : ++i })));
+---
+<h1 class="mega" aria-label={text}>{words.map((w) => <><span class="word">{w.map((x) => <span class:list={['l', { first: x.first }]} data-l={x.l} style={`--i:${x.i}`}>{x.l}</span>)}</span>{' '}</>)}</h1>

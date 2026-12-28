@@ -1,0 +1,8 @@
+---
+import Site from '@/layouts/Site.astro';
+Astro.response.status = 404;
+---
+<Site title="Page not found" path="/404" noindex>
+  <div class="band"><div class="wrap"><h1 class="fat">404</h1><p class="lead">There is nothing to decode at this address. The page may have moved, or the link has a typo.</p><p class="btns" style="margin-top:1.5rem"><a class="btn go" href="/blog">See all articles</a><a class="btn" href="/search">Search</a></p></div></div>
+  <div class="block"></div>
+</Site>

@@ -1,0 +1,8 @@
+---
+import type { ProfileLinks } from '@/lib/types';
+import Icon from './Icon.astro';
+const { links } = Astro.props as { links: ProfileLinks };
+const N = { instagram: 'Instagram', youtube: 'YouTube', facebook: 'Facebook', linkedin: 'LinkedIn', x: 'X', github: 'GitHub', website: 'Website' } as const;
+const list = (Object.keys(N) as (keyof typeof N)[]).filter((k) => links[k]);
+---
+{list.length > 0 && <div class="links">{list.map((k) => <a href={links[k]} target="_blank" rel="noopener me"><Icon name={k} size={18} />{N[k]}</a>)}</div>}

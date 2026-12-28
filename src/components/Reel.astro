@@ -1,0 +1,21 @@
+---
+import type { Engagement, VideoView } from '@/lib/types';
+import { compact, fmtDuration, youtubeId } from '@/lib/util';
+import Glasses from './Glasses.astro';
+import Icon from './Icon.astro';
+import Pic from './Pic.astro';
+interface Props { video: VideoView; eager?: boolean; href?: string; n?: Engagement }
+const { video: v, eager, href, n } = Astro.props;
+const yt = youtubeId(v.social.youtube);
+---
+<a class="reel" href={href ?? v.url} draggable="false">
+  <span class="sr">Watch: {v.title}</span>
+  <Glasses class="shades" />
+  <span class="shot">
+    {v.media?.posterUrl ? <Pic media={v.media} sizes="320px" alt="" eager={eager} /> : yt && <img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt="" loading="lazy" />}
+    {v.media?.previewUrl && <video class="peek" data-peek={v.media.previewUrl} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>}
+    <span class="play"><Icon name="play" size={30} /></span>
+    {v.media?.duration && <span class="len">{fmtDuration(v.media.duration)}</span>}
+    {n && n.likes + n.comments > 0 && <span class="nums"><span><Icon name="heart" size={15} /><span class="sr">Likes</span> {compact(n.likes)}</span><span><Icon name="talk" size={15} /><span class="sr">Comments</span> {compact(n.comments)}</span></span>}
+  </span>
+</a>

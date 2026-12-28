@@ -1,0 +1,17 @@
+---
+import Face from '@/components/Face.astro';
+import Listing from '@/components/Listing.astro';
+import ProfileLinks from '@/components/ProfileLinks.astro';
+import Site from '@/layouts/Site.astro';
+import { authorsWithCounts, getSettings, listLive } from '@/lib/content';
+import { crumbsNode, pageParam, personNode } from '@/lib/seo';
+const a = (await authorsWithCounts()).find((x) => x.slug === Astro.params.slug);
+if (!a) return Astro.rewrite('/404');
+const r = await listLive({ filter: { author: a.slug }, page: pageParam(Astro.url), size: (await getSettings()).postsPerPage });
+if (r.page > r.pages) return Astro.rewrite('/404');
+---
+<Site title={`${a.name}${a.role ? `, ${a.role}` : ''}`} description={a.bio || `Articles by ${a.name}.`} path={`/author/${a.slug}${r.page > 1 ? `?page=${r.page}` : ''}`} type="profile" image={a.avatar?.ogUrl}
+  ld={[{ '@type': 'ProfilePage', mainEntity: personNode(a) }, crumbsNode([{ name: 'Home', url: '/' }, { name: 'Authors', url: '/authors' }, { name: a.name, url: `/author/${a.slug}` }])]}>
+  <div class="band"><div class="wrap profile"><Face author={a} big /><div><h1 class="fat">{a.name}</h1>{a.role && <p style="font-weight:700;margin-top:.8rem">{a.role}</p>}{a.bio && <p class="lead" style="margin-top:.5rem">{a.bio}</p>}<ProfileLinks links={a.links} /></div></div></div>
+  <Listing {...r} empty="No articles by this author yet." />
+</Site>

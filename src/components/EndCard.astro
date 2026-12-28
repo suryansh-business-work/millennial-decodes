@@ -1,0 +1,17 @@
+---
+/** The outro: covers a video when it ends. scripts/player.ts shows and hides it. */
+import type { VideoView } from '@/lib/types';
+import { getSettings } from '@/lib/content';
+import Glasses from './Glasses.astro';
+import Icon from './Icon.astro';
+const { video: v } = Astro.props as { video: VideoView };
+const { links } = await getSettings();
+const places = ([['facebook', 'Facebook'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['linkedin', 'LinkedIn']] as const).map(([k, name]) => ({ k, name, to: links[k] || v.social[k] }));
+---
+{v.endCard !== false && <div class="outro" data-outro hidden><div>
+  <Glasses class="shades" />
+  <p class="sr">Millennial Decoded</p><p class="big" aria-hidden="true">{['Millennial', 'Decoded'].map((w) => <span>{[...w].map((l, i) => <span class:list={['l', { first: i === 0 }]} data-l={l}>{l}</span>)}</span>)}</p>
+  <p class="ask">Subscribe to us</p>
+  <ul>{places.map(({ k, name, to }) => <li>{to ? <a href={to} target="_blank" rel="noopener" aria-label={name} title={name}><Icon name={k} /></a> : <span role="img" aria-label={name}><Icon name={k} /></span>}</li>)}</ul>
+  <button type="button" class="btn" data-again><Icon name="again" size={18} />Watch again</button>
+</div></div>}

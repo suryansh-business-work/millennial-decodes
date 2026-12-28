@@ -1,0 +1,38 @@
+---
+import Card from '@/components/Card.astro';
+import Chapters from '@/components/Chapters.astro';
+import Comments from '@/components/Comments.astro';
+import Engage from '@/components/Engage.astro';
+import Crumbs from '@/components/Crumbs.astro';
+import Player from '@/components/Player.astro';
+import Reels from '@/components/Reels.astro';
+import Watch from '@/components/Watch.astro';
+import Site from '@/layouts/Site.astro';
+import { engagement } from '@/lib/community';
+import { getLiveVideo, listLiveVideos } from '@/lib/content';
+import { langName, langOf } from '@/lib/lang';
+import { crumbsNode, videoNode } from '@/lib/seo';
+import { fmtDate } from '@/lib/util';
+const r = await getLiveVideo(Astro.params.slug!);
+if (!r) return Astro.rewrite('/404');
+const { video: v, posts } = r;
+const n = await engagement([v._id]);
+const more = (await listLiveVideos(1, 7)).videos.filter((x) => x._id !== v._id).slice(0, 6);
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Videos', url: '/videos' }, { name: v.title, url: v.url }];
+const wide = v.media ? v.media.width > v.media.height : !/\/shorts\//.test(v.social.youtube ?? '');
+---
+<Site title={v.title} description={v.description || v.title} path={v.url} type="video.other" image={v.media?.ogUrl} videoUrl={v.media?.url} ld={[videoNode(v), crumbsNode(crumbs)]}>
+  <div class:list={['wrap', 'watchpage', { wide }]}>
+    <div class="screenside"><Player video={v} /><Engage thread={v._id} url={v.url} title={v.title} n={n[v._id]} /></div>
+    <div class="info">
+      <div><Crumbs items={crumbs.slice(0, -1)} linkAll /><h1>{v.title}</h1><p class="lead">{v.description}</p><p class="mute" style="margin-top:.8rem"><time datetime={v.publishedAt?.toISOString()}>{fmtDate(v.publishedAt)}</time>, in {langName(v)}</p></div>
+      {posts[0] && <div class="teaser"><h2>The full story</h2><p>{posts[0].excerpt}</p>{posts[0].takeaways?.length ? <ul>{posts[0].takeaways.map((t) => <li>{t}</li>)}</ul> : null}<a class="btn go" href={posts[0].url}>Read it, {posts[0].readingMinutes} minutes</a></div>}
+      <Chapters chapters={v.chapters} />
+      <Watch social={v.social} />
+      {v.transcript && <div class="script-box"><details class="qa"><summary>Transcript</summary><p class="script" lang={langOf(v)}>{v.transcript}</p></details></div>}
+    </div>
+  </div>
+  <div class="wrap"><Comments thread={v._id} /></div>
+  {posts.length > 1 && <section class="block wrap"><div class="head"><h2>Articles with this video</h2></div><div class="grid">{posts.map((p) => <Card post={p} />)}</div></section>}
+  {more.length > 0 && <section class="shelf block"><div class="wrap"><div class="head"><h2>Watch next</h2><a class="more" href="/videos">All videos</a></div><Reels videos={more} feed /></div></section>}
+</Site>

@@ -1,0 +1,53 @@
+---
+/** All reels, one screen each. Scroll, swipe or use the arrow keys. */
+import Chapters from '@/components/Chapters.astro';
+import Comments from '@/components/Comments.astro';
+import Engage from '@/components/Engage.astro';
+import EndCard from '@/components/EndCard.astro';
+import Icon from '@/components/Icon.astro';
+import Site from '@/layouts/Site.astro';
+import { engagement } from '@/lib/community';
+import { getLiveVideo, listReels, type ReelView } from '@/lib/content';
+import { abs, crumbsNode, pageParam } from '@/lib/seo';
+import { fmtDuration } from '@/lib/util';
+const page = pageParam(Astro.url), wanted = Astro.url.searchParams.get('v');
+const r = await listReels(page, 12);
+let reels = r.reels.filter((x) => x.video.media);
+if (wanted && page === 1 && !reels.some((x) => x.video.slug === wanted)) {
+  const hit = await getLiveVideo(wanted);
+  if (hit?.video.media) reels = [{ video: hit.video, post: hit.posts[0] ?? null } as ReelView, ...reels];
+}
+const n = await engagement(reels.map((x) => x.video._id));
+---
+<Site title="Reels" description="Every Millennial Decodes reel in one feed: the things we use every day, explained in about two minutes each." path={page > 1 ? `/reels?page=${page}` : '/reels'} feed
+  ld={[crumbsNode([{ name: 'Home', url: '/' }, { name: 'Reels', url: '/reels' }]), { '@type': 'ItemList', itemListElement: reels.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(x.video.url) })) }]}>
+  <h1 class="sr">Reels</h1>
+  <div class="feed" data-feed data-start={wanted ?? undefined} data-page={page} data-pages={r.pages} tabindex="0" aria-label="Reels, scroll for the next one">
+    {reels.map(({ video: v, post: p }) => <section class="clip" data-slug={v.slug} data-id={v._id} aria-label={v.title}>
+      <div class="about">
+        {p?.categoryDoc && <a class="chip c-yellow" href={`/category/${p.categoryDoc.slug}`}>{p.categoryDoc.name}</a>}
+        <h2>{v.title}</h2><p>{v.description}</p>
+        {p && <a class="btn go" href={p.url}><Icon name="read" size={18} />Read the full story</a>}
+        <Chapters chapters={v.chapters} />
+      </div>
+      <div class="screen" style={`--w:${v.media!.width};--h:${v.media!.height}`}>
+        <video data-src={v.media!.webUrl || v.media!.url} data-length={v.media!.duration} poster={v.poster ?? undefined} loop={v.endCard === false} playsinline preload="none" aria-label={v.title}></video>
+        <button type="button" class="hit" data-toggle aria-label="Play or pause"></button>
+        <span class="play" aria-hidden="true"><Icon name="play" size={34} /></span>
+        <span class="len">{fmtDuration(v.media!.duration)}</span>
+        <EndCard video={v} />
+        <div class="scrub"></div>
+      </div>
+      <div class="side-acts">
+        <p class="name"><b>{v.title}</b></p>
+        <Engage thread={v._id} url={v.url} title={v.title} n={n[v._id]} talk="sheet" rail>
+          <button type="button" class="act" data-sound aria-pressed="false" aria-label="Sound"><span class="ic"><span class="off"><Icon name="mute" size={24} /></span><span class="on"><Icon name="sound" size={24} /></span></span><b data-word>Sound</b></button>
+          {p && <a class="act story" href={p.url}><span class="ic"><Icon name="read" size={24} /></span><b>Story</b></a>}
+        </Engage>
+      </div>
+    </section>)}
+    {reels.length === 0 && <p class="none">The first reel is on its way.</p>}
+  </div>
+  <div class="hops"><button type="button" class="round" data-hop="-1" aria-label="Previous reel"><Icon name="up" /></button><button type="button" class="round" data-hop="1" aria-label="Next reel"><Icon name="down" /></button></div>
+  <aside class="sheet" id="talk-sheet" aria-label="Comments" inert><button type="button" class="round shut" data-shut aria-label="Close comments"><Icon name="close" size={18} /></button><Comments /></aside>
+</Site>

@@ -1,0 +1,23 @@
+---
+import Admin from '@/layouts/Admin.astro';
+import { actions } from '@/lib/actions';
+import { col } from '@/lib/db';
+import { RESOURCE } from '@/lib/oauth';
+import { fmtDateTime } from '@/lib/util';
+const all = await (await col.tokens()).find({ userId: Astro.locals.user!.id }).sort({ createdAt: -1 }).toArray();
+const personal = all.filter((t) => t.kind === 'personal');
+const apps = [...Map.groupBy(all.filter((t) => t.grantId), (t) => t.grantId!).entries()].map(([grantId, l]) => ({ grantId, name: l[0]!.name, since: l.at(-1)!.createdAt, used: l.map((t) => t.lastUsedAt).filter(Boolean).sort().at(-1) }));
+const list = [...actions.values()].filter((a) => !a.panelOnly);
+---
+<Admin title="MCP connection"><div class="bar"><h1>MCP connection</h1></div>
+  <div class="two">
+    <section class="box"><h2>Claude app and claude.ai</h2><ol class="steps"><li>Open Settings, then Connectors, then Add custom connector.</li><li>Paste this address.</li><li>Sign in here and choose Allow.</li></ol><div class="copyrow"><input readonly value={RESOURCE} aria-label="MCP address" /><button class="btn" data-copy={RESOURCE}>Copy</button></div></section>
+    <section class="box"><h2>Claude Code</h2><p style="margin-bottom:.7rem">Run this, then use /mcp to sign in.</p><pre class="code" tabindex="0">claude mcp add --transport http millennial-decodes {RESOURCE}</pre><button class="btn small" style="margin-top:.6rem" data-copy={`claude mcp add --transport http millennial-decodes ${RESOURCE}`}>Copy</button></section>
+    <section class="box"><h2>Tokens for other tools</h2><p class="hint" style="margin-bottom:.8rem">For n8n, scripts and clients that cannot sign in. Send it as the header "Authorization: Bearer ...". A token has full access.</p>
+      <div id="new-token" hidden style="margin-bottom:1rem"><p><b>Copy the token now. It is shown only once.</b></p><div class="copyrow"><input readonly /><button class="btn" data-copy="">Copy</button></div></div>
+      {personal.length > 0 && <table>{personal.map((t) => <tr><td><b>{t.name}</b><div class="hint">ends in {t.hint}, {t.lastUsedAt ? `last used ${fmtDateTime(t.lastUsedAt)}` : 'never used'}</div></td><td><button class="btn small bad" data-revoke={JSON.stringify({ id: t._id })}>Revoke</button></td></tr>)}</table>}
+      <form data-auth="token" class="row" style="margin-top:.8rem;flex-wrap:nowrap"><input name="name" placeholder="Name, e.g. n8n" aria-label="Token name" required maxlength="60" /><button class="btn">Create</button></form></section>
+    <section class="box"><h2>Connected apps</h2>{apps.length ? <table>{apps.map((a) => <tr><td><b>{a.name}</b><div class="hint">since {fmtDateTime(a.since)}{a.used && `, last used ${fmtDateTime(a.used)}`}</div></td><td><button class="btn small bad" data-revoke={JSON.stringify({ grantId: a.grantId })}>Disconnect</button></td></tr>)}</table> : <p class="empty">No app is connected yet.</p>}</section>
+  </div>
+  <details class="box" style="margin-top:1.2rem"><summary>All {list.length} tools</summary><table>{list.map((a) => <tr><td><code>{a.name}</code></td><td>{a.description}</td></tr>)}</table></details>
+</Admin>
