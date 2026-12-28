@@ -121,7 +121,7 @@ await ok('media: fake video and html are refused', async () => {
   assert.equal((await fetch(admin + '/api/upload/up_nope', { method: 'PUT', body: 'x' })).status, 403);
 });
 await ok('post: create draft, not public', async () => {
-  post = await call('create_post', { title, content: `## One\n\n<script>alert(1)</script><img src=x onerror=alert(1)> [x](javascript:alert(1))\n\n## Two\n\n![Blue](${img.url})\n\nhttps://youtu.be/dQw4w9WgXcQ`, tags: [`T ${tag}`, 'Redis'], category: `Cat ${tag}` });
+  post = await call('create_post', { title, content: `## One\n\n<script>alert(1)</script><img src=x onerror=alert(1)> [x](javascript:alert(1))\n\n## Two\n\n![Blue](${site}${img.url})\n\nhttps://youtu.be/dQw4w9WgXcQ`, tags: [`T ${tag}`, 'Redis'], category: `Cat ${tag}` });
   assert.equal(post.state, 'draft'); assert.equal((await page(`/blog/${post.slug}`)).status, 404);
   await refuses('publish_post', { post: post.id }, /excerpt/);
 });
@@ -129,7 +129,7 @@ await ok('post: publish, html is clean, headers are set', async () => {
   await call('update_post', { post: post.id, excerpt: 'A test excerpt that is long enough to be shown.', social: { instagram: 'https://www.instagram.com/reel/abc/', youtube: 'https://youtube.com/shorts/dQw4w9WgXcQ' }, faq: [{ question: 'Why test?', answer: 'To be sure.' }] });
   await call('publish_post', { post: post.id });
   const r = await page(`/blog/${post.slug}`); assert.equal(r.status, 200);
-  const body = r.html.slice(r.html.indexOf('class="prose"')); assert.ok(!/<script>alert|onerror|href="javascript/i.test(body));
+  const body = r.html.slice(r.html.indexOf('class="prose"')); assert.ok(!/<script>alert|onerror|href="javascript/i.test(body)); assert.match(body, /<img src="\/media[^>]+ width="1800" height="\d+"[^>]+srcset=/);
   assert.match(r.html, /instagram\.com\/reel\/abc/); assert.match(r.html, /"@type":"FAQPage"/); assert.match(r.html, new RegExp(`<link rel="canonical" href="${site}/blog/${post.slug}"`)); assert.match(r.h.get('content-security-policy'), /script-src 'self';/);
   for (const m of r.html.matchAll(/ld\+json">(.*?)<\/script>/g)) JSON.parse(m[1]);
 });

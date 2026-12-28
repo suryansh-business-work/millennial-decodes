@@ -1,0 +1,15 @@
+One bee is standing still. The map says there are ten of him. So nine riders are waiting for bees that don't exist.
+
+The flower field just bloomed, and every beetle wants a ride. How does a ride app know who's close, right now? Counting every bee for every request? Far too slow.
+
+So the map is cut into cells. Each cell keeps one counter. Zip crosses over. Old cell, minus one. New cell, plus one. Nobody counts bees anymore. The app just reads a number.
+
+But Zip sends his location every few seconds, even while resting. Ten updates, ten plus ones. There's our bug. The fix: remember his last cell. Same cell? Change nothing.
+
+Bug two. Bumble flies into a cave and loses signal. The map still counts him. A ghost bee. So every update starts a timer, say thirty seconds. No new update? He's removed. That's TTL, time to live.
+
+But why six sides? In squares, the corner neighbour is farther away. In a honeycomb, all six are equally close.
+
+So finding a ride is easy. Check your own cell, then the ring around it. Many riders, few bees? That's when the price goes up.
+
+And Zip? Counted once. He's a bit disappointed. Which bug did you spot first? Follow for more system design, made simple.

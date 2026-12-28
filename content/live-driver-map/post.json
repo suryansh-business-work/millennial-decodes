@@ -1,0 +1,95 @@
+{
+  "videoFolder": "2027-01-05 - Video 9 - Bee Kingdom (Live Driver Map)",
+  "title": "One driver, counted ten times: how a ride app keeps its live map honest",
+  "slug": "ride-app-live-driver-map",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "A ride app has to know how many cars are near you right now, and counting them is far too slow. Two small bugs, a bee that sits still and a bee that has disappeared, show how the map really works.",
+  "category": "System Design",
+  "tags": [
+    "Redis",
+    "Geospatial",
+    "H3",
+    "Real Time",
+    "Interview Prep"
+  ],
+  "featured": false,
+  "takeaways": [
+    "Don't count drivers when somebody asks. Keep one number per map cell and just read it.",
+    "\"I am here\" is not \"I have just arrived\". Remember the last cell, or a parked driver is counted again and again.",
+    "A driver who goes silent has to expire, and the counter has to notice it. A set with timestamps solves both.",
+    "In a honeycomb all six neighbours are equally far away. In a grid of squares they are not."
+  ],
+  "social": {},
+  "videoTitle": "One bee, counted ten times",
+  "videoDescription": "Zip the bee sits still, and the map says there are ten of him. Two bugs explain how a ride app counts drivers live: cells, counters, time to live and why the map is a honeycomb.",
+  "posterAtSeconds": 3.3,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "One bee, ten on the map"
+    },
+    {
+      "at": 7.3,
+      "title": "Why counting is too slow"
+    },
+    {
+      "at": 17.2,
+      "title": "Cells and counters"
+    },
+    {
+      "at": 29.5,
+      "title": "Bug one: standing still"
+    },
+    {
+      "at": 40.7,
+      "title": "Bug two: the ghost bee"
+    },
+    {
+      "at": 54.4,
+      "title": "Why six sides"
+    },
+    {
+      "at": 62.3,
+      "title": "Finding a ride"
+    },
+    {
+      "at": 70.5,
+      "title": "Counted once"
+    }
+  ],
+  "seo": {
+    "title": "How a ride app counts drivers on a live map",
+    "description": "Cells, counters and time to live: how a ride app knows which drivers are near you, the two bugs that break it, and why the map uses hexagons.",
+    "keywords": [
+      "uber system design",
+      "live driver map",
+      "redis counter ttl",
+      "h3 hexagon grid",
+      "geospatial index explained",
+      "surge pricing how it works"
+    ]
+  },
+  "faq": [
+    {
+      "question": "How does a ride app know which drivers are near me?",
+      "answer": "The city is divided into cells, and the app keeps track of which drivers are in which cell. For your request it only looks at your cell and the ones around it, not at every driver in the city."
+    },
+    {
+      "question": "Why was one driver counted several times?",
+      "answer": "The phone sends its position every few seconds, even when the car stands still. If each update adds one to the counter, a parked driver grows. The fix is to change the counter only when the cell has changed."
+    },
+    {
+      "question": "What is TTL?",
+      "answer": "Time to live. An entry gets a lifetime, for example 30 seconds, and every new update starts it again. If no update comes, the entry is removed."
+    },
+    {
+      "question": "Why does Uber use hexagons?",
+      "answer": "All six neighbours of a hexagon are the same distance away, so a ring of cells is close to a circle. Uber's grid is called H3 and is open source."
+    },
+    {
+      "question": "Do I need Redis for this?",
+      "answer": "No. You need something fast that keeps data in memory and can expire entries. Redis is a common choice. For a small number of drivers, a normal database with a geo index is often enough."
+    }
+  ]
+}

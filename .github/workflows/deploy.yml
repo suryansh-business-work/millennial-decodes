@@ -1,9 +1,11 @@
 name: Deploy
 
 # Every push to main: test and build the image side by side, then start it on the server.
+# Articles and texts are published over MCP and are not part of the image, so they need no new version of the site.
 on:
   push:
     branches: [main]
+    paths-ignore: ['content/**', '**.md', 'scripts/read-reel.mjs', 'scripts/publish-video.mjs']
   workflow_dispatch:
 
 permissions:

@@ -169,7 +169,11 @@ async function postChanges(i: PostInput): Promise<Partial<Post>> {
   const set: Partial<Post> = {};
   if (i.title !== undefined) set.title = i.title;
   if (i.excerpt !== undefined) set.excerpt = i.excerpt.trim();
-  if (i.content !== undefined) Object.assign(set, { content: i.content }, renderMarkdown(i.content, await (await col.media()).find({ url: { $in: pictureUrls(i.content) }, kind: 'image' }).toArray()));
+  if (i.content !== undefined) {
+    // The full address of a page or picture on this site works too. Kept short, it is recognised as our own.
+    const content = i.content.replaceAll(`](${env.siteUrl}/`, '](/');
+    Object.assign(set, { content }, renderMarkdown(content, await (await col.media()).find({ url: { $in: pictureUrls(content) }, kind: 'image' }).toArray()));
+  }
   if (i.category !== undefined) set.category = i.category ? await ensureCategory(i.category) : null;
   if (i.tags) set.tags = await ensureTags(i.tags);
   if (i.author !== undefined) {

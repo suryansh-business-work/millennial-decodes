@@ -1,0 +1,94 @@
+{
+  "videoFolder": "2027-01-06 - Video 10 - The Greenhouse (Garden Leave)",
+  "title": "Full pay, no work, and it's not good news: garden leave explained",
+  "slug": "garden-leave-explained",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "Your badge stops working and your salary keeps coming. Why a company pays people to stay at home, what Indian law says about it and what it leaves open, and what to do in the first week.",
+  "category": "Work and Career",
+  "tags": [
+    "Garden Leave",
+    "Notice Period",
+    "Career",
+    "Contracts",
+    "Layoffs"
+  ],
+  "featured": false,
+  "takeaways": [
+    "On garden leave you are still employed: the salary goes on, the work and the access stop.",
+    "Companies do it to protect their data and to let your knowledge get old before you join a rival.",
+    "India has no law on garden leave. Your contract decides, up to your last day.",
+    "Read the contract, get the terms in writing, save your payslips, and don't touch company files."
+  ],
+  "social": {},
+  "videoTitle": "Paid to do nothing: garden leave",
+  "videoDescription": "Basil gets his full salary for doing nothing, and it's not good news. Why companies put people on garden leave, how long it lasts, and what to do when your badge says no.",
+  "posterAtSeconds": 2.6,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "Full pay, no work"
+    },
+    {
+      "at": 9.6,
+      "title": "The badge says no"
+    },
+    {
+      "at": 17,
+      "title": "Salary on, access off"
+    },
+    {
+      "at": 24.2,
+      "title": "Reason one: data"
+    },
+    {
+      "at": 35.3,
+      "title": "Reason two: the rival"
+    },
+    {
+      "at": 44.5,
+      "title": "How long does it last?"
+    },
+    {
+      "at": 59.2,
+      "title": "What Basil does first"
+    },
+    {
+      "at": 68.2,
+      "title": "Eight weeks later"
+    }
+  ],
+  "seo": {
+    "title": "Garden leave explained: full pay, no work",
+    "description": "What garden leave means, why companies pay you to stay at home, what the law in India says, and what to do in your first week.",
+    "keywords": [
+      "garden leave meaning",
+      "garden leave india",
+      "gardening leave salary",
+      "notice period garden leave",
+      "section 27 indian contract act"
+    ]
+  },
+  "faq": [
+    {
+      "question": "Do I get my salary during garden leave?",
+      "answer": "As a rule yes, because you are still employed until the notice period ends. How bonuses and benefits are handled depends on your contract."
+    },
+    {
+      "question": "Can I start a new job during garden leave?",
+      "answer": "Usually not before your last day, above all not with a competitor. Check what your contract says about other work. Looking for a job and going to interviews is a different matter."
+    },
+    {
+      "question": "Is garden leave legal in India?",
+      "answer": "No law deals with it directly, so it depends on the contract. During the notice period it is generally accepted. A ban on working after the job has ended is usually void under Section 27 of the Indian Contract Act."
+    },
+    {
+      "question": "How long does garden leave last?",
+      "answer": "Usually until the notice period ends. It can also cover only a part of it."
+    },
+    {
+      "question": "Is garden leave the same as being fired?",
+      "answer": "No. It says how you spend your notice period. It can follow a layoff, and it can follow your own resignation."
+    }
+  ]
+}
