@@ -1,0 +1,98 @@
+{
+  "videoFolder": "2027-01-02 - Video 6 - Jungle Express (RAC Tickets)",
+  "title": "Full fare, half a bed: how an RAC ticket turns into a real berth",
+  "slug": "how-rac-ticket-becomes-confirmed",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "You paid for a bed on the night train and got half of one. But the line behind your RAC ticket keeps moving until after midnight. The three moments that count, and why it's a queue with a gong.",
+  "category": "How Things Work",
+  "tags": [
+    "Indian Railways",
+    "RAC",
+    "Queues",
+    "Batch Job",
+    "Everyday Tech"
+  ],
+  "featured": false,
+  "takeaways": [
+    "RAC means you may travel, but you share a berth until one becomes free.",
+    "Beds, RAC and waiting list are one queue: when somebody leaves, everybody moves up one place.",
+    "The biggest jump comes when the chart is made, because unused quota beds are given out all at once.",
+    "Beds of people who did not turn up are given away even after the train has left."
+  ],
+  "social": {},
+  "videoTitle": "You booked a bed. You got half a hammock and an elephant.",
+  "videoDescription": "Suki the sloth is RAC 7 on the night train and has to share a hammock with an elephant who snores. How a queue, a batch job and an inspector get her a whole bed.",
+  "posterAtSeconds": 1.3,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "Half a hammock"
+    },
+    {
+      "at": 6.9,
+      "title": "What RAC means"
+    },
+    {
+      "at": 19.1,
+      "title": "One line, everybody hops"
+    },
+    {
+      "at": 32.3,
+      "title": "From seven to four"
+    },
+    {
+      "at": 37,
+      "title": "Chart time"
+    },
+    {
+      "at": 50,
+      "title": "The second chart"
+    },
+    {
+      "at": 58.4,
+      "title": "Who is really here?"
+    },
+    {
+      "at": 68.4,
+      "title": "A whole bed"
+    },
+    {
+      "at": 73.6,
+      "title": "Your highest RAC"
+    }
+  ],
+  "seo": {
+    "title": "How an RAC ticket becomes a confirmed berth",
+    "description": "RAC explained: how the line moves when somebody cancels, what happens when the chart is made, and why you can still get a bed after departure.",
+    "keywords": [
+      "rac ticket meaning",
+      "rac to confirmed",
+      "chart preparation time",
+      "reservation against cancellation",
+      "how rac works"
+    ]
+  },
+  "faq": [
+    {
+      "question": "What does RAC mean on a train ticket?",
+      "answer": "Reservation Against Cancellation. You may board and you have a seat, but you share one berth with another passenger until a full berth becomes free."
+    },
+    {
+      "question": "Can I travel with an RAC ticket?",
+      "answer": "Yes. An RAC ticket guarantees that you can board the train and have a place to sit. It does not guarantee a full berth."
+    },
+    {
+      "question": "When is the reservation chart made?",
+      "answer": "Since December 2025, for trains between 5:01 am and 2 pm by 8 pm on the evening before, and for all others about 10 hours before departure. Rules change, so check the official site."
+    },
+    {
+      "question": "Can RAC be confirmed after the chart is made?",
+      "answer": "Yes. A second chart follows about half an hour before departure, and on the train the inspector can give away the berths of people who did not turn up."
+    },
+    {
+      "question": "Who gets a free berth first, RAC or the waiting list?",
+      "answer": "RAC. Passengers with an RAC ticket come before those on the waiting list."
+    }
+  ]
+}

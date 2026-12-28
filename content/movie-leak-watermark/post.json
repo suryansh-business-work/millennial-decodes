@@ -90,5 +90,42 @@
       "question": "Is recording a film in a cinema a crime in India?",
       "answer": "Yes. The law was made stricter in 2023: three months to three years in prison and a fine from three lakh rupees. The attempt is an offence too."
     }
-  ]
+  ],
+  "hindi": {
+    "posterAtSeconds": 1.6,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "The ending recorded him"
+      },
+      {
+        "at": 10,
+        "title": "Why not steal the file?"
+      },
+      {
+        "at": 19,
+        "title": "A box of noise"
+      },
+      {
+        "at": 25.3,
+        "title": "The sealed box"
+      },
+      {
+        "at": 35.8,
+        "title": "Bright is one, dark is zero"
+      },
+      {
+        "at": 47.2,
+        "title": "Thousands of frames"
+      },
+      {
+        "at": 58.3,
+        "title": "The code has no name"
+      },
+      {
+        "at": 66.4,
+        "title": "Five lamps for you"
+      }
+    ]
+  }
 }

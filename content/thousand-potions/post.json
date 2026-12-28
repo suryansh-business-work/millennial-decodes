@@ -1,0 +1,95 @@
+{
+  "videoFolder": "2027-01-03 - Video 7 - Potion Academy (Binary Puzzle)",
+  "title": "A thousand potions, ten frogs, one night: the puzzle that explains binary",
+  "slug": "thousand-bottles-ten-frogs-puzzle",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "One of a thousand bottles is cursed, and you have ten frogs and a single night to find it. The solution is ten yes-or-no answers, and the same trick sits in your computer.",
+  "category": "Brain Gym",
+  "tags": [
+    "Puzzle",
+    "Binary",
+    "Bitmask",
+    "Interview Prep",
+    "Algorithms"
+  ],
+  "featured": false,
+  "takeaways": [
+    "Ten groups of a hundred only give ten possible results. That is not enough for a thousand bottles.",
+    "Write the numbers in binary and give every frog one digit: one means sip, zero means skip.",
+    "In the morning, purple is one and green is zero, and the row is the number of the bottle.",
+    "Every extra frog doubles the patterns: ten are enough for 1,024, twenty for over a million.",
+    "It only works if exactly one bottle is cursed."
+  ],
+  "social": {},
+  "videoTitle": "One of these thousand potions is cursed",
+  "videoDescription": "A thousand potions, one curse, ten frogs and a single night. Fern tries it with groups, Professor Moss does it with zeros and ones.",
+  "posterAtSeconds": 1.4,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "One in a thousand"
+    },
+    {
+      "at": 9.2,
+      "title": "Fern's groups"
+    },
+    {
+      "at": 17.8,
+      "title": "Numbers in zeros and ones"
+    },
+    {
+      "at": 27.2,
+      "title": "One frog, one digit"
+    },
+    {
+      "at": 32.3,
+      "title": "Bottle 700"
+    },
+    {
+      "at": 40.6,
+      "title": "All night long"
+    },
+    {
+      "at": 44.3,
+      "title": "Read the frogs"
+    },
+    {
+      "at": 58.1,
+      "title": "Why ten are enough"
+    },
+    {
+      "at": 71.5,
+      "title": "The catch"
+    }
+  ],
+  "seo": {
+    "title": "1000 bottles, 10 testers: the puzzle solved simply",
+    "description": "One of 1000 bottles is bad and you have ten testers and one night. The binary solution step by step, why ten are enough, and what a bitmask is.",
+    "keywords": [
+      "1000 bottles puzzle",
+      "poisoned wine puzzle",
+      "binary puzzle",
+      "what is a bitmask",
+      "group testing"
+    ]
+  },
+  "faq": [
+    {
+      "question": "How do you find one bad bottle in 1000 with ten testers?",
+      "answer": "Number the bottles and write the numbers in binary. Every tester takes one digit and tries all bottles that have a one there. The results in the right order are the number of the bad bottle."
+    },
+    {
+      "question": "Why are ten testers enough for 1000 bottles?",
+      "answer": "Every tester has two possible results. Ten testers have 2 to the power of 10, so 1,024 different patterns, and every bottle gets its own."
+    },
+    {
+      "question": "What is a bitmask?",
+      "answer": "A row of bits in which every bit answers one yes-or-no question. Programs use it to store many switches in one number, for example file permissions."
+    },
+    {
+      "question": "Does the trick work with two bad bottles?",
+      "answer": "No. The two patterns lie on top of each other and point to a wrong bottle. For that case you need more testers and a different plan."
+    }
+  ]
+}

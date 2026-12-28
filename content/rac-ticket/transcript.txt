@@ -1,0 +1,17 @@
+You booked a bed for the night. Full fare, for half a hammock and an elephant. Mr. Tusk. He snores.
+
+On Indian trains, this ticket is called RAC. Reservation Against Cancellation. Two passengers share one berth, until a bed frees up. So how does Suki, at RAC seven, get a bed?
+
+The computer keeps one line: beds, RAC, waiting list. A red panda cancels his bed. RAC one takes it. Everybody hops one place forward. That's a queue. First in, first out.
+
+Two more cancel. Hop. Hop. Suki is RAC four.
+
+Gong! Chart time. About ten hours before a night train leaves. Unused quota beds are released, all in one go. One job updates the whole list: a batch job. Suki lands on RAC two.
+
+Half an hour before departure, a second chart catches late cancellations. Tonight? Zero. She squeezes in beside Mr. Tusk.
+
+But the line moves. Inspector Toucan marks every bed where nobody showed up. Bed twelve. Bed thirty. RAC one first. Then, Suki!
+
+Past midnight, she gets a whole bed. Mr. Tusk gets the hammock. And snores.
+
+Some nights, nobody cancels. And rules change, so check your chart. What's the highest RAC you've seen get a bed? Follow for more system design, made simple.

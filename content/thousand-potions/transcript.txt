@@ -1,0 +1,17 @@
+One of these thousand potions is cursed. One sip, and by morning you turn purple. You have ten frogs, and one night. Which bottle is it?
+
+Fern tries ten groups of a hundred, one frog each. By morning, one group is left. Still a hundred bottles. And no night left.
+
+So Professor Moss numbers every bottle, and writes it in binary. Only zeros and ones. Each digit is a bit. Ten bits can count to a thousand.
+
+Now each frog gets one digit. One means sip. Zero means skip.
+
+Bottle 700 is 1 0 1 0, 1 1 1 1, 0 0. Six ones, so six frogs sip.
+
+All night long, each frog samples about five hundred bottles.
+
+Sunrise. Some frogs are purple. Purple is one, green is zero. Read the row. 512, plus 128, plus 32, 16, 8 and 4. Bottle seven hundred. Got you!
+
+Why ten frogs? Every extra frog doubles the patterns. Two, four, eight, all the way to 1,024. Twenty frogs could check over a million. A row of yes and no bits: that's a bitmask.
+
+The catch? It only works if exactly one bottle is cursed. Moss celebrates with a sip. Wrong bottle. How many frogs for five thousand bottles? Follow for more system design, made simple.
