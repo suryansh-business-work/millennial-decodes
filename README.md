@@ -31,14 +31,18 @@ npm run dev        # in a second terminal: http://localhost:4321, admin on http:
 | `npm run build` | Production build in `dist` |
 | `npm test` | Starts the build with a test database and fake services, and checks it from the outside |
 | `npm run publish:video` | Publishes the articles in `content` with their pictures and videos (English and Hindi) over MCP. Run it again to update. |
+| `node scripts/read-reel.mjs <folder>` | Fills in the transcripts and chapter times of an article from the source folder of its reel |
 
 ## Deployment
 
 A push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml):
 
-1. **Test** and **Docker image** run side by side. The image goes to Docker Hub.
-2. **Go live** connects to the server and calls [`release.sh`](deploy/release.sh), which pulls that exact image and starts it. If it is not healthy, the version before is started again and the run fails.
-3. The run checks the live site, and the result goes to Slack when a channel is chosen in the admin panel.
+1. It checks the types, builds the site and runs all tests against a real MongoDB.
+2. It puts the built site into a Docker image and pushes it to Docker Hub.
+3. It connects to the server and calls [`release.sh`](deploy/release.sh), which pulls that exact image and starts it. If it is not healthy, the version before is started again and the run fails.
+4. It checks the live site, and the result goes to Slack when a channel is chosen in the admin panel.
+
+A push that only changes `content` or texts deploys nothing, because articles are published over MCP.
 
 The deploy key can do nothing on the server except start an image of this repository.
 

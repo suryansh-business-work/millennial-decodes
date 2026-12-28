@@ -100,5 +100,46 @@
       "question": "Is a queue always better than an answer right away?",
       "answer": "No. A queue fits when the person does not need the result at once and you can deal with a failure later. For a cash withdrawal, for example, the answer has to come first."
     }
-  ]
+  ],
+  "hindi": {
+    "posterAtSeconds": 4.2,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Through for free?"
+      },
+      {
+        "at": 10.2,
+        "title": "What FASTag does"
+      },
+      {
+        "at": 19.4,
+        "title": "The strict version"
+      },
+      {
+        "at": 38.1,
+        "title": "A tiny record in a queue"
+      },
+      {
+        "at": 54.8,
+        "title": "Sent twice, paid once"
+      },
+      {
+        "at": 77.8,
+        "title": "Can an empty tag get through?"
+      },
+      {
+        "at": 95,
+        "title": "When the network is gone"
+      },
+      {
+        "at": 114.4,
+        "title": "The one-hour rule"
+      },
+      {
+        "at": 136.1,
+        "title": "Your turn"
+      }
+    ]
+  }
 }

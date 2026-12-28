@@ -94,7 +94,7 @@ class Talk {
   constructor(public el: HTMLElement) {
     const q = <T extends Element>(s: string) => el.querySelector<T>(s)!;
     this.list = q<HTMLElement>('.list'); this.form = q<HTMLFormElement>('form.say'); this.told = q<HTMLElement>('.told'); this.total = q<HTMLElement>('[data-total]'); this.more = q<HTMLButtonElement>('.more-talk'); this.to = q<HTMLElement>('.to');
-    this.field('name').value = localStorage.getItem('md-name') ?? '';
+    this.field('name').value ||= localStorage.getItem('md-name') ?? ''; // on a slow line someone may have started typing already
     this.form.addEventListener('focusin', () => void this.check().catch((e) => this.say((e as Error).message, true)));
     this.form.addEventListener('submit', (e) => { e.preventDefault(); void this.send(); });
     this.more.onclick = () => { this.page++; void this.load(); };
