@@ -1,0 +1,132 @@
+{
+  "videoFolder": "2027-01-16 - Video 20 - Otter Canals (Smart Traffic Signals)",
+  "title": "Why you wait at a red light for nobody",
+  "slug": "how-smart-traffic-signals-work",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "An otter, nine ducks and three gatekeepers: one with a blindfold, one who counts, one with a trumpet. How traffic lights learn to see, and what even the smartest one can't do.",
+  "category": "How Things Work",
+  "tags": [
+    "Traffic",
+    "Smart Cities",
+    "AI",
+    "Bengaluru",
+    "Everyday Tech"
+  ],
+  "featured": false,
+  "takeaways": [
+    "Many traffic lights only follow a timer. They don't know who is waiting.",
+    "Adaptive signals count the vehicles, share out the green time, and then count again.",
+    "Good single junctions are not enough. For a green wave they have to tell each other who is coming.",
+    "Map data from phones can show badly timed lights without any new hardware.",
+    "A signal only shares out time. It cannot make a full road any wider."
+  ],
+  "social": {},
+  "videoTitle": "This traffic light is wearing a blindfold",
+  "videoDescription": "Ollie the otter wants to get home to his soup, but the gatekeeper can't see the queue. Timers, adaptive signals and green waves, explained on a canal.",
+  "posterAtSeconds": 1,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "Red for nobody"
+    },
+    {
+      "at": 12.2,
+      "title": "The hourglass"
+    },
+    {
+      "at": 25.4,
+      "title": "The keeper who counts"
+    },
+    {
+      "at": 37,
+      "title": "Red again"
+    },
+    {
+      "at": 45.5,
+      "title": "The green wave"
+    },
+    {
+      "at": 54.6,
+      "title": "Sydney and phones"
+    },
+    {
+      "at": 62.5,
+      "title": "The limit"
+    },
+    {
+      "at": 71.1,
+      "title": "Soup"
+    }
+  ],
+  "seo": {
+    "title": "How smart traffic signals work, explained by an otter",
+    "description": "Timer, adaptive signal, green wave: how traffic lights count cars and talk to each other, with examples from Sydney, Pittsburgh and Bengaluru.",
+    "keywords": [
+      "how smart traffic signals work",
+      "adaptive traffic signal",
+      "green wave traffic lights",
+      "bengaluru ai traffic signals",
+      "google green light project"
+    ]
+  },
+  "faq": [
+    {
+      "question": "Why is the light red when nobody is coming?",
+      "answer": "Many signals only follow a fixed timer. They give each side its planned time, whether somebody is there or not."
+    },
+    {
+      "question": "What is an adaptive traffic signal?",
+      "answer": "A signal that measures how much traffic there is on each side, for example with loops in the road or cameras, and adjusts the green time again and again."
+    },
+    {
+      "question": "What is a green wave?",
+      "answer": "Several signals in a row are timed so that a group of vehicles reaches each of them when it is green."
+    },
+    {
+      "question": "How does Google help with traffic lights?",
+      "answer": "In the Green Light project, map data is used to find badly timed junctions. The city gets a suggestion and decides for itself whether to change the timing."
+    },
+    {
+      "question": "Can smart signals solve traffic jams?",
+      "answer": "Only partly. They share out the time better, but they create no extra space. When all roads are full, somebody still has to wait."
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 1,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Red for nobody"
+      },
+      {
+        "at": 12.3,
+        "title": "The hourglass"
+      },
+      {
+        "at": 25.3,
+        "title": "The keeper who counts"
+      },
+      {
+        "at": 39,
+        "title": "Red again"
+      },
+      {
+        "at": 47.7,
+        "title": "The green wave"
+      },
+      {
+        "at": 58.7,
+        "title": "Sydney and phones"
+      },
+      {
+        "at": 68.9,
+        "title": "The limit"
+      },
+      {
+        "at": 78.2,
+        "title": "Soup"
+      }
+    ]
+  }
+}

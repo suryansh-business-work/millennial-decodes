@@ -1,0 +1,132 @@
+{
+  "videoFolder": "2027-01-15 - Video 19 - Frog Pond Opera (Seat Booking)",
+  "title": "Three frogs, one seat: how booking apps avoid selling it twice",
+  "slug": "how-seat-booking-avoids-double-booking",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "Three apps sell the same seat in the same second, and none of them made a mistake. Why there has to be one book, what a hold is, and why a green seat can already be gone.",
+  "category": "System Design",
+  "tags": [
+    "Ticket Booking",
+    "System Design",
+    "Databases",
+    "Concurrency",
+    "Everyday Tech"
+  ],
+  "featured": false,
+  "takeaways": [
+    "Double booking happens when several lists all think they are the real one.",
+    "One place must decide. The apps only ask it: a single source of truth.",
+    "Checking and marking the seat has to be one single step, so nobody can slip in between.",
+    "A selected seat is only on hold. If you pay after the time is up, you get a refund and not the seat.",
+    "The seating plan on your phone is a copy and can be a few seconds old."
+  ],
+  "social": {},
+  "videoTitle": "Three frogs bought the same seat. Who made the mistake?",
+  "videoDescription": "Hopper, Croak and Lily all hold a ticket for seat 7. Grandpa Newt, one big book, a candle and a curious fish explain how seat booking really works.",
+  "posterAtSeconds": 1.5,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "My seat!"
+    },
+    {
+      "at": 9.7,
+      "title": "Three notebooks"
+    },
+    {
+      "at": 19.6,
+      "title": "One book"
+    },
+    {
+      "at": 28.7,
+      "title": "Who is first?"
+    },
+    {
+      "at": 41.7,
+      "title": "On hold"
+    },
+    {
+      "at": 49.7,
+      "title": "Too late"
+    },
+    {
+      "at": 58.5,
+      "title": "The reflection"
+    },
+    {
+      "at": 65.6,
+      "title": "Showtime"
+    }
+  ],
+  "seo": {
+    "title": "How seat booking works and avoids double booking",
+    "description": "Why two people can't buy the same cinema seat: single source of truth, atomic check, seat holds and refunds, explained with three frogs.",
+    "keywords": [
+      "how seat booking works",
+      "double booking problem",
+      "ticket booking system design",
+      "atomic operation explained",
+      "seat hold timer"
+    ]
+  },
+  "faq": [
+    {
+      "question": "How do booking apps make sure a seat isn't sold twice?",
+      "answer": "All apps ask the same system, usually that of the theatre. It checks the seat and marks it in one single step, so only the first request gets it."
+    },
+    {
+      "question": "Why does a seat show as free although it's taken?",
+      "answer": "The plan on your phone is a copy that is only refreshed now and then. The decision is made with the real list when you select the seat."
+    },
+    {
+      "question": "What does it mean when a seat is on hold?",
+      "answer": "It is reserved for you for a short time so that you can pay. If you don't pay in time, it becomes free again for others."
+    },
+    {
+      "question": "What happens if I pay after the time has run out?",
+      "answer": "If the seat has been given to somebody else in the meantime, you normally get your money back."
+    },
+    {
+      "question": "What is a single source of truth?",
+      "answer": "One place whose information counts. All other places may show copies, but decisions are only made there."
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 1.5,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "My seat!"
+      },
+      {
+        "at": 11.8,
+        "title": "Three notebooks"
+      },
+      {
+        "at": 23,
+        "title": "One book"
+      },
+      {
+        "at": 34,
+        "title": "Who is first?"
+      },
+      {
+        "at": 47.8,
+        "title": "On hold"
+      },
+      {
+        "at": 57.2,
+        "title": "Too late"
+      },
+      {
+        "at": 67.4,
+        "title": "The reflection"
+      },
+      {
+        "at": 76,
+        "title": "Showtime"
+      }
+    ]
+  }
+}
