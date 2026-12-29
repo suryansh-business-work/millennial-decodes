@@ -19,7 +19,7 @@
     "The gate never asks your bank for permission. It lets you go and settles the bill afterwards.",
     "A queue takes the waiting away from the driver and gives it to a computer.",
     "Every crossing has its own ID, so a message that arrives twice is still paid once.",
-    "The lane checks a list of blocked tags, not your balance. That list can be a little old, and the one-hour rule decides who pays for it."
+    "The lane checks a list of blocked tags, not your balance. That list can be a little old, and the one-hour rule decides whether the payment still counts."
   ],
   "social": {
     "youtube": "https://youtube.com/shorts/binEzKVZkMw",

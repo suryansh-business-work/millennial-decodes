@@ -118,7 +118,7 @@ On 28 January 2025 NPCI sent out [a circular](https://npci.org.in/PDF/npci/netc/
 
 ![A timeline: one hour before, you cross, plus ten minutes](images/one-hour.jpg "The rule draws a window around the moment you cross.")
 
-Look at it as an engineer and it is lovely. The sixty minutes are the time everybody gets to refresh their copy. If the tag was listed only twenty minutes ago, the plaza could not be expected to know, so the payment stands. If it was listed three hours ago, the plaza had every chance, so the payment is refused and the plaza's side takes the loss. The ten minutes at the end are for you: top up right after crossing, and it can still go through.
+Look at it as an engineer and it is lovely. The sixty minutes are the time everybody gets to refresh their copy. If the tag was listed only twenty minutes ago, the plaza could not be expected to know, so the payment stands. If it was listed three hours ago, the plaza had every chance, so the payment is refused, even if the gate had already opened. The ten minutes at the end are for you: top up right after crossing, and it can still go through.
 
 | When was the tag listed? | What happens to the payment |
 | --- | --- |
@@ -127,6 +127,8 @@ Look at it as an engineer and it is lovely. The sixty minutes are the time every
 | More than an hour before, but fixed within ten minutes after | It can go through |
 
 When this came out, a lot of news stories made it sound as if you had to recharge an hour before every trip. The highways authority answered two days later. [Its clarification](https://www.newsonair.gov.in/nhai-refutes-claims-of-fastag-rule-changes) says the circular is about settling disputes between the two banks involved, and that it does not change things for drivers.
+
+A refused payment is not a free ride, though. Since March 2026 [a newer rule](https://nhai.gov.in/nhai/sites/default/files/2026-03/NHAI_Press_Release_18-03-2026.pdf) covers a crossing that was recorded but never paid for: the owner of the vehicle can get an electronic notice. Pay within 72 hours and it is the normal toll. After that it is double. If the notice is wrong, you have the same 72 hours to object.
 
 The same statement held something the reel leaves out. Plazas on national highways run a newer version of the system that sees the status of a tag in real time, so you can recharge right up to the moment you cross. Some plazas on state highways were still on the older version, where the lists are [updated from time to time](https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/nhai-ensures-smooth-fastag-payments/69335), and the plan was to move those over too. The stale copy in the reel is about that second kind of place.
 
