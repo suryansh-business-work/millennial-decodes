@@ -1,0 +1,17 @@
+It read five cards out of four hundred, and answered as if it had read them all. And there's a baby dragon crying at the desk. So, can you trust the crystal ball?
+
+With long files, many AI tools do this. Pull out the words. Scanned page? OCR reads the letters. Then, snip! Three hundred pages, about four hundred cards, called chunks.
+
+Every card gets a list of numbers: an embedding. Similar meaning, similar numbers. So nap time floats near lullabies, far from fire drills.
+
+It all goes into a vector database, before you even ask.
+
+Now Inka asks: what calms a dragon? Her question becomes numbers too, and Quill grabs the five closest cards.
+
+Orb reads only those, and writes: warm milk, page 112. Look it up, then write. That's RAG: retrieval augmented generation. And it works! Biscuit is purring.
+
+Then come the hiccups. This time, the top card is about water dragons. Right words, wrong dragon. And Orb, just as sure, says: ice bath!
+
+The fix? Search by meaning, and by exact words. Sort the cards again before Orb reads. That's re-ranking. Show the page. And let the AI say: I couldn't find that.
+
+One last question. Do dragons snore? Orb checks his cards. I couldn't find that. Has an AI ever sounded sure, and been wrong, about your file? Follow for more system design, made simple.

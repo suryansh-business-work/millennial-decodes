@@ -1,0 +1,132 @@
+{
+  "videoFolder": "2027-01-08 - Video 12 - Pirate Cove (Game Preload)",
+  "title": "You have the whole game on your disk. Why can't you play it yet?",
+  "slug": "how-game-preload-works",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "Ninety gigabytes downloaded, zero minutes played. What a preload really puts on your disk, why changing the clock doesn't help, and how 32 bytes open a million chests at midnight.",
+  "category": "System Design",
+  "tags": [
+    "Games",
+    "Encryption",
+    "CDN",
+    "System Design",
+    "Downloads"
+  ],
+  "featured": false,
+  "takeaways": [
+    "A preload is the complete game, but encrypted. Without the key it is only noise.",
+    "The files come from a CDN, a network of servers with copies close to the players.",
+    "The key stays on the server until release, so changing the clock on your computer does nothing.",
+    "Everybody has the same files, so the same key fits all of them. That is why nobody gets it early.",
+    "The heavy part travels days ahead. At midnight only a tiny key has to be sent."
+  ],
+  "social": {},
+  "videoTitle": "90 GB downloaded, 0 minutes played: a pirate and his locked game",
+  "videoDescription": "Captain Biscuit has shouted at a chest for three days. Barnacle the crab explains game preloads: CDN, encryption, server time, and one tiny key at midnight.",
+  "posterAtSeconds": 1,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "Three days of shouting"
+    },
+    {
+      "at": 10.7,
+      "title": "Day one: the chest arrives"
+    },
+    {
+      "at": 23.6,
+      "title": "Day two: guessing the key"
+    },
+    {
+      "at": 29.6,
+      "title": "Day three: turning the clock"
+    },
+    {
+      "at": 37.1,
+      "title": "Just one early key"
+    },
+    {
+      "at": 47.2,
+      "title": "Why send it early?"
+    },
+    {
+      "at": 59.7,
+      "title": "Midnight"
+    },
+    {
+      "at": 66.9,
+      "title": "Unpacking"
+    }
+  ],
+  "seo": {
+    "title": "How game preload works, and why you can't play early",
+    "description": "Why a preloaded game stays locked until release: encrypted files, CDN copies, server time and a 32 byte key, explained with a pirate and a crab.",
+    "keywords": [
+      "how game preload works",
+      "why can't i play preloaded game",
+      "preload encrypted files",
+      "steam preload unpacking",
+      "what is a cdn"
+    ]
+  },
+  "faq": [
+    {
+      "question": "Can I play a preloaded game early by changing my clock?",
+      "answer": "No. The files are encrypted and the key is not on your computer. The server hands it out at release and looks only at its own clock."
+    },
+    {
+      "question": "Why does a preloaded game still have to unpack?",
+      "answer": "The files on your disk are encrypted and compressed. After the release your computer has to read them, decrypt them and write them again, which can take a while with a big game and a slow disk."
+    },
+    {
+      "question": "Why are games released for preload at all?",
+      "answer": "So that not everybody downloads at the same second. A million players with 90 GB each are 90 petabytes. Spread over several days that is manageable, within one hour it hardly is."
+    },
+    {
+      "question": "Could somebody crack the encryption of a preload?",
+      "answer": "Not by guessing. A 256 bit key has 2 to the power of 256 possibilities. Leaks happen when files are uploaded without a lock by mistake, or when a key gets out."
+    },
+    {
+      "question": "What is a CDN?",
+      "answer": "A content delivery network: many servers in many places with copies of the same files. You download from one near you, which is faster and takes the load off the main server."
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 1,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Three days of shouting"
+      },
+      {
+        "at": 10.4,
+        "title": "Day one: the chest arrives"
+      },
+      {
+        "at": 23.4,
+        "title": "Day two: guessing the key"
+      },
+      {
+        "at": 30.8,
+        "title": "Day three: turning the clock"
+      },
+      {
+        "at": 39.4,
+        "title": "Just one early key"
+      },
+      {
+        "at": 53,
+        "title": "Why send it early?"
+      },
+      {
+        "at": 67.1,
+        "title": "Midnight"
+      },
+      {
+        "at": 75.5,
+        "title": "Unpacking"
+      }
+    ]
+  }
+}

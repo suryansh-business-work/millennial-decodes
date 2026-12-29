@@ -1,0 +1,142 @@
+{
+  "videoFolder": "2027-01-11 - Video 15 - Wizard Library (RAG and PDFs)",
+  "title": "Your AI read five cards of your PDF and sounded very sure",
+  "slug": "how-ai-reads-your-pdf-rag",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "What happens when you give an AI a long file: it is cut into cards, sorted by meaning, and often only a few of them are read. How RAG works, where it goes wrong, and how to check it.",
+  "category": "AI",
+  "tags": [
+    "AI",
+    "RAG",
+    "Embeddings",
+    "Vector Database",
+    "PDF",
+    "Search"
+  ],
+  "featured": false,
+  "takeaways": [
+    "With long files many AI tools don't read everything. They fetch the few pieces that seem to fit your question.",
+    "Embeddings are lists of numbers that put texts with a similar meaning close together.",
+    "RAG means: look it up first, then write. The answer can only be as good as the pieces that were found.",
+    "A wrong answer sounds exactly as sure as a right one.",
+    "Searching by meaning and by exact words, sorting again, and showing the page make it more reliable."
+  ],
+  "social": {},
+  "videoTitle": "This crystal ball read 5 cards out of 400 and sounded very sure",
+  "videoDescription": "Inka the apprentice needs to calm a baby dragon, and the crystal ball has only read five cards. RAG, embeddings and hybrid search in a wizard library.",
+  "posterAtSeconds": 1,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "Five cards out of four hundred"
+    },
+    {
+      "at": 9,
+      "title": "Cutting up the book"
+    },
+    {
+      "at": 21.9,
+      "title": "A place in the sky"
+    },
+    {
+      "at": 31.4,
+      "title": "The vault"
+    },
+    {
+      "at": 35.1,
+      "title": "The five closest cards"
+    },
+    {
+      "at": 42.5,
+      "title": "Look it up, then write"
+    },
+    {
+      "at": 54.2,
+      "title": "Right words, wrong dragon"
+    },
+    {
+      "at": 65.6,
+      "title": "The repairs"
+    },
+    {
+      "at": 76.7,
+      "title": "Do dragons snore?"
+    }
+  ],
+  "seo": {
+    "title": "How AI reads your PDF: RAG explained with a dragon",
+    "description": "Chunks, embeddings, vector database and RAG in plain words: how an AI answers questions about a long PDF, why it can be wrong, and how to check it.",
+    "keywords": [
+      "rag explained",
+      "how ai reads pdf",
+      "what are embeddings",
+      "vector database explained",
+      "hybrid search reranking",
+      "why ai gives wrong answers about pdf"
+    ]
+  },
+  "faq": [
+    {
+      "question": "Does an AI read my whole PDF?",
+      "answer": "It depends on the tool and the length. Short files are often read completely. With long ones many tools search for the pieces that fit your question and read only those."
+    },
+    {
+      "question": "What does RAG mean?",
+      "answer": "Retrieval augmented generation. The tool first looks up matching pieces of text and then has the language model write an answer from them."
+    },
+    {
+      "question": "What is an embedding?",
+      "answer": "A list of numbers that stands for the meaning of a text. Texts with a similar meaning get similar numbers, so a computer can find them even if they share no words."
+    },
+    {
+      "question": "Why is the AI wrong although the answer is in the file?",
+      "answer": "Often the wrong piece was fetched, or the answer was split across two pieces. The model only sees what the search gives it, and it sounds just as sure either way."
+    },
+    {
+      "question": "How can I check an answer about my file?",
+      "answer": "Ask for the page number and the exact sentence and look at it. Use the words from the document, and be precise about which case, year or model you mean."
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 1,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Five cards out of four hundred"
+      },
+      {
+        "at": 10.3,
+        "title": "Cutting up the book"
+      },
+      {
+        "at": 23.6,
+        "title": "A place in the sky"
+      },
+      {
+        "at": 34.9,
+        "title": "The vault"
+      },
+      {
+        "at": 39.2,
+        "title": "The five closest cards"
+      },
+      {
+        "at": 47.1,
+        "title": "Look it up, then write"
+      },
+      {
+        "at": 59.1,
+        "title": "Right words, wrong dragon"
+      },
+      {
+        "at": 71.1,
+        "title": "The repairs"
+      },
+      {
+        "at": 83.9,
+        "title": "Do dragons snore?"
+      }
+    ]
+  }
+}
