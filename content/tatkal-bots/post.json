@@ -1,0 +1,100 @@
+{
+  "videoFolder": "2027-01-23 - Video 27 - Masquerade Ball (Tatkal Bots)",
+  "title": "Gone in one second: how to keep the bots out of a ticket sale",
+  "slug": "tatkal-tickets-gone-how-to-stop-bots",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "Two of three requests on India's rail booking site came from bots in June 2026. Four ideas for a door that lets people in and leaves machines outside, explained at a masked ball.",
+  "category": "System Design",
+  "tags": [
+    "Bots",
+    "Indian Railways",
+    "Proof of Work",
+    "Virtual Waiting Room",
+    "Interview Prep",
+    "Everyday Tech"
+  ],
+  "featured": false,
+  "takeaways": [
+    "In June 2026 about 66 percent of the requests on the national rail booking site were bots.",
+    "A behaviour check looks at how you move the mouse and type. A bad score should mean one more test, not the exit.",
+    "Proof of work is nothing for one person and expensive for somebody who tries a million times.",
+    "A waiting room with a draw makes speed worthless, as long as one person only gets one place.",
+    "None of this adds seats. It only makes the chance a fair one."
+  ],
+  "social": {},
+  "videoTitle": "Every seat gone in one second. Look who is sitting there.",
+  "videoDescription": "At Contessa Finch's masked ball, many of the guests are machines. How footprints, a music box and a draw at ten o'clock keep them away from the chairs.",
+  "posterAtSeconds": 5.2,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "One second after ten"
+    },
+    {
+      "at": 10.2,
+      "title": "Two in three are bots"
+    },
+    {
+      "at": 21,
+      "title": "Watch the footprints"
+    },
+    {
+      "at": 35.5,
+      "title": "Count Snail is real"
+    },
+    {
+      "at": 43.1,
+      "title": "The music box"
+    },
+    {
+      "at": 54,
+      "title": "The hall opens early"
+    },
+    {
+      "at": 64.6,
+      "title": "A line you can see"
+    },
+    {
+      "at": 72.1,
+      "title": "Only our idea"
+    },
+    {
+      "at": 78,
+      "title": "The metronome"
+    }
+  ],
+  "seo": {
+    "title": "Why Tatkal tickets vanish, and how to stop bots",
+    "description": "Bots send two of three requests in a ticket rush. How behaviour checks, proof of work, a virtual waiting room and a visible queue make a sale fair.",
+    "keywords": [
+      "tatkal ticket bots",
+      "how to stop ticket bots",
+      "virtual waiting room",
+      "proof of work captcha",
+      "flash sale system design"
+    ]
+  },
+  "faq": [
+    {
+      "question": "Why are Tatkal tickets gone so fast?",
+      "answer": "Many people want few seats at the same second, and a large part of the traffic is automatic. In June 2026, 65.95 percent of all requests on the national booking site were bots, according to the railway minister's answer in the Lok Sabha."
+    },
+    {
+      "question": "How does a website know that I am not a bot?",
+      "answer": "It looks at patterns, for example how the mouse moves and the rhythm of the keys, and turns them into a score. With a doubtful score, a good site asks for one more test."
+    },
+    {
+      "question": "What is proof of work?",
+      "answer": "A small puzzle that your device solves before it is let in. It takes a moment for one person. For somebody who tries a million times, the moments add up to days of computing."
+    },
+    {
+      "question": "What is a virtual waiting room?",
+      "answer": "A page where visitors wait before a sale starts. When it begins, everybody inside gets a random place in the line, so being the fastest brings nothing."
+    },
+    {
+      "question": "Do I need Aadhaar to book a Tatkal ticket online?",
+      "answer": "Yes. Since July 2025 online Tatkal booking needs an account verified with Aadhaar and a one-time code. Rules can change, so check the official site before you travel."
+    }
+  ]
+}
