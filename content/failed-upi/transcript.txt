@@ -1,0 +1,17 @@
+This pigeon is accused of eating ₹240. Mina's umbrella payment failed, but her money left anyway. So she checks his bag. One sock, one fish, no money.
+
+But Percy never carries money. Only messages. First, he told her bank: take out 240. Then he flew off to the shop's bank, to say: add 240. And after that? No answer. No pigeon.
+
+Everyone waits, until the clock runs out. That's a timeout. It doesn't mean no. It means nobody knows.
+
+So let's rewind. This flight has two possible endings. One: the storm eats the letter, and the shop gets nothing. Two: the shop gets paid, and only the answer is lost. From Mina's roof, both look the same.
+
+So, should she just pay again? If it was ending two, that's one umbrella, paid twice.
+
+Banks don't guess. They compare their lists, payment by payment. It's called reconciliation. Here, 240 went out. Over there? An empty line.
+
+So her money goes back in. That's a reversal.
+
+How long can it take? For a shop, five days at most. After that, the bank owes her ₹100 for every late day.
+
+So before you pay again, ask the shop if it arrived. Mina finally gets her umbrella. And the rain stops. Send this to the friend who always pays twice. Follow for more system design, made simple.

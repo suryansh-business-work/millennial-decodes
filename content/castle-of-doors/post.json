@@ -1,0 +1,140 @@
+{
+  "videoFolder": "2027-01-14 - Video 18 - Castle of Doors (PHP Security Bug)",
+  "title": "The thief didn't need a password. He had an old key.",
+  "slug": "php-security-bug-use-after-free-explained",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "In October 2026 two PHP bugs let strangers in without a login. What use after free means, told in a castle, and what to ask whoever looks after your website.",
+  "category": "How Things Work",
+  "tags": [
+    "Security",
+    "PHP",
+    "Websites",
+    "WordPress",
+    "Updates"
+  ],
+  "featured": false,
+  "takeaways": [
+    "About two out of three websites run on PHP, so a crack in it concerns a lot of people.",
+    "Use after free means: memory was given back, but something still uses it, like an old key that still fits.",
+    "A stronger password doesn't help, because the attack never passes the login.",
+    "Update PHP and then restart the PHP workers. Without the restart the old code keeps running.",
+    "Take the newest version of your branch. There have been more security releases since October."
+  ],
+  "social": {},
+  "videoTitle": "A thief gave this castle five stars. Then came the update",
+  "videoDescription": "Whisper the thief walks in through a side door while Sir Clank polishes his locks. A PHP security bug explained with rooms, keys and a sleeping guard dog.",
+  "posterAtSeconds": 1,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "Five stars from a thief"
+    },
+    {
+      "at": 9.5,
+      "title": "Walls made of PHP"
+    },
+    {
+      "at": 23.1,
+      "title": "A room for every visit"
+    },
+    {
+      "at": 30.3,
+      "title": "The old key"
+    },
+    {
+      "at": 40.7,
+      "title": "The worst case"
+    },
+    {
+      "at": 45.9,
+      "title": "Lock number six"
+    },
+    {
+      "at": 53,
+      "title": "Update and restart"
+    },
+    {
+      "at": 65.1,
+      "title": "Your turn"
+    },
+    {
+      "at": 70.1,
+      "title": "One star"
+    }
+  ],
+  "seo": {
+    "title": "PHP security bug 2026 explained: old keys and a castle",
+    "description": "What the October 2026 PHP bugs were, what use after free means in plain words, and how to check that your website is updated and restarted.",
+    "keywords": [
+      "php security bug 2026",
+      "php2shell explained",
+      "use after free explained",
+      "how to check php version",
+      "restart php workers after update"
+    ]
+  },
+  "faq": [
+    {
+      "question": "What is use after free?",
+      "answer": "A program gives a piece of memory back but keeps using it. If something else is stored there in the meantime, the program reads or changes the wrong data. Attackers can take advantage of that."
+    },
+    {
+      "question": "Which PHP versions are safe?",
+      "answer": "Take the newest version of your branch from php.net. As of 29 December 2026 these are 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37. Support for 8.2 ends on 31 December 2026."
+    },
+    {
+      "question": "Is it enough to update WordPress?",
+      "answer": "No. PHP belongs to the server and is not updated by WordPress. Ask your hosting company which PHP version your site uses."
+    },
+    {
+      "question": "Why do I have to restart PHP after the update?",
+      "answer": "PHP workers that are already running keep the old code in memory. Only after a restart do they work with the new version."
+    },
+    {
+      "question": "Does a strong password help against this bug?",
+      "answer": "No. The attack does not go through the login. A strong password is still useful, but against other dangers."
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 1,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Five stars from a thief"
+      },
+      {
+        "at": 11.5,
+        "title": "Walls made of PHP"
+      },
+      {
+        "at": 24.9,
+        "title": "A room for every visit"
+      },
+      {
+        "at": 33.6,
+        "title": "The old key"
+      },
+      {
+        "at": 45.5,
+        "title": "The worst case"
+      },
+      {
+        "at": 51.2,
+        "title": "Lock number six"
+      },
+      {
+        "at": 59.7,
+        "title": "Update and restart"
+      },
+      {
+        "at": 72.9,
+        "title": "Your turn"
+      },
+      {
+        "at": 79.6,
+        "title": "One star"
+      }
+    ]
+  }
+}

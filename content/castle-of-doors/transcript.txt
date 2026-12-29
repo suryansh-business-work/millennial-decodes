@@ -1,0 +1,17 @@
+A thief gave this castle five stars. Here's his review. Five locks on the front gate. Very impressive. And the side door? Nobody asked for a password.
+
+See, this castle is a website, and its walls are made of PHP. So are about two out of three websites. In October 2026, PHP fixed two bugs that let strangers in without a login.
+
+Here's the sneaky one. Every visit gets its own room in memory. Visit over? The room goes back, and so does the key.
+
+But this castle forgot to throw away one old key. A new guest moves in, and the old key still opens her door. That's called use after free. Given back, but still in use.
+
+Worst case? The whole castle starts taking orders from the thief.
+
+So our knight adds a sixth lock. Sweet. Wrong door. No password can stop this, because the bug sits in the walls.
+
+The real fix is an update. Now old keys open nothing. But Moat, the guard, slept through it. He still follows the old rules. So restart the PHP workers too, or the old code keeps running.
+
+Got a website? Check its PHP version today, or ask your host.
+
+Last night, the thief came back. His new review? One star. Would not visit again. Send this to whoever looks after your website. Follow for more system design, made simple.

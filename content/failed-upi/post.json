@@ -1,0 +1,140 @@
+{
+  "videoFolder": "2027-01-13 - Video 17 - Pigeon Post (Failed UPI Payment)",
+  "title": "Payment failed, but the money is gone. Where is it?",
+  "slug": "upi-payment-failed-money-deducted",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "The app says failed and your balance is lower. Why a timeout doesn't mean no, why you shouldn't pay twice, and when the bank owes you ₹100 for every late day.",
+  "category": "How Things Work",
+  "tags": [
+    "UPI",
+    "Payments",
+    "Banking",
+    "RBI Rules",
+    "Everyday Tech"
+  ],
+  "featured": false,
+  "takeaways": [
+    "A payment is two messages: take the money out here, add it there. The second one can get lost.",
+    "A timeout does not mean no. It means nobody knows yet.",
+    "Lost letter and lost answer look the same from your side, so ask the shop before you pay again.",
+    "Banks compare their lists. If the money never arrived, it goes back to you.",
+    "RBI limit for UPI: 5 days for shops, 1 day for people. After that, ₹100 per day of delay."
+  ],
+  "social": {},
+  "videoTitle": "Did this pigeon eat ₹240? A failed UPI payment, explained",
+  "videoDescription": "Mina's umbrella payment failed, but her money left anyway. Percy the pigeon shows what a timeout is, why you shouldn't pay twice, and how the money comes back.",
+  "posterAtSeconds": 1,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "The accused pigeon"
+    },
+    {
+      "at": 11.4,
+      "title": "Only messages"
+    },
+    {
+      "at": 24.6,
+      "title": "The clock runs out"
+    },
+    {
+      "at": 31.3,
+      "title": "Two endings"
+    },
+    {
+      "at": 44.7,
+      "title": "Pay again?"
+    },
+    {
+      "at": 50.8,
+      "title": "Comparing lists"
+    },
+    {
+      "at": 61,
+      "title": "The reversal"
+    },
+    {
+      "at": 64.6,
+      "title": "How long it may take"
+    },
+    {
+      "at": 73.9,
+      "title": "Ask the shop first"
+    }
+  ],
+  "seo": {
+    "title": "UPI payment failed but money deducted? What happens now",
+    "description": "Why a failed UPI payment can still take your money, how it comes back, the RBI limits and ₹100 per day rule, and why not to pay twice.",
+    "keywords": [
+      "upi payment failed but money deducted",
+      "rbi 100 rupees per day failed transaction",
+      "upi refund time",
+      "what is reconciliation",
+      "payment timeout meaning"
+    ]
+  },
+  "faq": [
+    {
+      "question": "My UPI payment failed but the money was deducted. Will I get it back?",
+      "answer": "If the money did not reach the other side, it has to be returned to your account. For payments to a shop the limit is 5 days after the payment, for payments to a person it is 1 day."
+    },
+    {
+      "question": "Should I pay again after a failed UPI payment?",
+      "answer": "Not straight away. Ask the shop first whether the money arrived. Sometimes only the confirmation got lost, and then you would pay twice."
+    },
+    {
+      "question": "When does the bank have to pay ₹100 per day?",
+      "answer": "When the money is not back within the time limit set by the RBI. The compensation is due for each day of delay, and according to the rules it must be paid without a complaint."
+    },
+    {
+      "question": "What does a timeout mean?",
+      "answer": "One side did not answer in time. It does not say whether the payment arrived or not. This is found out afterwards by comparing the lists of both banks."
+    },
+    {
+      "question": "Whom can I complain to?",
+      "answer": "Start with the help section in your payment app and with your bank, and have the reference number ready. If that does not help, you can turn to the RBI ombudsman."
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 1,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "The accused pigeon"
+      },
+      {
+        "at": 12.9,
+        "title": "Only messages"
+      },
+      {
+        "at": 26.6,
+        "title": "The clock runs out"
+      },
+      {
+        "at": 33.9,
+        "title": "Two endings"
+      },
+      {
+        "at": 49.8,
+        "title": "Pay again?"
+      },
+      {
+        "at": 55.8,
+        "title": "Comparing lists"
+      },
+      {
+        "at": 66.1,
+        "title": "The reversal"
+      },
+      {
+        "at": 70.2,
+        "title": "How long it may take"
+      },
+      {
+        "at": 79.8,
+        "title": "Ask the shop first"
+      }
+    ]
+  }
+}
