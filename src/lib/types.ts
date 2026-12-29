@@ -101,6 +101,16 @@ export type SlackEvent = 'post_live' | 'newsletter_sent' | 'like' | 'share' | 'c
 export interface SlackChannel { id: string; name: string }
 export interface Revision { _id: string; postId: string; title: string; content: string; excerpt: string; at: Date; by: string }
 export interface Activity { _id: string; at: Date; actor: string; via: string; action: string; summary: string; ok: boolean }
+/** A short link to an article. The first code is the one that is shared, the others are older ones that still work. */
+export interface ShortLink { _id: string; postId: string; codes: string[]; label: string; main: boolean; createdAt: Date }
+export interface Click {
+  _id: string; linkId: string; postId: string; code: string; at: Date;
+  ip: string; visitor: string; ua: string; bot: boolean; device: string; os: string; browser: string; model?: string;
+  source: string; referrer?: string; referrerHost?: string; language?: string; utm?: Record<string, string>;
+  country?: string; countryCode?: string; region?: string; city?: string; latitude?: number; longitude?: number; network?: string;
+  /* sent by the page itself */
+  screen?: string; viewport?: string; pixelRatio?: number; timezone?: string; languages?: string; connection?: string; touch?: boolean; seconds?: number; scrolled?: number;
+}
 export interface Redirect { _id: string; from: string; to: string; permanent: boolean }
 export interface User { _id: string; email: string; username?: string; name: string; passwordHash: string; createdAt: Date; passwordChangedAt?: Date }
 export interface Token {

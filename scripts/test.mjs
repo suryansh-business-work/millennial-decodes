@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import http from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -166,7 +166,7 @@ await ok('taxonomy: rename, merge, author move', async () => {
 });
 await ok('video: YouTube only entry', async () => { const v = await call('create_video', { title: `YT ${tag}`, social: { youtube: 'https://youtu.be/dQw4w9WgXcQ' }, publish: true }); assert.match((await page(`/videos/${v.slug}`)).html, /data-yt="dQw4w9WgXcQ"/); await call('delete_video', { video: v.id }); });
 await ok('media: a used file cannot be deleted', async () => { await refuses('delete_media', { mediaId: img.id }, /Still used/); });
-await ok('read tools all answer', async () => { for (const [t, a] of [['get_overview'], ['list_posts', { search: tag }], ['get_related_posts', { post: post.id }], ['seo_audit', { post: post.id }], ['list_videos'], ['list_media'], ['get_media', { mediaId: img.id }], ['list_categories'], ['list_tags'], ['list_authors'], ['get_settings'], ['list_redirects'], ['list_activity']]) await call(t, a ?? {}); });
+await ok('read tools all answer', async () => { for (const [t, a] of [['get_overview'], ['list_posts', { search: tag }], ['get_related_posts', { post: post.id }], ['seo_audit', { post: post.id }], ['list_videos'], ['list_media'], ['get_media', { mediaId: img.id }], ['list_categories'], ['list_tags'], ['list_authors'], ['get_settings'], ['list_redirects'], ['list_activity'], ['list_links'], ['get_link_stats', { post: post.id, days: 0 }]]) await call(t, a ?? {}); });
 await ok('search, feeds and sitemap show it', async () => { assert.match((await page(`/search?q=${tag}`)).html, new RegExp(title)); assert.match((await page('/rss.xml')).html, new RegExp(title)); assert.match((await page('/sitemap.xml')).html, new RegExp(`moved-${tag}`)); });
 const panel = async (name, args = {}) => { const r = await (await j(`/api/${name}`, args, { cookie })).json(); if (r.error) throw new Error(r.error); return r.result; };
 await ok('panel: keys and addresses are never offered over MCP', async () => {
@@ -285,6 +285,38 @@ await ok('reports: logged, announced, and nothing goes offline by itself', async
   const [r] = list.reports; await call('decide_report', { id: r.id, decision: 'take_down', note: 'Fair' }); assert.equal((await page(`/blog/${x.slug}`)).status, 404); await call('decide_report', { id: r.id, decision: 'keep' }); assert.equal((await page(`/blog/${x.slug}`)).status, 200);
   for (const q of list.reports) await call('delete_report', { id: q.id }); assert.equal((await call('list_reports', { status: 'any' })).total, 0); await call('trash_post', { post: x.id });
 });
+const PHONE = 'Mozilla/5.0 (Linux; Android 14; SM-A546E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Mobile Safari/537.36';
+const follow = (path, h = {}, method = 'GET') => page(path, { method, headers: { 'user-agent': PHONE, 'x-real-ip': '8.8.8.8', 'accept-language': 'hi-IN,hi;q=0.9', ...h } });
+let tide, main;
+await ok('short links: an article gets a readable one, and its share buttons hand it out', async () => {
+  tide = await call('create_post', { title: `How does the tide work ${tag}`, excerpt: 'Water that comes and goes.', content: 'Text', category: 'News', emailSubscribers: false, publish: true });
+  assert.equal(tide.shortLink, `${site}/post/tide-work-${tag}`); main = `tide-work-${tag}`;
+  const { html } = await page(`/blog/${tide.slug}`); assert.match(html, new RegExp(`data-short="/post/${main}"`)); assert.ok(html.includes(encodeURIComponent(`${site}/post/${main}?s=w`))); assert.match(html, new RegExp(`data-copy-link="${site}/post/${main}"`));
+  assert.equal((await call('list_links')).filter((l) => l.postId === tide.id).length, 1);
+});
+await ok('short links: a click goes to the article and tells where it came from', async () => {
+  const r = await follow(`/post/${main.toUpperCase()}?s=w&utm_campaign=launch`, { referer: 'https://l.instagram.com/' }); assert.equal(r.status, 302); assert.equal(r.h.get('cache-control'), 'no-store');
+  const [, id] = r.loc.match(new RegExp(`^/blog/${tide.slug}#c=([a-f0-9]{24})$`));
+  assert.equal((await follow(`/post/${main}`, { 'user-agent': 'WhatsApp/2.23.20' })).status, 302); // a preview, not a person
+  assert.equal((await follow(`/post/${main}`, {}, 'HEAD')).status, 302); assert.equal((await follow('/post/no-such-link')).status, 404);
+  const s = await until('the click', async () => { const x = await call('get_link_stats', { link: main }); return x.clicks === 1 && x.previews === 1 && (!existsSync('geo/city.mmdb') || x.breakdowns.country[0].name !== 'Unknown') && x; });
+  assert.equal(s.visitors, 1); assert.equal(s.daily.at(-1).clicks, 1); assert.equal(s.breakdowns.source[0].name, 'WhatsApp'); assert.equal(s.breakdowns.device[0].name, 'Phone'); assert.equal(s.breakdowns.os[0].name, 'Android'); assert.equal(s.breakdowns.referrer[0].name, 'l.instagram.com'); assert.equal(s.breakdowns.language[0].name, 'hi-IN');
+  if (existsSync('geo/city.mmdb')) assert.equal(s.breakdowns.country[0].name, 'United States');
+  const say = (ip, more) => open('click', { id, ...more }, { 'x-real-ip': ip });
+  await say('9.9.9.9', { screen: '1x1' }); assert.equal((await say('8.8.8.8', { screen: '412x915', timezone: 'Asia/Kolkata', seconds: 42.4, scrolled: 250 })).status, 200);
+  const [one] = (await panel('list_link_clicks', { link: main })).clicks.filter((c) => !c.bot);
+  assert.equal(one.ip, '8.8.8.8'); assert.equal(one.model, 'SM-A546E'); assert.equal(one.screen, '412x915'); assert.equal(one.seconds, 42); assert.equal(one.scrolled, 100); assert.equal(one.utm.campaign, 'launch');
+  assert.ok(!JSON.stringify([await call('get_link_stats', { link: main }), await call('list_links')]).includes('8.8.8.8')); assert.ok((await raw('list_link_clicks').catch(() => ({ isError: true }))).isError); // addresses stay in the panel
+});
+await ok('short links: renaming keeps old ones alive, extra ones can be made and deleted', async () => {
+  const renamed = await call('update_link', { link: main, code: `sea-${tag}` }); assert.deepEqual(renamed.oldCodes, [main]); assert.equal((await follow(`/post/${main}`)).status, 302); assert.equal((await follow(`/post/sea-${tag}`)).status, 302);
+  await refuses('create_link', { post: tide.id, label: 'Bio', code: main }, /already used/); await refuses('update_link', { link: renamed.id, code: 'Not a code' }, /small letters/); await refuses('delete_link', { link: renamed.id }, /share buttons/);
+  const bio = await call('create_link', { post: tide.id, label: 'Instagram bio' }); assert.equal(bio.code, `${main}-2`); assert.equal((await follow(`/post/${bio.code}?s=bio`)).status, 302);
+  await until('the click on the second link', async () => (await call('get_link_stats', { link: bio.id })).breakdowns.source[0]?.name === 'bio');
+  await call('delete_link', { link: bio.id }); assert.equal((await follow(`/post/${bio.code}`)).status, 404);
+  await call('update_post', { post: tide.id, slug: `tides-${tag}` }); assert.match((await follow(`/post/sea-${tag}`)).loc, new RegExp(`^/blog/tides-${tag}#`));
+  await call('trash_post', { post: tide.id }); await call('delete_post_forever', { post: tide.id }); assert.equal((await follow(`/post/sea-${tag}`)).status, 404);
+});
 await ok('google analytics: on public pages only, and never on pages with a personal link', async () => {
   await (async () => { const m = await MongoClient.connect(mongo); await m.db(dbName).collection('secrets').updateOne({ _id: 'keys' }, { $set: { analyticsId: 'G-TEST123456' } }); await m.close(); })();
   await panel('disconnect_integration', { service: 'imagekit' }); // also empties the key cache
@@ -296,7 +328,7 @@ await ok('profile: username, then sign in with it', async () => {
   assert.equal((await j('/api/auth/login', { login: 'boss', password })).status, 200); assert.equal((await j('/api/auth/login', { login: 'boss', password: 'nope' })).status, 401);
 });
 await ok('pages all open', async () => { for (const p of ['/', '/blog', '/reels', '/videos', '/topics', '/authors', '/about', '/privacy', '/report', '/takedown', '/search?q=x', '/llms.txt', '/robots.txt', '/early.js', '/og.jpg', '/logos/smtp.svg']) assert.equal((await page(p)).status, 200, p); });
-await ok('admin pages all open', async () => { for (const p of ['', '/posts', '/posts/new', `/posts/${post.id}`, '/videos', '/files', '/uploads', '/comments', '/comments?status=any', '/newsletter', '/newsletter?tab=mails', '/newsletter?tab=settings', '/topics', '/categories', '/tags', '/authors', '/reports', '/integrations', '/slack', '/mcp-connection', '/activity', '/redirects', '/settings', '/settings/emails', '/profile']) { const r = await fetch(`${admin}${p}`, { headers: { cookie } }); assert.equal(r.status, 200, p); } });
+await ok('admin pages all open', async () => { for (const p of ['', '/posts', '/posts/new', `/posts/${post.id}`, '/videos', '/files', '/uploads', '/comments', '/comments?status=any', '/newsletter', '/newsletter?tab=mails', '/newsletter?tab=settings', '/topics', '/categories', '/tags', '/authors', '/reports', '/integrations', '/slack', '/mcp-connection', '/activity', '/links', '/redirects', '/settings', '/settings/emails', '/profile']) { const r = await fetch(`${admin}${p}`, { headers: { cookie } }); assert.equal(r.status, 200, p); } });
 await clickThrough({ ok, admin, site, cookie, call, panel, tag, login: { login: email, password }, png: await sharp({ create: { width: 640, height: 400, channels: 3, background: '#ffd400' } }).png().toBuffer() });
 await ok('trash and delete', async () => { await refuses('delete_post_forever', { post: post.id }, /trash first/); await call('trash_post', { post: post.id }); assert.equal((await page(`/blog/moved-${tag}`)).status, 404); await call('delete_post_forever', { post: post.id }); await call('delete_media', { mediaId: img.id }); assert.equal((await fetch(site + img.url)).status, 404); });
 await ok('disconnecting an app cuts access', async () => { await form({}); await fetch(admin + '/oauth/revoke', { method: 'POST', body: new URLSearchParams({ token: access }) }); await assert.rejects(call('get_overview')); });

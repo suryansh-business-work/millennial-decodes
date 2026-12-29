@@ -2,10 +2,11 @@
 /** Share links at the end of an article. The links work without JavaScript. */
 import { abs } from '@/lib/seo';
 import Icon from './Icon.astro';
-interface Props { url: string; title: string; thread: string }
-const { url, title, thread } = Astro.props;
-const u = encodeURIComponent(abs(url)), t = encodeURIComponent(title);
-const to = [['whatsapp', 'WhatsApp', `https://wa.me/?text=${t}%20${u}`], ['linkedin', 'LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`], ['facebook', 'Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`], ['x', 'X', `https://x.com/intent/post?text=${t}&url=${u}`]] as const;
+interface Props { url: string; title: string; thread: string; short?: string }
+const { url, title, thread, short } = Astro.props;
+/* A short link says where it was shared to with one letter, see MARKS in lib/agent.ts. */
+const u = (mark: string) => encodeURIComponent(short ? `${abs(short)}?s=${mark}` : abs(url)), t = encodeURIComponent(title);
+const to = [['whatsapp', 'WhatsApp', `https://wa.me/?text=${t}%20${u('w')}`], ['linkedin', 'LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u('l')}`], ['facebook', 'Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u('f')}`], ['x', 'X', `https://x.com/intent/post?text=${t}&url=${u('x')}`]] as const;
 ---
 <section class="sharerow" aria-labelledby="share-it" data-share-thread={thread}><h2 id="share-it">Know someone who would like this? Send it to them.</h2>
-  <ul>{to.map(([k, n, href]) => <li><a href={href} target="_blank" rel="noopener" data-counted aria-label={`Share on ${n}`}><Icon name={k} size={22} />{n}</a></li>)}<li><button type="button" data-copy-link={abs(url)} data-counted><Icon name="link" size={22} /><span>Copy link</span></button></li></ul></section>
+  <ul>{to.map(([k, n, href]) => <li><a href={href} target="_blank" rel="noopener" data-counted aria-label={`Share on ${n}`}><Icon name={k} size={22} />{n}</a></li>)}<li><button type="button" data-copy-link={abs(short ?? url)} data-counted><Icon name="link" size={22} /><span>Copy link</span></button></li></ul></section>

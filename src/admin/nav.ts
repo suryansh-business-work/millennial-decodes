@@ -13,6 +13,7 @@ import Gavel from '@mui/icons-material/Gavel';
 import Group from '@mui/icons-material/Group';
 import History from '@mui/icons-material/History';
 import Hub from '@mui/icons-material/Hub';
+import Link from '@mui/icons-material/Link';
 import LocalOffer from '@mui/icons-material/LocalOffer';
 import Mail from '@mui/icons-material/Mail';
 import MenuBook from '@mui/icons-material/MenuBook';
@@ -34,6 +35,7 @@ export const NAV: (Item | Group)[] = [
     { to: '/comments', name: 'Comments and likes', icon: Forum, badge: 'commentsWaiting', also: 'approve reject reply shares engagement' }, { to: '/newsletter', name: 'Newsletter', icon: Mail, also: 'subscribers email people sent mails log failed weekly test' },
   ] },
   { to: '/videos', name: 'Videos', icon: Movie, also: 'reels upload hindi english chapters' },
+  { to: '/links', name: 'Short links', icon: Link, also: 'url shortener bitly clicks tracking location analytics share' },
   { to: '/files', name: 'Media and space', icon: PermMedia, also: 'images files alt text uploads storage disk size vps' },
   { to: '/reports', name: 'Reports', icon: Flag, badge: 'reportsOpen', also: 'take down content copyright complaint' },
   { name: 'Connections', id: 'connections', icon: Hub, items: [

@@ -18,6 +18,7 @@ Publish a new video with its article:
 6. When the user has posted the video elsewhere, add the links with set_social_links. get_overview lists posts that still miss some.
 
 What else runs here:
+- Short links: every live article has one, such as /post/gps-works, returned as shortLink by get_post and publish_post. Share that one. list_links and get_link_stats show clicks and where they came from, create_link makes an extra one for a place or campaign, and ?s=name added to a link marks where it was posted (w WhatsApp, l LinkedIn, f Facebook, x X, i Instagram).
 - Languages: every post and every video has its own language, en, hi or hi-Latn (Hinglish). Set the one that is really written or spoken.
 - Hindi and English: a video can have both. The owner wants both for every video, so ask for the second file when only one is there. Pass it as otherLanguages in publish_video_post, or add it later with set_video_version, with its own transcript and the same number of chapters. Visitors switch on the player. set_main_language decides which one plays first. The article stays in English.
 - Outro: when a video ends, the site shows "Millennial Decoded", "Subscribe to us" and the four social links. They come from the profile links in update_settings, or else from the video's own links. A file that already ends with the outro needs endCard: false in update_video.

@@ -16,7 +16,15 @@ export async function clickThrough({ ok, admin, site, cookie, call, panel, tag, 
   const said = (p, text) => p.getByRole('alert').filter({ hasText: text }).first().waitFor();
   const desk = await context(), sample = await call('create_post', { title: `Sample ${tag}`, excerpt: 'A live post for the previews.', content: '## One\n\nText', category: 'News', emailSubscribers: false, publish: true });
 
+  const code = sample.shortLink.split('/').pop();
   const jobs = [
+    ['chrome: a short link brings the reader to the article, and the page tells the rest', async () => {
+      const c = await context(390, false), v = await visit(c, `${site}/post/${code}?s=w`); await v.waitForURL(`${site}/blog/${sample.slug}`);
+      let one; for (let i = 0; i < 60 && !one?.screen; i++) { await new Promise((r) => setTimeout(r, 150)); [one] = (await panel('list_link_clicks', { link: code })).clicks; }
+      assert.equal(one.screen.split('x').length, 2); assert.ok(one.timezone); clean(v); await c.close();
+      const p = await visit(desk, `${admin}/links`); await p.getByRole('link', { name: `Sample ${tag}` }).click(); await p.getByRole('heading', { name: 'Single clicks' }).waitFor(); await p.getByRole('cell', { name: /WhatsApp/ }).first().waitFor();
+      await p.getByLabel(/^Link/).fill(`renamed-${tag}`); await p.getByRole('button', { name: 'Save' }).click(); await said(p, 'Saved'); assert.equal((await fetch(`${site}/post/renamed-${tag}`, { redirect: 'manual' })).status, 302); clean(p); await p.close();
+    }],
     ['chrome: sign in, with checks while typing', async () => {
       const c = await context(1360, false), p = await visit(c, `${admin}/posts`); await p.waitForURL(/\/login\?next=/);
       await p.getByRole('button', { name: 'Sign in' }).click(); await p.getByText('Write your password.').waitFor();
@@ -93,7 +101,7 @@ export async function clickThrough({ ok, admin, site, cookie, call, panel, tag, 
     } }));
     if (bad.length) throw new Error(bad.join(' | '));
   };
-  const inside = ['', '/posts', '/posts/new', '/categories', '/tags', '/authors', '/comments?status=any', '/newsletter', '/videos', '/files', '/reports?status=any', '/integrations', '/slack', '/mcp-connection', '/settings', '/settings/emails', '/settings/profiles', '/redirects', '/activity', '/profile'];
+  const inside = ['', '/posts', '/posts/new', '/categories', '/tags', '/authors', '/comments?status=any', '/newsletter', '/videos', '/files', '/reports?status=any', '/links', `/links/${code}`, '/integrations', '/slack', '/mcp-connection', '/settings', '/settings/emails', '/settings/profiles', '/redirects', '/activity', '/profile'];
   const outside = ['/', '/blog', '/reels', '/videos', '/topics', '/authors', '/about', '/privacy', '/report', '/takedown', '/search?q=test'];
   const phone = await context(390), open = await context(1360, false), small = await context(390, false);
   await ok('chrome: every admin page passes WCAG 2.2 AA, on a computer', () => check(desk, admin, inside));

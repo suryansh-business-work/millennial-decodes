@@ -9,6 +9,8 @@ const [s, k, mail] = await Promise.all([getSettings(), getKeys(), smtpKeys()]), 
   <section class="block wrap"><div class="prose" style="max-width:42rem">
     <h2>Reading and watching</h2>
     <p>You can read every article and watch every reel without an account. Our server keeps the usual technical log: the page, the time, your IP address and your browser. We use it to keep the site running and to stop abuse.</p>
+    <h2>Short links</h2>
+    <p>Links that start with <code>/post/</code> are counted. When you open one, we store the time, your IP address, the place and internet provider it points to, your browser, device and language, and the page or app you came from. The page then adds your screen size, time zone and how long and how far you read, unless you said no to statistics. Nothing for this is stored in your browser. We use it to see which shares reach people, we do not sell it, and each record is deleted after 13 months. Places are looked up on our own server: <a href="https://db-ip.com">IP Geolocation by DB-IP</a>.</p>
     <h2>Likes and comments</h2>
     <p>When you like or comment, we set one cookie named <code>md_visitor</code>. It holds a random number for up to a year. That number is how your like stays yours, and how you can delete your own comment. The name and text of a comment are public. {k.openaiKey && 'Before a comment appears, its name and text are sent to OpenAI, which checks it for insults and spam.'} {k.slackToken && 'We get a message about new comments in our own Slack.'}</p>
     <h2>Newsletter</h2>

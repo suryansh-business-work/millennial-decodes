@@ -29,6 +29,7 @@ export const col = {
   clients: c<T.OAuthClient>('oauthClients'), codes: c<T.OAuthCode>('oauthCodes'), tickets: c<T.UploadTicket>('uploadTickets'),
   comments: c<T.Comment>('comments'), likes: c<T.Like>('likes'), shares: c<{ _id: string; n: number }>('shares'), secrets: c<T.Secrets>('secrets'),
   subscribers: c<T.Subscriber>('subscribers'), runs: c<T.MailRun>('mailRuns'), deliveries: c<T.Delivery>('deliveries'), reports: c<T.Report>('reports'),
+  links: c<T.ShortLink>('links'), clicks: c<T.Click>('clicks'),
 };
 
 export const COMMENT_DEFAULTS: T.CommentSettings = { enabled: true, autoPublish: true, criticism: 'hold', blockedWords: [], model: 'gpt-6-luna', dailyChecks: 300 };
@@ -66,6 +67,9 @@ async function setup(db: Db) {
     db.collection('deliveries').createIndexes([{ key: { status: 1, rank: 1, nextAt: 1 } }, { key: { run: 1, status: 1 } }, { key: { queuedAt: 1 }, expireAfterSeconds: 400 * 86400 }, { key: { subscriber: 1, kind: 1, queuedAt: -1 } }]),
     db.collection('mailRuns').createIndex({ at: -1 }),
     db.collection('redirects').createIndex({ from: 1 }, { unique: true }),
+    db.collection('links').createIndexes([{ key: { codes: 1 }, unique: true }, { key: { postId: 1 }, unique: true, partialFilterExpression: { main: true }, name: 'one-main-link' }, { key: { postId: 1, createdAt: 1 } }]),
+    // A click is forgotten after 13 months.
+    db.collection('clicks').createIndexes([{ key: { at: 1 }, expireAfterSeconds: 395 * 86400 }, { key: { linkId: 1, at: -1 } }, { key: { postId: 1, at: -1 } }]),
     db.collection('users').createIndex({ email: 1 }, { unique: true }),
     db.collection('revisions').createIndex({ postId: 1, at: -1 }),
     db.collection('activity').createIndex({ at: 1 }, { expireAfterSeconds: 180 * 86400 }),

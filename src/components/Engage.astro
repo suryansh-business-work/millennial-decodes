@@ -2,10 +2,10 @@
 import type { Engagement } from '@/lib/types';
 import { compact } from '@/lib/util';
 import Icon from './Icon.astro';
-interface Props { thread: string; url: string; title: string; n?: Engagement; rail?: boolean; talk?: 'link' | 'sheet' | 'none' }
-const { thread, url, title, n = { likes: 0, comments: 0, shares: 0 }, rail, talk = 'link' } = Astro.props;
+interface Props { thread: string; url: string; title: string; n?: Engagement; rail?: boolean; talk?: 'link' | 'sheet' | 'none'; /** The short link that Share hands out, when there is one. */ short?: string }
+const { thread, url, title, n = { likes: 0, comments: 0, shares: 0 }, rail, talk = 'link', short } = Astro.props;
 ---
-<div class:list={['engage', { rail }]} data-thread={thread} data-url={url} data-title={title}>
+<div class:list={['engage', { rail }]} data-thread={thread} data-url={url} data-short={short} data-title={title}>
   <button type="button" class="act like" data-like aria-pressed="false"><span class="ic"><Icon name="heart" size={24} /><img class="cool" src="/glasses.svg" width="212" height="62" alt="" /></span><span class="sr">Like</span> <b data-n="likes">{compact(n.likes)}</b></button>
   {talk === 'link' && <a class="act" href="#comments"><span class="ic"><Icon name="talk" size={24} /></span><span class="sr">Comments</span> <b data-n="comments">{compact(n.comments)}</b></a>}
   {talk === 'sheet' && <button type="button" class="act" data-talk><span class="ic"><Icon name="talk" size={24} /></span><span class="sr">Comments</span> <b data-n="comments">{compact(n.comments)}</b></button>}

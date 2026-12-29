@@ -34,6 +34,7 @@ import { Choice, DateTime, Many, Pick, Text, Toggle, Words, letGo, useGuard, use
 import { Thumb, usePick } from '../media';
 import { FOUR, filled, langName, languages } from '../names';
 import { link, list, slug, socialRules, text } from '../rules';
+import { Copy, short } from './links';
 import { EDGE, I, SOFT } from '../theme';
 import { A, Bones, Card, DoButton, Fold, Hint, Page, State, Trouble, openFold, useFeedback } from '../ui';
 
@@ -121,6 +122,7 @@ function Editor({ first, lists, onMade }: { first: any; lists: Lists; onMade(id:
             {canMail ? <Toggle name="emailSubscribers" label="Mail it to subscribers" hint={`Once, ${lists.settings.newsletter.delayMinutes} minutes after it goes live for the first time.`} />
               : <Box><Hint sx={{ mb: 1 }}>{p.newsletter === 'sent' ? 'Subscribers got a mail about this post.' : 'Subscribers did not get a mail about this post.'}</Hint><DoButton size="small" action="send_post_to_subscribers" input={{ post: p.id }} done="On its way" then={() => go('/newsletter?tab=mails')} ask={{ title: 'Mail this post now?', text: 'It goes to everyone who wants new posts. This cannot be undone.', yes: 'Send it' }}>{p.newsletter === 'sent' ? 'Send it again' : 'Send it now'}</DoButton></Box>}
           </Stack></Fold>
+          {p?.shortLink && <Fold id="short-link" title="Short link" hint="The share buttons hand this out" open><Stack direction="row" sx={{ alignItems: 'center', gap: 1 }}><Box component="code" sx={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere', fontWeight: 700 }}>{short(p.shortLink)}</Box><Copy url={p.shortLink} /></Stack><Box sx={{ mt: 1 }}><A to={`/links/${p.shortLink.split('/').pop()}`}>See the clicks</A></Box></Fold>}
           <Fold id="sorting" title="Category, tags and author" open><Stack spacing={2.25}>
             <Pick name="category" label="Category" hint="One per post. It sets the colour of the banner. A new name makes a new category." options={lists.cats.map((c) => ({ value: c.slug, name: c.name }))} />
             <Words name="tags" label="Tags" hint="Three to eight. Press Enter after each one." options={lists.tags.map((t) => t.name)} />

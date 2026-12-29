@@ -7,6 +7,8 @@ ENV NODE_ENV=production ASTRO_TELEMETRY_DISABLED=1
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund && npm cache clean --force
 COPY assets ./assets
+# Changes once a month, so it sits below the site.
+COPY geo ./geo
 COPY dist ./dist
 ARG COMMIT=local
 ENV APP_COMMIT=$COMMIT

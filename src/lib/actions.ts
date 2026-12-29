@@ -11,6 +11,7 @@ import { disconnectIntegration, integrationStates, saveIntegration, testIntegrat
 import { emailField, firstError } from './address';
 import { TEMPLATES, TEMPLATE_KINDS, textProblem, type MailTexts } from './mail/texts';
 import { getKeys } from './keys';
+import { createLink, deleteLink, dropLinks, findLink, linkOut, linkStats, listClicks, listLinks, mainLink, updateLink } from './links';
 import { LANGS, LANGUAGES, langOf } from './lang';
 import { addByHand, example, forgetMails, listRuns, removeSubscriber, resendConfirm, sendAgain, sendPost, sendTest, sendWeekly, stats, tickAfterPublish } from './newsletter';
 import { decideReport, deleteReport, getReport, listReports } from './reports';
@@ -282,7 +283,10 @@ function postOut(p: PostView, full = false) {
     ...(full ? { content: p.content, toc: p.toc, takeaways: p.takeaways ?? [], faq: p.faq, seo: p.seo, related: p.related } : {}),
   };
 }
-const outPost = async (p: Post, full = false) => postOut((await hydrate([p]))[0]!, full);
+const outPost = async (p: Post, full = false) => {
+  const out = postOut((await hydrate([p]))[0]!, full);
+  return out.state === 'live' ? { ...out, shortLink: linkOut(await mainLink(p)).url } : out;
+};
 const outVideo = async (v: Video) => {
   const [x] = await hydrateVideos([v]);
   return { id: v._id, slug: v.slug, url: abs(x!.url), title: v.title, description: v.description, state: state(v), publishedAt: v.publishedAt, social: v.social, language: langOf(v), endCard: v.endCard !== false,
@@ -368,6 +372,7 @@ define('delete_post_forever', 'Delete a post forever', 'Works only on posts alre
   await (await col.posts()).deleteOne({ _id: p._id });
   await (await col.revisions()).deleteMany({ postId: p._id });
   await dropThread(p._id);
+  await dropLinks(p._id);
   return { deleted: p._id };
 }, 'destroy');
 
@@ -897,6 +902,27 @@ define('list_activity', 'Activity log', 'What changed, when, and whether it came
   ...(i.from || i.to ? { at: { ...(i.from ? { $gte: new Date(i.from) } : {}), ...(i.to ? { $lte: new Date(i.to) } : {}) } } : {}), ...(i.via === 'any' ? {} : { via: i.via }),
   ...(i.search ? { $or: ['summary', 'actor', 'action'].map((k) => ({ [k]: { $regex: escapeRegex(k === 'action' ? i.search!.replaceAll(' ', '_') : i.search!), $options: 'i' } })) } : {}),
 }).sort({ at: -1 }).skip((i.page - 1) * i.pageSize).limit(i.pageSize).toArray(), 'read');
+
+/* ------------------------------------------------------------------ short links */
+
+const linkRef = z.string().min(1).describe('Short link id or code, such as gps-works');
+const period = z.number().int().min(0).max(395).default(30).describe('The last this many days. 0 means everything that is kept (13 months).');
+const codeField = z.string().trim().toLowerCase().max(60).describe('The part after /post/: small letters, numbers and hyphens');
+define('list_links', 'List short links', 'Every short link (millennialdecodes.com/post/…) with its article and its clicks in the period. Each article has one for its share buttons; extra ones can be made for a channel or a campaign.', { days: period }, async (i) => listLinks(i.days), 'read');
+define('get_link_stats', 'Clicks on short links', 'Clicks, visitors, clicks per day, and where they came from: source, country, region, city, device, system, browser, network and language. For one link, for all links of one article, or for everything. Link previews made by apps are counted apart.', {
+  link: linkRef.optional(), post: postRef.optional(), days: period,
+}, async (i) => {
+  const link = i.link ? await findLink(i.link) : null, post = !link && i.post ? await findPost(i.post) : null;
+  return { ...(link ? { link: linkOut(link) } : {}), ...(await linkStats(link ? { linkId: link._id } : post ? { postId: post._id } : {}, i.days)) };
+}, 'read');
+define('create_link', 'Make another short link for a post', 'An extra link to the same article, to count one place on its own, such as an Instagram bio or a campaign. To only mark the place, adding ?s=name to the main link does the same without a new link.', {
+  post: postRef, code: codeField.optional().describe('The part after /post/. Made from the slug when omitted.'), label: z.string().trim().min(2).max(80).describe('What the link is for, such as "Instagram bio"'),
+}, async (i) => linkOut(await createLink(await findPost(i.post), i.code || undefined, i.label)));
+define('update_link', 'Rename a short link', 'Change the code or the label. The old code keeps working, so links already shared do not break.', { link: linkRef, code: codeField.optional(), label: z.string().trim().min(2).max(80).optional() },
+  async (i) => linkOut(await updateLink(i.link, i.code || undefined, i.label)));
+define('delete_link', 'Delete an extra short link', 'The link stops working and its clicks are deleted. The main link of an article cannot be deleted.', { link: linkRef }, async (i) => deleteLink(i.link), 'destroy');
+define('list_link_clicks', 'Single clicks', 'Each click with its address, only in the admin panel.', { link: linkRef.optional(), days: period, ...paging },
+  async (i) => listClicks(i.link ? (await findLink(i.link))._id : undefined, i.days, i.page, i.pageSize), 'panel-read');
 
 /* ------------------------------------------------------------------ what the pages of the admin panel need */
 

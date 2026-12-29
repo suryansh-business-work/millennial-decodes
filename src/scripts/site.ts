@@ -1,3 +1,4 @@
+import './arrival';
 import './player';
 import './talk';
 import './motion';

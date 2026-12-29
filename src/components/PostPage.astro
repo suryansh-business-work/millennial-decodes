@@ -3,6 +3,7 @@ import type { PostView } from '@/lib/types';
 import { crumbsNode, faqNode, orgNode, postNode } from '@/lib/seo';
 import { engagement } from '@/lib/community';
 import { getSettings, relatedPosts } from '@/lib/content';
+import { mainLink, shortPath } from '@/lib/links';
 import { fmtDate, youtubeId } from '@/lib/util';
 import Site from '@/layouts/Site.astro';
 import Card from './Card.astro';
@@ -24,6 +25,8 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Articles', url: '/blog' }, 
 const [main, ...others] = p.videos;
 const showMain = main && (main.media || youtubeId(main.social.youtube));
 const band = p.categoryDoc?.color ?? 'yellow';
+// A preview of a draft gets no link yet: its address may still change.
+const short = p.status === 'published' && p.publishedAt && p.publishedAt <= new Date() ? shortPath((await mainLink(p)).codes[0]!) : undefined;
 const changed = p.publishedAt && p.updatedAt.getTime() - p.publishedAt.getTime() > 86400_000;
 ---
 <Site title={p.seo.title || p.title} description={p.seo.description || p.excerpt} path={p.url} canonical={p.seo.canonical} noindex={p.seo.noindex} type="article" image={p.cover?.ogUrl} published={p.publishedAt}
@@ -48,15 +51,15 @@ const changed = p.publishedAt && p.updatedAt.getTime() - p.publishedAt.getTime()
         {p.faq.length > 0 && <section class="faq"><h2 class="h2">Questions people ask</h2>{p.faq.map((f) => <details class="qa"><summary>{f.question}</summary><p>{f.answer}</p></details>)}</section>}
         <div class="end">
           {p.tagDocs.length > 0 && <div class="tags" aria-label="Tags">{p.tagDocs.map((t) => <a rel="tag" href={`/tag/${t.slug}`}>{t.name}</a>)}</div>}
-          <Engage thread={p.thread} url={p.url} title={p.title} n={n[p.thread]} />
-          <ShareRow thread={p.thread} url={p.url} title={p.title} />
+          <Engage thread={p.thread} url={p.url} short={short} title={p.title} n={n[p.thread]} />
+          <ShareRow thread={p.thread} url={p.url} short={short} title={p.title} />
           <p class="wrong">Did we get something wrong? <a href={`/report?about=${p.url}`}>Report this article</a></p>
           {p.authorDoc && <aside class="bio"><Face author={p.authorDoc} /><div><h2><a href={`/author/${p.authorDoc.slug}`}>{p.authorDoc.name}</a></h2><p>{p.authorDoc.bio}</p><ProfileLinks links={p.authorDoc.links} /></div></aside>}
           <Comments thread={p.thread} />
         </div>
       </div>
       <aside class="side"><div class="stick">
-        {showMain && <div class="screenside"><Player video={main} /><Engage thread={p.thread} url={p.url} title={p.title} n={n[p.thread]} /></div>}
+        {showMain && <div class="screenside"><Player video={main} /><Engage thread={p.thread} url={p.url} short={short} title={p.title} n={n[p.thread]} /></div>}
         {showMain && main.tracks.length > 1 ? main.tracks.map((t, i) => <div {...partOf(main, i)}><Watch social={i && Object.keys(t.social).length ? t.social : p.social} /></div>) : <Watch social={p.social} />}
         {p.toc.length > 1 && <nav class="toc" aria-label="In this article"><h2>In this article</h2><ol>{p.toc.map((t) => <li class={`l${t.level}`}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol></nav>}
       </div></aside>

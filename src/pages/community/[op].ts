@@ -5,6 +5,7 @@ import { clientIp, errorResponse, json } from '@/lib/http';
 import { pageParam } from '@/lib/seo';
 import { subscribe } from '@/lib/newsletter';
 import { addReport } from '@/lib/reports';
+import { saveArrival } from '@/lib/links';
 import { UserError } from '@/lib/util';
 
 /** The public side of likes, comments and shares. */
@@ -35,6 +36,7 @@ export const POST: APIRoute = async ({ params, request, cookies }) => {
       case 'comment': return json(await addComment(body, ip, cookies));
       case 'subscribe': return json(await subscribe(body, ip));
       case 'report': case 'takedown': return json(await addReport(params.op, body, ip));
+      case 'click': return json(await saveArrival(body, ip));
       case 'delete': return json(await removeOwn(body, cookies));
       default: return json({ error: 'Not found' }, 404);
     }

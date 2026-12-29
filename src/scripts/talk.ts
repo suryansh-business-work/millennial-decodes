@@ -42,15 +42,18 @@ export async function like(thread: string, on?: boolean) {
 
 /* ---- share ---- */
 const pop = document.getElementById('share') as HTMLDialogElement | null;
-let sharing: { thread: string; url: string; title: string } | null = null;
+let sharing: { thread: string; url: string; title: string; short: boolean } | null = null;
+/* A short link says where it was shared to with one letter, see MARKS in lib/agent.ts. */
+const MARK: Record<string, string> = { whatsapp: 'w', linkedin: 'l', facebook: 'f', x: 'x' };
 function share(bar: HTMLElement) {
   if (!pop) return;
-  sharing = { thread: bar.dataset.thread!, url: new URL(bar.dataset.url!, location.origin).href, title: bar.dataset.title! };
-  const u = encodeURIComponent(sharing.url), t = encodeURIComponent(sharing.title);
-  const to: Record<string, string> = { whatsapp: `https://wa.me/?text=${t}%20${u}`, linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`, facebook: `https://www.facebook.com/sharer/sharer.php?u=${u}`, x: `https://x.com/intent/post?text=${t}&url=${u}` };
+  const short = bar.dataset.short;
+  sharing = { thread: bar.dataset.thread!, url: new URL(short || bar.dataset.url!, location.origin).href, title: bar.dataset.title!, short: !!short };
+  const t = encodeURIComponent(sharing.title), u = (k: string) => encodeURIComponent(sharing!.short ? `${sharing!.url}?s=${MARK[k]}` : sharing!.url);
+  const to: Record<string, string> = { whatsapp: `https://wa.me/?text=${t}%20${u('whatsapp')}`, linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${u('linkedin')}`, facebook: `https://www.facebook.com/sharer/sharer.php?u=${u('facebook')}`, x: `https://x.com/intent/post?text=${t}&url=${u('x')}` };
   for (const a of pop.querySelectorAll<HTMLAnchorElement>('a[data-to]')) a.href = to[a.dataset.to!]!;
   pop.querySelector('[data-what]')!.textContent = sharing.title;
-  pop.querySelector<HTMLAnchorElement>('[data-report-it]')!.href = `/report?about=${encodeURIComponent(new URL(sharing.url).pathname)}`;
+  pop.querySelector<HTMLAnchorElement>('[data-report-it]')!.href = `/report?about=${encodeURIComponent(new URL(bar.dataset.url!, location.origin).pathname)}`;
   pop.querySelector<HTMLElement>('[data-to=more]')!.parentElement!.hidden = !navigator.share;
   pop.showModal();
 }

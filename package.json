@@ -12,6 +12,7 @@
     "check": "astro check",
     "build": "astro build",
     "start": "node dist/server/entry.mjs",
+    "geo": "node scripts/geo.mjs",
     "publish:video": "node scripts/publish-video.mjs",
     "test": "node scripts/test.mjs"
   },
@@ -24,6 +25,7 @@
     "highlight.js": "^11.13.0",
     "marked": "^18.4.4",
     "marked-highlight": "^2.2.4",
+    "maxmind": "^5.1.1",
     "mjml": "^5.4.1",
     "mongodb": "^8.0.0",
     "nodemailer": "^11.4.1",
