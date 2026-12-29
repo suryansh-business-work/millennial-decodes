@@ -1,0 +1,9 @@
+---
+import ReportForm from '@/components/ReportForm.astro';
+import Site from '@/layouts/Site.astro';
+---
+<Site title="Take down content" description="Ask us to remove something that belongs to you, or that shows you, from this site." path="/takedown" noindex={!!Astro.url.search}>
+  <div class="band"><div class="wrap"><h1 class="fat">Take down content</h1><p class="lead">Did we use your work, or show something private about you? Fill this in and we look at it.</p></div></div>
+  <section class="block wrap letter"><h2 class="h2">What happens next</h2><ol class="next"><li>We read your request and compare it with the page.</li><li>If you are right, the content goes offline.</li><li>Either way you get an answer by mail.</li></ol>
+    <ReportForm kind="takedown" /><p>Is it wrong or hurtful, but not yours? Then <a href={`/report${Astro.url.search}`}>report it</a> instead. That is quicker.</p></section>
+</Site>

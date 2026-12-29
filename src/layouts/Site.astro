@@ -74,13 +74,17 @@ const nav = [['/reels', 'Reels'], ['/blog', 'Articles'], ['/topics', 'Topics'], 
     </div></header>
     <main id="main"><slot /></main>
     {!p.feed && <footer class="foot"><div class="wrap">
-      <img src="/icon-192.png" width="192" height="192" alt="" />
-      <div><p>{s.description}</p><ProfileLinks links={s.links} /></div>
+      <div class="foot-us"><img src="/icon-192.png" width="192" height="192" alt="" /><div><p>{s.description}</p><ProfileLinks links={s.links} icons /></div></div>
       {!p.quiet && s.newsletter.enabled && <div class="foot-mail"><h2>New stories by mail</h2><SignUp source="footer" /></div>}
-      <nav aria-label="Footer"><a href="/reels">Reels</a><a href="/blog">Articles</a><a href="/videos">All videos</a><a href="/topics">Topics</a><a href="/authors">Authors</a><a href="/about">About</a><a href="/rss.xml">RSS</a><a href="/privacy">Privacy</a><button type="button" data-open-reading>Accessibility</button><button type="button" data-cookies>Cookies</button></nav>
+      <nav aria-label="Footer">
+        <div><h2>Read and watch</h2><ul><li><a href="/reels">Reels</a></li><li><a href="/blog">Articles</a></li><li><a href="/videos">All videos</a></li><li><a href="/topics">Topics</a></li><li><a href="/rss.xml">RSS</a></li></ul></div>
+        <div><h2>This site</h2><ul><li><a href="/about">About</a></li><li><a href="/authors">Authors</a></li><li><a href="/privacy">Privacy</a></li><li><button type="button" data-open-reading>Accessibility</button></li><li><button type="button" data-cookies>Cookies</button></li></ul></div>
+        <div><h2>Something wrong?</h2><ul><li><a href="/report">Report content</a></li><li><a href="/takedown">Take down content</a></li></ul></div>
+      </nav>
     </div></footer>}
     <dialog class="pop" id="share" aria-labelledby="share-title"><h2 id="share-title">Share this</h2><p data-what></p>
       <ul>{([['whatsapp', 'WhatsApp'], ['linkedin', 'LinkedIn'], ['facebook', 'Facebook'], ['x', 'X']] as const).map(([k, n]) => <li><a data-to={k} href="#" target="_blank" rel="noopener"><Icon name={k} size={24} />{n}</a></li>)}<li><button type="button" data-to="copy"><Icon name="link" size={24} /><span>Copy link</span></button></li><li hidden><button type="button" data-to="more"><Icon name="share" size={24} />More apps</button></li></ul>
+      <p class="wrong"><a data-report-it href="/report">Report this</a></p>
       <form method="dialog"><button class="round" aria-label="Close"><Icon name="close" size={18} /></button></form></dialog>
     <dialog class="pop" id="reading" aria-labelledby="reading-title"><h2 id="reading-title">Make it easier to read</h2><p>Saved in this browser, for every page.</p>
       <form data-reading><fieldset class="sizes"><legend>Text size</legend>{[['100', 'Normal'], ['115', 'Bigger'], ['130', 'Big'], ['150', 'Huge']].map(([v, n]) => <label><input type="radio" name="size" value={v} /><span>{n}</span></label>)}</fieldset>

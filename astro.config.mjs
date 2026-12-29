@@ -11,7 +11,11 @@ export default defineConfig({
   devToolbar: { enabled: false },
   vite: {
     // Keep every script external so the Content-Security-Policy can stay strict.
-    build: { assetsInlineLimit: 0 },
+    build: {
+      assetsInlineLimit: 0,
+      // Material UI marks its files with "use client". That means nothing here, and thousands of warnings would hide a real one.
+      rollupOptions: { onwarn: (w, show) => { if (w.code !== 'MODULE_LEVEL_DIRECTIVE') show(w); } },
+    },
     ssr: { external: ['sharp', 'mongodb', 'opentype.js'] },
   },
 });

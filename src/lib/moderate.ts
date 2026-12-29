@@ -2,16 +2,13 @@ import { z } from 'zod';
 import { getSettings } from './content';
 import { COMMENT_DEFAULTS, col } from './db';
 import { getKeys } from './keys';
+import { MODELS } from './models';
 import { sayProblem } from './slack';
 import type { Comment, CommentStatus } from './types';
 
 /** Decides whether a visitor's comment may appear. Anything that goes wrong here leaves the comment waiting for a person. */
 
-export const MODELS = [
-  ['gpt-6-luna', 'GPT-6 Luna (cheapest, fine for comments)'],
-  ['gpt-6.1-terra', 'GPT-6.1 Terra (about ten times the price)'],
-  ['gpt-6.2-sol', 'GPT-6.2 Sol (best judgement, about twenty times the price)'],
-] as const;
+
 
 const LABELS = ['fine', 'criticism', 'abuse', 'hate', 'sexual', 'threat', 'self_harm', 'spam', 'private_info', 'off_topic', 'unclear'] as const;
 type Label = (typeof LABELS)[number];

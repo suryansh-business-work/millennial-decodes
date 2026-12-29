@@ -3,7 +3,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* M and D are there first, then the rest of each word grows out of them. */
-  .l:not(.first) { animation: spell .5s cubic-bezier(.3, 1.5, .5, 1) calc(.45s + var(--i) * 45ms) backwards; }
+  .l:not(.first) { animation: spell .5s cubic-bezier(.3, 1.5, .5, 1) calc(.45s + var(--n) * 45ms) backwards; }
   .l.first { animation: stamp .5s cubic-bezier(.3, 1.6, .5, 1) backwards; }
   @keyframes spell { from { opacity: 0; transform: translateX(-.7em) scale(.3) rotate(-14deg); } }
   @keyframes stamp { from { opacity: 0; transform: scale(1.9) rotate(-10deg); } }

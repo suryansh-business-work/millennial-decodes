@@ -4,8 +4,9 @@ import { langOf } from '../lang';
 import { abs } from '../seo';
 import type { PostView, Settings } from '../types';
 import { UserError, escapeXml as x } from '../util';
+import { say, textsOf, type TemplateKind, type Token } from './texts';
 
-/** The newsletter in the look of the site, written in MJML. {{CONFIRM}}, {{PREFS}} and {{LEAVE}} become personal links when a mail goes out. */
+/** The newsletter in the look of the site, written in MJML. Its words are in texts.ts. {{CONFIRM}}, {{PREFS}} and {{LEAVE}} become personal links when a mail goes out. */
 
 export interface Mail { subject: string; html: string; text: string }
 const Y = '#FFD400', P = '#FF3D7F', I = '#111111', SOFT = '#F4F4F1';
@@ -33,7 +34,7 @@ async function frame(s: Settings, o: { subject: string; preview: string; title: 
     <mj-section padding="26px 0 18px"><mj-column><mj-image src="${env.siteUrl}/icon-192.png" href="${env.siteUrl}" alt="${x(s.siteName)}" width="92px" align="center" /></mj-column></mj-section>
     <mj-section background-color="#FFFFFF" border="4px solid ${I}" border-bottom="0" border-radius="22px 22px 0 0" padding="26px 14px 6px"><mj-column>
       ${text(`<h1 style="font-family:${LETTERS};font-size:40px;line-height:1.08;font-weight:400;color:${I}">${x(o.title)}</h1>`)}
-      ${text(x(o.lead), 'font-size="18px"')}
+      ${o.lead.trim() ? text(x(o.lead).replace(/\r?\n/g, '<br/>'), 'font-size="18px"') : ''}
     </mj-column></mj-section>
     ${o.body}
     <mj-section background-color="${I}" border="4px solid ${I}" border-top="0" border-radius="0 0 22px 22px" padding="20px 14px"><mj-column>
@@ -49,45 +50,64 @@ async function frame(s: Settings, o: { subject: string; preview: string; title: 
 
 const reelOf = (p: PostView) => p.videos.find((v) => v.status === 'published' && v.media);
 const picture = (p: PostView) => (p.cover ? section(`<mj-image src="${x(abs(p.cover.ogUrl ?? p.cover.url))}" href="${x(abs(p.url))}" alt="${x(p.cover.alt || p.title)}" border="3px solid ${I}" border-radius="14px" padding="10px 20px" />`) : '');
-function story(p: PostView): string {
+interface Labels { read: string; reel: string }
+function story(p: PostView, l: Labels): string {
   const reel = reelOf(p);
-  return `${picture(p)}${section(`${text(`<h2 style="font-size:23px;line-height:1.25;font-weight:800"><a href="${x(abs(p.url))}" style="text-decoration:none;color:${I}">${x(p.title)}</a></h2>`)}${text(x(p.excerpt))}${button(`Read it, ${p.readingMinutes} min`, abs(p.url))}${reel ? button('Watch the reel', `${env.siteUrl}/reels?v=${reel.slug}`, false) : ''}`)}`;
+  return `${picture(p)}${section(`${text(`<h2 style="font-size:23px;line-height:1.25;font-weight:800"><a href="${x(abs(p.url))}" style="text-decoration:none;color:${I}">${x(p.title)}</a></h2>`)}${text(x(p.excerpt))}${button(`${l.read}, ${p.readingMinutes} min`, abs(p.url))}${reel ? button(l.reel, `${env.siteUrl}/reels?v=${reel.slug}`, false) : ''}`)}`;
 }
-const plainStory = (p: PostView) => { const reel = reelOf(p); return [p.title, p.excerpt, `Read: ${abs(p.url)}`, ...(reel ? [`Reel: ${env.siteUrl}/reels?v=${reel.slug}`] : []), '']; };
+const plainStory = (p: PostView, l: Labels) => { const reel = reelOf(p); return [p.title, p.excerpt, `${l.read}: ${abs(p.url)}`, ...(reel ? [`${l.reel}: ${env.siteUrl}/reels?v=${reel.slug}`] : []), '']; };
 const line = section(`<mj-divider border-width="3px" border-color="${I}" padding="16px 20px" />`);
-const WHY = 'You get this because you signed up on the site.';
+const lines = (t: string) => x(t).replace(/\r?\n/g, '<br/>');
+const closing = (t: string) => (t.trim() ? text(lines(t), 'font-size="15px"') : '');
 
-export const confirmMail = (s: Settings) => frame(s, {
-  subject: `One tap to confirm your ${s.siteName} mails`, preview: 'Then the next story comes to you.', title: 'Is this really you?',
-  lead: 'Someone, hopefully you, typed this address on our site to get new stories by mail. Tap the button and you are in.',
-  body: section(`${button('Yes, sign me up', '{{CONFIRM}}')}${text('Not you? Ignore this mail and nothing more will come.', 'font-size="15px"')}<mj-spacer height="14px" />`),
-  plain: ['Yes, sign me up: {{CONFIRM}}', '', 'Not you? Ignore this mail and nothing more will come.'], why: 'This is a one-time mail.', leave: false,
-});
+/** The texts of one mail with everything filled in. */
+function words(s: Settings, kind: TemplateKind, w: Partial<Record<Token, string>> = {}) {
+  const all = { site: s.siteName, ...w };
+  return Object.fromEntries(Object.entries(textsOf(kind, s.mail)).map(([k, v]) => [k, say(v, all)])) as Record<string, string>;
+}
+
+export const confirmMail = (s: Settings) => {
+  const t = words(s, 'confirm');
+  return frame(s, {
+    subject: t.subject!, preview: t.preview!, title: t.title!, lead: t.lead!, body: section(`${button(t.button!, '{{CONFIRM}}')}${closing(t.closing!)}<mj-spacer height="14px" />`),
+    plain: [`${t.button}: {{CONFIRM}}`, '', t.closing!], why: t.why!, leave: false,
+  });
+};
 
 export const welcomeMail = (s: Settings, posts: PostView[]) => {
-  const n = s.newsletter, days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const n = s.newsletter, days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], t = words(s, 'welcome'), l = { read: 'Read it', reel: 'Watch the reel' };
   const get = [n.newPosts && 'A mail when a new story is out.', n.weekly && `Every ${days[n.weekday]}, a few picks from the archive.`].filter((v): v is string => !!v);
   return frame(s, {
-    subject: `You are in. Welcome to ${s.siteName}`, preview: 'What you will get, and where to start.', title: 'You are in!',
-    lead: 'Thanks for signing up. I take apart the things we use every day and explain them in plain words.',
-    body: `${get.length ? section(text(`<strong>What you will get</strong><ul style="padding-left:20px;margin-top:6px">${get.map((g) => `<li>${x(g)}</li>`).join('')}</ul>`, `container-background-color="${SOFT}" padding="14px 20px"`), 'padding="10px 34px"') : ''}${posts.length ? section(text('<strong>A good place to start</strong>', 'padding="16px 20px 0"')) + posts.map(story).join(line) : ''}${gap(22)}`,
-    plain: [...get.map((g) => `- ${g}`), '', ...posts.flatMap(plainStory)], why: WHY,
+    subject: t.subject!, preview: t.preview!, title: t.title!, lead: t.lead!,
+    body: `${get.length ? section(text(`<strong>${x(t.get!)}</strong><ul style="padding-left:20px;margin-top:6px">${get.map((g) => `<li>${x(g)}</li>`).join('')}</ul>`, `container-background-color="${SOFT}" padding="14px 20px"`), 'padding="10px 34px"') : ''}${posts.length ? section(text(`<strong>${x(t.start!)}</strong>`, 'padding="16px 20px 0"')) + posts.map((p) => story(p, l)).join(line) : ''}${gap(22)}`,
+    plain: [...get.map((g) => `- ${g}`), '', ...posts.flatMap((p) => plainStory(p, l))], why: t.why!,
   });
 };
 
+type Told = Pick<PostView, 'title' | 'excerpt' | 'readingMinutes'>;
+const postWords = (s: Settings, p: Told) => words(s, 'new_post', { title: p.title, excerpt: p.excerpt, minutes: String(p.readingMinutes) });
+export const postSubject = (s: Settings, p: Told) => postWords(s, p).subject!;
 export const newPostMail = (s: Settings, p: PostView) => {
-  const reel = reelOf(p);
+  const reel = reelOf(p), t = postWords(s, p);
   return frame(s, {
-    subject: p.title, preview: p.excerpt, title: p.title, lead: p.excerpt, lang: langOf(p),
-    body: `${picture(p)}${p.takeaways?.length ? section(text(`<strong>In short</strong><ul style="padding-left:20px;margin-top:6px">${p.takeaways.map((t) => `<li style="margin-bottom:6px">${x(t)}</li>`).join('')}</ul>`, `container-background-color="${Y}" padding="14px 20px"`), 'padding="12px 34px"') : ''}${section(`${button(`Read the full story, ${p.readingMinutes} min`, abs(p.url))}${reel ? button('Watch the reel first', `${env.siteUrl}/reels?v=${reel.slug}`, false) : ''}${text('Got a question about it? Leave a comment under the story. I read them.', 'font-size="15px"')}<mj-spacer height="14px" />`)}`,
-    plain: [...(p.takeaways ?? []).map((t) => `- ${t}`), '', `Read the full story: ${abs(p.url)}`, ...(reel ? [`Watch the reel: ${env.siteUrl}/reels?v=${reel.slug}`] : [])], why: WHY,
+    subject: t.subject!, preview: t.preview!, title: t.title!, lead: t.lead!, lang: langOf(p),
+    body: `${picture(p)}${p.takeaways?.length ? section(text(`<strong>${x(t.points!)}</strong><ul style="padding-left:20px;margin-top:6px">${p.takeaways.map((v) => `<li style="margin-bottom:6px">${x(v)}</li>`).join('')}</ul>`, `container-background-color="${Y}" padding="14px 20px"`), 'padding="12px 34px"') : ''}${section(`${button(t.button!, abs(p.url))}${reel ? button(t.reel!, `${env.siteUrl}/reels?v=${reel.slug}`, false) : ''}${closing(t.closing!)}<mj-spacer height="14px" />`)}`,
+    plain: [...(p.takeaways ?? []).map((v) => `- ${v}`), '', `${t.button}: ${abs(p.url)}`, ...(reel ? [`${t.reel}: ${env.siteUrl}/reels?v=${reel.slug}`] : []), '', t.closing!], why: t.why!,
   });
 };
 
-export const weeklySubject = (posts: { title: string }[]) => (posts.length > 1 ? `Your weekly picks: ${posts[0]!.title}` : `Your weekly pick: ${posts[0]!.title}`);
-export const weeklyMail = (s: Settings, posts: PostView[]) => frame(s, {
-  subject: weeklySubject(posts), preview: posts.map((p) => p.title).join(' / '), title: posts.length > 1 ? `${posts.length} to read this week` : 'One to read this week',
-  lead: 'Picked at random from everything decoded so far. Maybe you missed one.', body: posts.map(story).join(line) + gap(22), plain: posts.flatMap(plainStory), why: WHY,
+const weekWords = (s: Settings, posts: { title: string }[]) => words(s, 'weekly', { count: posts.length === 1 ? 'One' : String(posts.length), picks: posts.length === 1 ? 'pick' : 'picks', first: posts[0]!.title, titles: posts.map((p) => p.title).join(' / ') });
+export const weeklySubject = (s: Settings, posts: { title: string }[]) => weekWords(s, posts).subject!;
+export const weeklyMail = (s: Settings, posts: PostView[]) => {
+  const t = weekWords(s, posts), l = { read: t.button!, reel: t.reel! };
+  return frame(s, { subject: t.subject!, preview: t.preview!, title: t.title!, lead: t.lead!, body: posts.map((p) => story(p, l)).join(line) + gap(22), plain: posts.flatMap((p) => plainStory(p, l)), why: t.why! });
+};
+
+/** To the owner, when a visitor reports something. */
+export const reportMail = (s: Settings, r: { takedown: boolean; what: string; reason: string; details: string; link: string }) => frame(s, {
+  subject: `${r.takedown ? 'Take-down request' : 'Report'}: ${r.what}`.slice(0, 180), preview: r.reason, title: r.takedown ? 'Somebody asks you to take content down' : 'Somebody reported content', lead: r.what,
+  body: section(`${text(`<strong>${x(r.reason)}</strong><br/>${lines(r.details)}`, `container-background-color="${SOFT}" padding="14px 20px"`)}${button('Open the report', r.link)}<mj-spacer height="14px" />`),
+  plain: [r.reason, '', r.details, '', `Open the report: ${r.link}`], why: 'The content is still live. You decide what happens with it.', leave: false,
 });
 
 export const testMail = (s: Settings) => frame(s, {

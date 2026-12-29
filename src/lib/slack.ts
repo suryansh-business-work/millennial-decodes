@@ -28,6 +28,7 @@ export const SLACK_EVENTS: EventInfo[] = [
   { id: 'share', title: 'Somebody shares a post or video', when: 'When a visitor uses a share button.', room: 'blog-likes', sample: { text: `:mega: 1 new share of ${on(example)}. 4 in total.` } },
   { id: 'comment_live', title: 'A new comment is published', when: 'With the name, the text and a link to the page.', room: 'blog-comments', sample: { text: `:speech_balloon: *Asha* commented on ${on(example)}`, quote: 'The toll gate example made it click for me.', note: a(admin('/comments?status=published'), 'Answer or remove it') } },
   { id: 'comment_waiting', title: 'A comment waits for you', when: 'The check was not sure, or it is switched off. Links to the place where you decide.', room: 'blog-comments', sample: { text: `:hourglass_flowing_sand: A comment by *Asha* on ${on(example)} waits for you`, quote: 'See my own article about this.', note: a(admin('/comments'), 'Publish or reject') } },
+  { id: 'report_new', title: 'Somebody reports content', when: 'Also requests to take content down. Links to the place where you decide.', room: 'blog-reports', sample: { text: `:triangular_flag_on_post: Report about ${on(example)}: It is wrong or misleading`, quote: 'The second number in the table is from 2019.', note: `It is still live. ${a(admin('/reports'), 'Decide what happens')}` } },
   { id: 'subscriber_new', title: 'Somebody joins the newsletter', when: 'After they confirmed. The address is partly hidden.', room: 'blog-subscribers', sample: { text: `:wave: New subscriber: as***@example.com. 25 in total. ${a(admin('/newsletter'), 'See the list')}` } },
   { id: 'subscriber_left', title: 'Somebody leaves the newsletter', when: 'With the reason, if they gave one.', room: 'blog-subscribers', sample: { text: ':door: as***@example.com left the newsletter. 24 in total.', note: 'Reason: Too many mails' } },
   { id: 'deploy', title: 'The site is deployed', when: 'When a deployment starts, finishes or fails, with links to GitHub.', room: 'blog-deployments', sample: { text: ':white_check_mark: Deployment finished in 1 min 40 s.', note: 'An example change' } },
@@ -182,6 +183,7 @@ export function sayComment(c: { name: string; body: string; status: string; reas
   if (c.status === 'published') tell('comment_live', { text: `:speech_balloon: *${esc(c.name).replace(/\*/g, '')}* commented on ${on(p)}`, quote: c.body, note: a(admin('/comments?status=published'), 'Answer or remove it') });
   else if (c.status === 'held') tell('comment_waiting', { text: `:hourglass_flowing_sand: A comment by *${esc(c.name).replace(/\*/g, '')}* on ${on(p)} waits for you`, quote: c.body, note: `${esc(c.reason)} ${a(admin('/comments'), 'Publish or reject')}` });
 }
+export const sayReport = (r: { id: string; takedown: boolean; reason: string; details: string }, p: Page) => tell('report_new', { text: `:triangular_flag_on_post: ${r.takedown ? 'Request to take down' : 'Report about'} ${on(p)}: ${esc(r.reason)}`, quote: r.details, note: `It is still live. ${a(admin(`/reports?id=${r.id}`), 'Decide what happens')}` });
 export function sayDeploy(d: { state: 'started' | 'finished' | 'failed'; run: string; commitUrl: string; commit: string; title: string; seconds?: number }) {
   const took = d.seconds ? ` in ${d.seconds >= 60 ? `${Math.floor(d.seconds / 60)} min ${d.seconds % 60} s` : `${d.seconds} s`}` : '';
   const head = { started: ':construction: Deployment started.', finished: `:white_check_mark: Deployment finished${took}. ${a(env.siteUrl, 'Open the site')}`, failed: ':x: *Deployment failed.* The site still runs the last version that worked, unless the log says otherwise.' }[d.state];
@@ -224,7 +226,7 @@ export async function announce() {
 }
 async function space() {
   const d = await statfs(env.mediaDir), free = d.bavail * d.bsize;
-  if (free < env.minFreeBytes * 1.5) sayProblem('space', 'The server is almost full.', `${fmtBytes(free)} left. Uploads stop at ${fmtBytes(env.minFreeBytes)}.`, '/uploads?sort=largest');
+  if (free < env.minFreeBytes * 1.5) sayProblem('space', 'The server is almost full.', `${fmtBytes(free)} left. Uploads stop at ${fmtBytes(env.minFreeBytes)}.`, '/files?sort=largest');
 }
 /** Called once when the server starts. */
 export function startSlack() {

@@ -1,8 +1,9 @@
-import type { Reason } from './address';
+import type { Reason, ReportReason, ReportRole } from './address';
 import type { Lang } from './lang';
+import type { MailTexts } from './mail/texts';
 
 export interface Social { instagram?: string; facebook?: string; linkedin?: string; youtube?: string }
-export interface ProfileLinks extends Social { x?: string; github?: string; website?: string }
+export interface ProfileLinks extends Social { x?: string; threads?: string; whatsapp?: string; telegram?: string; github?: string; website?: string }
 
 export interface Media {
   _id: string;
@@ -93,8 +94,10 @@ export interface Settings {
   links: ProfileLinks; defaultAuthor: string; postsPerPage: number; googleVerification?: string; bingVerification?: string;
   /** Which Slack channel hears about what. An event without a channel is silent. */
   slack?: Partial<Record<SlackEvent, SlackChannel>>;
+  /** Words of the mails that the owner changed. */
+  mail?: MailTexts;
 }
-export type SlackEvent = 'post_live' | 'newsletter_sent' | 'like' | 'share' | 'comment_live' | 'comment_waiting' | 'subscriber_new' | 'subscriber_left' | 'deploy' | 'problem';
+export type SlackEvent = 'post_live' | 'newsletter_sent' | 'like' | 'share' | 'comment_live' | 'comment_waiting' | 'report_new' | 'subscriber_new' | 'subscriber_left' | 'deploy' | 'problem';
 export interface SlackChannel { id: string; name: string }
 export interface Revision { _id: string; postId: string; title: string; content: string; excerpt: string; at: Date; by: string }
 export interface Activity { _id: string; at: Date; actor: string; via: string; action: string; summary: string; ok: boolean }
@@ -113,6 +116,18 @@ export interface Comment {
   _id: string; thread: string; parent: string | null; name: string; body: string; by: 'visitor' | 'team'; visitor: string; status: CommentStatus;
   check: { by: 'ai' | 'rules' | 'person' | 'none'; label: string; reason: string }; createdAt: Date;
 }
+export interface TakenDown { kind: 'post' | 'video' | 'comment'; id: string }
+/** Something a visitor reported. It stays live until the owner decides. */
+export interface Report {
+  _id: string; kind: 'report' | 'takedown'; reason: ReportReason; details: string;
+  target: { kind: 'post' | 'video' | 'comment' | 'page'; id?: string; title: string; url: string; /** The words of a reported comment. */ quote?: string };
+  name?: string; email?: string;
+  /** For take-down requests: the original, and what the person has to do with it. */
+  work?: string; role?: ReportRole;
+  status: 'open' | 'taken_down' | 'kept'; note?: string; createdAt: Date; decidedAt?: Date; decidedBy?: string;
+  /** What went offline with the decision, so it can come back. */
+  took?: TakenDown[];
+}
 export interface Like { _id: string; thread: string; at: Date }
 /** Keys saved on the Integrations page. Secret ones are never sent to a browser or to MCP. */
 export interface Secrets { _id: 'keys'; openaiKey?: string; captchaSiteKey?: string; captchaSecret?: string; analyticsId?: string; imagekitPrivateKey?: string;
@@ -126,7 +141,7 @@ export interface Subscriber {
   prefs: { newPosts: boolean; weekly: boolean }; source: 'home' | 'footer' | 'article' | 'admin';
   createdAt: Date; confirmedAt?: Date; leftAt?: Date; reason?: Reason; note?: string;
 }
-export type MailKind = 'confirm' | 'welcome' | 'new_post' | 'weekly' | 'test';
+export type MailKind = 'confirm' | 'welcome' | 'new_post' | 'weekly' | 'test' | 'report';
 /** One newsletter to many people. */
 export interface MailRun { _id: string; kind: 'new_post' | 'weekly'; subject: string; postIds: string[]; at: Date; state: 'preparing' | 'ready'; by: string }
 /** One mail to one person: the queue and the log in one. */

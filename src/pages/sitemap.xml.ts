@@ -15,7 +15,7 @@ export const GET: APIRoute = async () => {
   const newest = posts.reduce<Date | null>((d, p) => (!d || p.updatedAt > d ? p.updatedAt : d), null);
   const u = (path: string, mod?: Date | null, extra = '') => `<url><loc>${x(abs(path))}</loc>${mod ? `<lastmod>${mod.toISOString()}</lastmod>` : ''}${extra}</url>`;
   const out = [
-    u('/', newest), u('/blog', newest), u('/reels', videos[0]?.updatedAt), u('/videos', videos[0]?.updatedAt), u('/topics'), u('/authors'), u('/about'), u('/privacy'),
+    u('/', newest), u('/blog', newest), u('/reels', videos[0]?.updatedAt), u('/videos', videos[0]?.updatedAt), u('/topics'), u('/authors'), u('/about'), u('/privacy'), u('/report'), u('/takedown'),
     ...posts.filter((p) => !p.seo.canonical).map((p) => u(p.url, p.updatedAt, p.cover ? `<image:image><image:loc>${x(abs(p.cover.url))}</image:loc></image:image>` : '')),
     ...videos.map((v) => {
       const yt = youtubeId(v.social.youtube), thumb = v.poster ? abs(v.poster) : yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : null;

@@ -147,5 +147,5 @@ export async function disconnectIntegration(id: string) {
 /** For the page: which are connected, and how a saved key ends. Secrets themselves never leave the server. */
 export async function integrationStates() {
   const k = await getKeys();
-  return INTEGRATIONS.map(({ test: _test, ...i }) => ({ ...i, connected: i.fields.every((f) => k[f.key]), fields: i.fields.map(({ shape: _s, wrong: _w, ...f }) => ({ ...f, value: f.secret ? '' : k[f.key] ?? '', ends: f.secret && k[f.key] ? k[f.key]!.slice(-4) : '' })) }));
+  return INTEGRATIONS.map(({ test: _test, ...i }) => ({ ...i, connected: i.fields.every((f) => k[f.key]), fields: i.fields.map(({ shape, ...f }) => ({ ...f, rule: shape.source, flags: shape.flags, value: f.secret ? '' : k[f.key] ?? '', ends: f.secret && k[f.key] ? k[f.key]!.slice(-4) : '' })) }));
 }

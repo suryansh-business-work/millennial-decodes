@@ -6,7 +6,8 @@ import { col } from './db';
 import { limit, passCaptcha } from './guard';
 import { smtpKeys } from './keys';
 import { blame, sendMail, whyMail } from './mail/smtp';
-import { confirmMail, fill, newPostMail, testMail, weeklyMail, weeklySubject, welcomeMail, type Mail } from './mail/templates';
+import type { MailTexts, TemplateKind } from './mail/texts';
+import { confirmMail, fill, newPostMail, postSubject, testMail, weeklyMail, weeklySubject, welcomeMail, type Mail } from './mail/templates';
 import { sayLeft, sayNewsletter, sayProblem, saySubscriber } from './slack';
 import type { Delivery, MailKind, MailRun, Post, PostView, Subscriber } from './types';
 import { UserError, newId, randomToken } from './util';
@@ -31,7 +32,7 @@ const queue = async (d: Pick<Delivery, 'kind' | 'email' | 'subject' | 'rank'> & 
   void work();
   return doc;
 };
-const SUBJECTS: Record<'confirm' | 'welcome' | 'test', string> = { confirm: 'Confirm your address', welcome: 'Welcome', test: 'Test mail' };
+const SUBJECTS = { confirm: 'Confirm your address', welcome: 'Welcome' };
 const personal = (s: Subscriber, kind: 'confirm' | 'welcome') => queue({ kind, subscriber: s._id, email: s.email, subject: SUBJECTS[kind], rank: 0 });
 
 async function activate(s: Subscriber) {
@@ -109,15 +110,26 @@ export async function sendAgain(id: string) {
   await c.updateOne({ _id: id }, { $set: { status: 'queued', tries: 0, nextAt: new Date() }, $unset: { error: '' } });
   void work();
 }
-export async function sendTest(to: string) {
-  if (!(await smtpKeys())) throw new UserError('Connect a mailbox on the Integrations page first.');
-  const d: Delivery = { _id: newId(), kind: 'test', email: to, subject: SUBJECTS.test, status: 'sending', rank: 0, tries: 1, queuedAt: new Date(), nextAt: new Date() }, c = await col.deliveries();
+/** A mail outside the queue, right now. */
+async function sendNow(kind: 'test' | 'report', to: string, mail: Mail) {
+  const d: Delivery = { _id: newId(), kind, email: to, subject: mail.subject, status: 'sending', rank: 0, tries: 1, queuedAt: new Date(), nextAt: new Date() }, c = await col.deliveries();
   await c.insertOne(d);
   try {
-    await sendMail(to, await testMail(await getSettings()), { id: d._id });
+    await sendMail(to, mail, { id: d._id });
     await c.updateOne({ _id: d._id }, { $set: { status: 'sent', sentAt: new Date() } });
   } catch (e) { await c.updateOne({ _id: d._id }, { $set: { status: 'failed', error: whyMail(e) } }); throw new UserError(whyMail(e), 502); }
+}
+/** With a kind: that mail as subscribers get it, with example content. Without one: a short mail that shows the connection works. */
+export async function sendTest(to: string, kind?: TemplateKind) {
+  if (!(await smtpKeys())) throw new UserError('Connect a mailbox on the Integrations page first.');
+  const mail = kind ? await example(kind) : await testMail(await getSettings());
+  await sendNow('test', to, kind ? { ...mail, subject: `[Test] ${mail.subject}` } : mail);
   return { ok: true, message: `Sent to ${to}. Look in spam too.` };
+}
+/** To whoever runs the site. Does nothing without a mailbox. */
+export async function mailOwner(mail: Mail) {
+  const owner = await (await col.users()).findOne({}, { sort: { createdAt: 1 } });
+  if (owner && (await smtpKeys())) await sendNow('report', owner.email, mail);
 }
 export async function stats() {
   const [people, d, reasons, wants] = await Promise.all([
@@ -172,7 +184,7 @@ export async function sendPost(p: Post, by: string): Promise<{ people: number; a
   const people = await (await col.subscribers()).countDocuments(readers('new_post'));
   if (!people) throw new UserError('Nobody is subscribed to new posts yet.');
   await (await col.posts()).updateOne({ _id: p._id }, { $set: { mail: { state: 'sent', run: id } } });
-  await start({ _id: id, kind: 'new_post', subject: p.title, postIds: [p._id], at: new Date(), state: 'preparing', by });
+  await start({ _id: id, kind: 'new_post', subject: postSubject(await getSettings(), p), postIds: [p._id], at: new Date(), state: 'preparing', by });
   return { people, again };
 }
 
@@ -187,7 +199,7 @@ export async function sendWeekly(by: string, id = `weekly-now-${Date.now()}`, at
   const s = await getSettings(), people = await (await col.subscribers()).countDocuments(readers('weekly', at)), posts = await picks(s.newsletter.weeklyCount);
   if (!people) throw new UserError('Nobody is subscribed to the weekly mail yet.');
   if (!posts.length) throw new UserError('There is no live post to send yet.');
-  await start({ _id: id, kind: 'weekly', subject: weeklySubject(posts), postIds: posts.map((p) => p._id), at, state: 'preparing', by });
+  await start({ _id: id, kind: 'weekly', subject: weeklySubject(s, posts), postIds: posts.map((p) => p._id), at, state: 'preparing', by });
   return { people, posts: posts.map((p) => p.title) };
 }
 
@@ -202,12 +214,12 @@ export function lastSlot(now: Date, weekday: number, hour: number): Date {
 export async function tick(now = new Date()) {
   for (const r of await (await col.runs()).find({ state: 'preparing' }).toArray()) await spread(r);
   if (await smtpKeys()) {
-    const { newsletter: n } = await getSettings(), posts = await col.posts();
+    const s = await getSettings(), n = s.newsletter, posts = await col.posts();
     // Mail that was off for days must not suddenly send old news.
     await posts.updateMany({ 'mail.state': 'wait', status: 'published', publishedAt: { $lt: new Date(now.getTime() - 72 * HOUR) } }, { $set: { mail: { state: 'late' } } });
     if (n.newPosts) for (const p of await posts.find({ 'mail.state': 'wait', status: 'published', publishedAt: { $lte: new Date(now.getTime() - n.delayMinutes * 60_000) } }).toArray()) {
       const run = `post-${p._id}`;
-      await start({ _id: run, kind: 'new_post', subject: p.title, postIds: [p._id], at: now, state: 'preparing', by: 'automatic' });
+      await start({ _id: run, kind: 'new_post', subject: postSubject(s, p), postIds: [p._id], at: now, state: 'preparing', by: 'automatic' });
       await posts.updateOne({ _id: p._id }, { $set: { mail: { state: 'sent', run } } });
     }
     if (n.weekly) {
@@ -246,6 +258,8 @@ async function compose(kind: MailKind, runId?: string): Promise<Mail> {
 }
 
 let trouble: { why: string; until: number } | null = null;
+/** After the words of a mail or the look of the site changed. */
+export const forgetMails = () => ready.clear();
 /** After new mail settings are saved, try again at once. */
 export const retryNow = () => { trouble = null; ready.clear(); void work(); };
 let busy = false;
@@ -297,9 +311,9 @@ export async function startMail() {
   await beat();
 }
 
-/** For the preview in the admin panel. */
-export async function example(kind: Exclude<MailKind, 'test'>): Promise<Mail> {
-  const s = await getSettings(), posts = await hydrate(await (await col.posts()).find(live()).sort({ publishedAt: -1 }).limit(kind === 'weekly' ? s.newsletter.weeklyCount : 1).toArray());
+/** For the preview in the admin panel. With "own", as it would look with those words. */
+export async function example(kind: TemplateKind, own?: MailTexts): Promise<Mail> {
+  const now = await getSettings(), s = own ? { ...now, mail: { ...now.mail, ...own } } : now, posts = await hydrate(await (await col.posts()).find(live()).sort({ publishedAt: -1 }).limit(kind === 'weekly' ? s.newsletter.weeklyCount : 1).toArray());
   if (!posts.length && (kind === 'new_post' || kind === 'weekly')) throw new UserError('Publish a post first, then you can see this mail.');
   const m = kind === 'confirm' ? await confirmMail(s) : kind === 'welcome' ? await welcomeMail(s, posts) : kind === 'weekly' ? await weeklyMail(s, posts) : await newPostMail(s, posts[0]!);
   return fill(m, 'preview');

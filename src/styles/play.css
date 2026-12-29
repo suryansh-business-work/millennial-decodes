@@ -1,10 +1,12 @@
 /* ------------------------------------------------ headline: the full form of MD */
 .mega { font: 400 clamp(3.5rem, 8.4vw, 7.4rem) / .94 var(--display); margin-left: -.04em; }
 .word { display: inline-block; white-space: nowrap; isolation: isolate; }
-.l { position: relative; display: inline-block; color: var(--i); -webkit-text-stroke: .15em var(--i); stroke-linejoin: round; paint-order: stroke fill;
+/* Black letters on yellow are easy on the eyes. Only the M and the D wear pink, as in the logo. */
+.l { position: relative; display: inline-block; color: var(--i); }
+.l.first { -webkit-text-stroke: .15em var(--i); stroke-linejoin: round; paint-order: stroke fill;
   text-shadow: .015em .015em 0 var(--i), .03em .03em 0 var(--i), .045em .045em 0 var(--i), .06em .06em 0 var(--i), .075em .075em 0 var(--i), .09em .09em 0 var(--i); }
-.l::after { content: attr(data-l); position: absolute; left: 0; top: 0; z-index: 1; color: var(--w); -webkit-text-stroke: 0; text-shadow: none; }
-.l.first::after { color: var(--p); }
+.l.first::after { content: attr(data-l); position: absolute; left: 0; top: 0; z-index: 1; -webkit-text-stroke: 0; text-shadow: none; }
+.l.first::after { color: var(--p); } .l.first:not(:last-child) { margin-right: .07em; }
 
 /* ------------------------------------------------ home banner */
 .hero { padding: 1.8rem 0 3.4rem; overflow-x: clip; }

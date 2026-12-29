@@ -47,6 +47,18 @@ function ensureVisitor(c: APIContext['cookies']): string {
   return sha256(raw).slice(0, 32);
 }
 
+/** Everything on the site with its likes, comments and shares. An article and its reel count as one. */
+export async function listEngagement(i: { sort: 'likes' | 'comments' | 'shares' | 'newest'; page: number; pageSize: number }) {
+  const [posts, videos] = await Promise.all([(await col.posts()).find({ status: { $ne: 'trash' } }).toArray().then(hydrate), (await col.videos()).find().toArray()]);
+  const seen = new Set<string>(), all: { thread: string; kind: 'post' | 'video'; id: string; title: string; url: string; at: Date }[] = [];
+  for (const p of posts) if (!seen.has(p.thread)) { seen.add(p.thread); all.push({ thread: p.thread, kind: 'post', id: p._id, title: p.title, url: env.siteUrl + p.url, at: p.publishedAt ?? p.createdAt }); }
+  for (const v of videos) if (!seen.has(v._id)) all.push({ thread: v._id, kind: 'video', id: v._id, title: v.title, url: `${env.siteUrl}/videos/${v.slug}`, at: v.publishedAt ?? v.createdAt });
+  const n = await engagement(all.map((x) => x.thread)), rows = all.map((x) => ({ ...x, ...n[x.thread]! }));
+  rows.sort((a, b) => (i.sort === 'newest' ? 0 : b[i.sort] - a[i.sort]) || b.at.getTime() - a.at.getTime());
+  const sum = (k: 'likes' | 'comments' | 'shares') => rows.reduce((t, r) => t + r[k], 0);
+  return { total: rows.length, page: i.page, pages: Math.max(1, Math.ceil(rows.length / i.pageSize)), totals: { likes: sum('likes'), comments: sum('comments'), shares: sum('shares') }, content: rows.slice((i.page - 1) * i.pageSize, i.page * i.pageSize) };
+}
+
 const PAGE = 20;
 const view = (c: Comment, me: string | null) => ({ id: c._id, name: c.name, body: c.body, at: c.createdAt, team: c.by === 'team', mine: !!me && c.visitor === me });
 

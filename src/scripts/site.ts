@@ -3,6 +3,7 @@ import './talk';
 import './motion';
 import './reels';
 import './letter';
+import './report';
 import './choices';
 import { call } from './talk';
 

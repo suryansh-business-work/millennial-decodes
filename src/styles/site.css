@@ -199,7 +199,9 @@ section.block { padding: 3.2rem 0; }
 .pages { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 3rem; font-weight: 700; }
 .none { border: 3px dashed var(--i); border-radius: var(--r); padding: 2.5rem 1.5rem; text-align: center; font-size: 1.1rem; }
 .foot { background: var(--i); color: var(--w); margin-top: 3rem; padding: 3rem 0 2.5rem; }
-.foot .wrap { display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem 2.5rem; align-items: center; } .foot img { width: 104px; border-radius: 18px; }
-.foot p { max-width: 34rem; } .foot nav { display: grid; grid-template-columns: auto auto; gap: .35rem 1.8rem; } .foot a { text-decoration: none; font-weight: 600; } .foot nav a:hover { color: var(--y); }
-@media (max-width: 760px) { .foot .wrap { grid-template-columns: 1fr; } }
+.foot .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2.4rem 4rem; align-items: start; } .foot-us { display: flex; gap: 1.5rem; align-items: flex-start; } .foot img { flex: none; width: 104px; border-radius: 18px; }
+.foot-us p { max-width: 26rem; } .foot nav { display: grid; grid-template-columns: repeat(3, auto); gap: 1.6rem 3rem; } .foot nav h2 { font: 400 1.05rem/1.2 var(--display); color: var(--y); margin-bottom: .5rem; } .foot nav li > * { display: inline-block; padding: .22rem 0; } .foot a { text-decoration: none; font-weight: 600; } .foot nav a:hover { color: var(--y); text-decoration: underline; text-underline-offset: 4px; }
+.logos { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; } .logos a { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--y); color: var(--i); transition: transform .12s, background .12s; } .logos a:hover { background: var(--p); transform: translateY(-3px) rotate(-4deg); }
+.wrong { font-size: .95rem; color: var(--mute); } .wrong a { font-weight: 700; color: var(--i); text-underline-offset: 3px; }
+@media (max-width: 1000px) { .foot .wrap { grid-template-columns: minmax(0, 1fr); } .foot nav { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); } } @media (max-width: 480px) { .foot-us { flex-direction: column; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

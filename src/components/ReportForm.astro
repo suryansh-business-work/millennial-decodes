@@ -1,0 +1,33 @@
+---
+/** Report content, or ask to take it down. scripts/report.ts checks and sends it. */
+import { REPORT_REASONS, REPORT_ROLES } from '@/lib/address';
+import { getSettings } from '@/lib/content';
+import { captchaKeys } from '@/lib/keys';
+import { findTarget } from '@/lib/reports';
+import { UserError } from '@/lib/util';
+interface Props { kind: 'report' | 'takedown' }
+const { kind } = Astro.props, down = kind === 'takedown', q = Astro.url.searchParams, about = (q.get('about') ?? '').slice(0, 500), comment = (q.get('comment') ?? '').slice(0, 40);
+const [keys] = await Promise.all([captchaKeys(), getSettings()]);
+let target: Awaited<ReturnType<typeof findTarget>> | null = null, gone = '';
+if (about || comment) try { target = await findTarget(about, comment); } catch (e) { if (!(e instanceof UserError)) throw e; gone = e.message; }
+const F = (n: string) => ({ id: `r-${n}`, name: n, 'aria-describedby': `r-${n}-told` });
+---
+<form class="report" novalidate data-report={kind} data-captcha={keys?.siteKey}>
+  {target ? <div class="aim"><p>{target.kind === 'comment' ? 'This comment' : down ? 'You want us to take down' : 'You are reporting'}</p><p><b>{target.title}</b></p>{target.quote && <blockquote>{target.quote}</blockquote>}<input type="hidden" name="url" value={target.url} /><input type="hidden" name="comment" value={target.kind === 'comment' ? target.id : ''} /><p><a href={down ? '/takedown' : '/report'}>Something else</a></p></div>
+    : <div class="field"><label for="r-url">Which page is it?</label><p class="note">Copy the address from your browser and paste it here.</p>{gone && <p class="told bad">{gone}</p>}<input {...F('url')} inputmode="url" autocapitalize="none" spellcheck="false" maxlength="500" placeholder={`${new URL(Astro.site ?? Astro.url).host}/blog/...`} required /><p class="told" id="r-url-told" role="status"></p></div>}
+  {down ? <>
+    <fieldset class="field" aria-describedby="r-role-told"><legend>What do you have to do with it?</legend>{Object.entries(REPORT_ROLES).map(([k, t]) => <label class="tick"><input type="radio" name="role" value={k} /><span>{t}</span></label>)}<p class="told" id="r-role-told" role="status"></p></fieldset>
+    <div class="field"><label for="r-work">What is the original?</label><p class="note">Your photo, text or video, with a link if it is online. If it is about you, say where you appear.</p><textarea {...F('work')} rows="3" maxlength="1000" required></textarea><p class="told" id="r-work-told" role="status"></p></div>
+  </> : <fieldset class="field" aria-describedby="r-reason-told"><legend>What is wrong with it?</legend>{Object.entries(REPORT_REASONS).map(([k, t]) => <label class="tick"><input type="radio" name="reason" value={k} /><span>{t}</span></label>)}<p class="told" id="r-reason-told" role="status"></p></fieldset>}
+  <div class="field"><label for="r-details">{down ? 'Which part should go, and why?' : 'Tell us more'}</label><p class="note">{down ? 'For a video, add the minute and second.' : 'Which sentence, picture or moment is it, and what should it say?'}</p><textarea {...F('details')} rows="5" maxlength="3000" required></textarea><p class="told" id="r-details-told" role="status"></p></div>
+  <div class="field"><label for="r-name">Your {down ? 'full name' : 'name'}{!down && <span class="mute"> (you can leave this out)</span>}</label><input {...F('name')} autocomplete="name" maxlength="80" required={down} /><p class="told" id="r-name-told" role="status"></p></div>
+  <div class="field"><label for="r-email">Your email address{!down && <span class="mute"> (only if you want an answer)</span>}</label><input {...F('email')} type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="name@example.com" required={down} /><p class="told" id="r-email-told" role="status"></p></div>
+  {down && <div class="field"><label class="tick"><input type="checkbox" name="sure" aria-describedby="r-sure-told" /><span>What I write here is true, and I have the right to ask for this.</span></label><p class="told" id="r-sure-told" role="status"></p></div>}
+  <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+  <div class="robot"></div>
+  <p class="told" data-all role="alert"></p>
+  <button class="btn go">{down ? 'Send my request' : 'Send my report'}</button>
+  <p class="note">Only the person who runs this site reads it. <a href="/privacy">What happens to your data</a></p>
+  <noscript><p>Turn on JavaScript to send this form.</p></noscript>
+</form>
+<div class="told good" data-thanks tabindex="-1" hidden><p></p></div>

@@ -50,6 +50,7 @@ const changed = p.publishedAt && p.updatedAt.getTime() - p.publishedAt.getTime()
           {p.tagDocs.length > 0 && <div class="tags" aria-label="Tags">{p.tagDocs.map((t) => <a rel="tag" href={`/tag/${t.slug}`}>{t.name}</a>)}</div>}
           <Engage thread={p.thread} url={p.url} title={p.title} n={n[p.thread]} />
           <ShareRow thread={p.thread} url={p.url} title={p.title} />
+          <p class="wrong">Did we get something wrong? <a href={`/report?about=${p.url}`}>Report this article</a></p>
           {p.authorDoc && <aside class="bio"><Face author={p.authorDoc} /><div><h2><a href={`/author/${p.authorDoc.slug}`}>{p.authorDoc.name}</a></h2><p>{p.authorDoc.bio}</p><ProfileLinks links={p.authorDoc.links} /></div></aside>}
           <Comments thread={p.thread} />
         </div>

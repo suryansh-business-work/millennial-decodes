@@ -1,0 +1,19 @@
+---
+/** The page around the admin panel, which is a React app in src/admin. */
+import '@fontsource-variable/bricolage-grotesque/wght.css';
+import '@fontsource/titan-one/latin-400.css';
+import type { Boot } from '@/admin/boot';
+import { env } from '@/lib/env';
+const { title, ...rest } = Astro.props as Pick<Boot, 'view' | 'next' | 'consent'> & { title: string };
+const u = Astro.locals.user, boot = { ...rest, base: Astro.locals.adminBase, site: env.siteUrl, ...(u ? { user: { name: u.name, email: u.email } } : {}) } as Boot;
+---
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>{title} | MD admin</title><meta name="robots" content="noindex" /><meta name="theme-color" content="#ffd400" /><link rel="icon" href="/favicon.png" /></head>
+  <body>
+    <div id="root"></div>
+    <noscript><p>The admin panel needs JavaScript. Turn it on and load the page again.</p></noscript>
+    <script is:inline type="application/json" id="boot" set:html={JSON.stringify(boot).replace(/</g, '\\u003c')} />
+    <script>import '@/admin/main';</script>
+  </body>
+</html>

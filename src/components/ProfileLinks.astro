@@ -1,8 +1,10 @@
 ---
 import type { ProfileLinks } from '@/lib/types';
 import Icon from './Icon.astro';
-const { links } = Astro.props as { links: ProfileLinks };
-const N = { instagram: 'Instagram', youtube: 'YouTube', facebook: 'Facebook', linkedin: 'LinkedIn', x: 'X', github: 'GitHub', website: 'Website' } as const;
+interface Props { links: ProfileLinks; /** Only the logos, as big round buttons. */ icons?: boolean }
+const { links, icons } = Astro.props;
+const N = { instagram: 'Instagram', youtube: 'YouTube', facebook: 'Facebook', linkedin: 'LinkedIn', x: 'X', threads: 'Threads', whatsapp: 'WhatsApp', telegram: 'Telegram', github: 'GitHub', website: 'Website' } as const;
 const list = (Object.keys(N) as (keyof typeof N)[]).filter((k) => links[k]);
 ---
-{list.length > 0 && <div class="links">{list.map((k) => <a href={links[k]} target="_blank" rel="noopener me"><Icon name={k} size={18} />{N[k]}</a>)}</div>}
+{list.length > 0 && (icons ? <ul class="logos" aria-label="Follow us">{list.map((k) => <li><a href={links[k]} target="_blank" rel="noopener me" aria-label={N[k]} title={N[k]}><Icon name={k} size={22} /></a></li>)}</ul>
+  : <div class="links">{list.map((k) => <a href={links[k]} target="_blank" rel="noopener me"><Icon name={k} size={18} />{N[k]}</a>)}</div>)}

@@ -1,0 +1,8 @@
+---
+/** Every page of the admin panel is this one. The React app in src/admin picks what to show. */
+import Panel from '@/layouts/Panel.astro';
+import { safeNext } from '@/lib/auth';
+const login = Astro.params.path === 'login', next = safeNext(Astro.url.searchParams.get('next')) ?? (Astro.locals.adminBase || '/');
+if (login && Astro.locals.user) return Astro.redirect(next);
+---
+<Panel title={login ? 'Sign in' : 'Admin'} view={login ? 'login' : 'panel'} next={login ? next : undefined} />

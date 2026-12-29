@@ -28,7 +28,7 @@ export const col = {
   sessions: c<{ _id: string; userId: string; expiresAt: Date }>('sessions'), tokens: c<T.Token>('tokens'),
   clients: c<T.OAuthClient>('oauthClients'), codes: c<T.OAuthCode>('oauthCodes'), tickets: c<T.UploadTicket>('uploadTickets'),
   comments: c<T.Comment>('comments'), likes: c<T.Like>('likes'), shares: c<{ _id: string; n: number }>('shares'), secrets: c<T.Secrets>('secrets'),
-  subscribers: c<T.Subscriber>('subscribers'), runs: c<T.MailRun>('mailRuns'), deliveries: c<T.Delivery>('deliveries'),
+  subscribers: c<T.Subscriber>('subscribers'), runs: c<T.MailRun>('mailRuns'), deliveries: c<T.Delivery>('deliveries'), reports: c<T.Report>('reports'),
 };
 
 export const COMMENT_DEFAULTS: T.CommentSettings = { enabled: true, autoPublish: true, criticism: 'hold', blockedWords: [], model: 'gpt-6-luna', dailyChecks: 300 };

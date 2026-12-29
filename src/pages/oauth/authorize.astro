@@ -1,14 +1,9 @@
 ---
-import Admin from '@/layouts/Admin.astro';
-import { type AuthRequest, parseAuthRequest } from '@/lib/oauth';
+import type { Boot } from '@/admin/boot';
+import Panel from '@/layouts/Panel.astro';
+import { parseAuthRequest } from '@/lib/oauth';
 if (!Astro.locals.user) return Astro.redirect(`${Astro.locals.adminBase}/login?next=${encodeURIComponent(Astro.url.pathname + Astro.url.search)}`);
-let r: AuthRequest | null = null, problem = '';
-try { r = await parseAuthRequest(Astro.url.searchParams); } catch (e) { problem = (e as Error).message; }
+let consent: Boot['consent'];
+try { const r = await parseAuthRequest(Astro.url.searchParams); consent = { app: r.client.name, host: new URL(r.redirectUri).host }; } catch (e) { consent = { problem: (e as Error).message }; }
 ---
-<Admin title="Connect an app" bare><div class="card"><img src="/logo-mark.webp" width="229" height="192" alt="Millennial Decodes" />
-  {r ? <><h1>Connect {r.client.name} to your blog?</h1>
-    <p>It will be able to write, publish, change and delete posts, videos, files and settings, the same as you can here.</p>
-    <p class="hint" style="margin:.8rem 0 1.2rem">After you allow it, you return to <b>{new URL(r.redirectUri).host}</b>. Allow this only if you started the connection yourself. You can disconnect it any time under MCP connection.</p>
-    <div class="row"><button class="btn" data-consent="no">Cancel</button><button class="btn go" data-consent="yes">Allow</button></div></>
-  : <><h1>This connection cannot be made</h1><p class="error">{problem}</p></>}
-</div></Admin>
+<Panel title="Connect an app" view="consent" consent={consent} />

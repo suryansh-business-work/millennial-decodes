@@ -13,6 +13,7 @@ import { simpleParser } from 'mailparser';
 import { MongoClient } from 'mongodb';
 import sharp from 'sharp';
 import { SMTPServer } from 'smtp-server';
+import { clickThrough } from './panel.mjs';
 
 const hook = randomBytes(24).toString('hex'), PORT = 4390, admin = `http://127.0.0.1:${PORT}`, site = `http://localhost:${PORT}`, email = 'admin@example.com', password = randomBytes(9).toString('hex'), dbName = `test_${randomBytes(4).toString('hex')}`, media = mkdtempSync(path.join(tmpdir(), 'md-test-'));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -54,7 +55,8 @@ const finish = async (code) => { web.kill(); const m = await MongoClient.connect
 await until('the site', () => fetch(admin + '/healthz').then((r) => r.ok, () => false), 30_000);
 
 let n = 0, failed = 0;
-const ok = async (name, fn) => { try { await fn(); n++; console.log('ok  ', name); } catch (e) { failed++; console.log('FAIL', name, '-', e.message.split('\n').slice(0, 4).join(' ').slice(0, 400)); } };
+const only = process.env.ONLY; // ONLY=chrome npm test: only the tests with that word, and the sign-in they need
+const ok = async (name, fn) => { if (only && !name.includes(only) && !name.startsWith('oauth: register')) return; try { await fn(); n++; console.log('ok  ', name); } catch (e) { failed++; console.log('FAIL', name, '-', e.message.split('\n').slice(0, 6).join(' ').slice(0, 1800)); } };
 const j = (url, body, h = {}) => fetch(admin + url, { method: 'POST', headers: { 'content-type': 'application/json', origin: admin, ...h }, body: JSON.stringify(body), redirect: 'manual' });
 const page = async (p, o = {}) => { const r = await fetch(site + p, { redirect: 'manual', ...o }); return { status: r.status, loc: r.headers.get('location'), html: await r.text(), h: r.headers }; };
 const open = async (op, body, h = {}) => { const r = await fetch(`${site}/community/${op}`, { method: 'POST', headers: { 'content-type': 'application/json', origin: site, ...h }, body: JSON.stringify(body) }); return { status: r.status, cookie: r.headers.get('set-cookie')?.split(';')[0], ...(await r.json()) }; };
@@ -75,7 +77,7 @@ await ok('oauth: register, consent, token', async () => {
   const c = await (await j('/oauth/register', { client_name: 'Test app', redirect_uris: [redirect_uri] })).json(); clientId = c.client_id;
   const q = new URLSearchParams({ response_type: 'code', client_id: clientId, redirect_uri, state: 's1', code_challenge: createHash('sha256').update(verifier).digest('base64url'), code_challenge_method: 'S256' }).toString();
   const out = await fetch(`${admin}/oauth/authorize?${q}`, { redirect: 'manual' }); assert.equal(out.status, 302); assert.match(out.headers.get('location'), /login\?next=/);
-  assert.match(await (await fetch(`${admin}/oauth/authorize?${q}`, { headers: { cookie } })).text(), /Connect Test app to your blog/);
+  assert.match(await (await fetch(`${admin}/oauth/authorize?${q}`, { headers: { cookie } })).text(), /"app":"Test app"/);
   assert.equal((await j('/api/auth/consent', { query: q, allow: true })).status, 401);
   assert.equal((await j('/api/auth/consent', { query: q, allow: true }, { cookie, origin: 'https://evil.test' })).status, 403);
   const { result } = await (await j('/api/auth/consent', { query: q, allow: true }, { cookie })).json();
@@ -179,8 +181,7 @@ await ok('language: shown on the page and given to search engines', async () => 
 await ok('integrations: a wrong OpenAI key is refused, a good one is saved and never shown', async () => {
   await assert.rejects(panel('save_integration', { service: 'openai', values: { openaiKey: 'sk-wrong-bbbbbbbbbbbbbbbbbbbbbbbb' } }), /Nothing was saved/);
   assert.equal((await panel('save_integration', { service: 'openai', values: { openaiKey: 'sk-test-aaaaaaaaaaaaaaaaaaaaaaaa' } })).ok, true);
-  const html = await (await fetch(admin + '/integrations', { headers: { cookie } })).text();
-  assert.match(html, /ends in aaaa/); assert.ok(!html.includes('sk-test-aaaa'));
+  const known = JSON.stringify(await panel('get_integrations')); assert.match(known, /aaaa/); assert.ok(!known.includes('sk-test-aaaa'));
 });
 const heard = (room, re) => until(`#${room} to hear ${re}`, () => slack.said.find((m) => m.to === room && re.test(JSON.stringify(m))));
 await ok('slack: connect, create channels, choose one per event', async () => {
@@ -189,7 +190,7 @@ await ok('slack: connect, create channels, choose one per event', async () => {
   assert.match((await panel('save_integration', { service: 'slack', values: { slackToken: 'xoxb-test-aaaaaaaaaaaaaaaaaaaaaaaa' } })).message, /Test team/);
   assert.deepEqual((await call('list_slack_channels')).map((x) => x.name), ['general', 'secret']);
   await call('set_slack_alerts', { channels: { share: '#general' } }); await refuses('set_slack_alerts', { channels: { like: 'nope' } }, /No channel/);
-  const r = await call('create_slack_channels'); assert.equal(r.created.length, 6); assert.equal(r.alerts.find((x) => x.event === 'share').channel.name, 'general'); assert.ok(r.alerts.every((x) => x.channel));
+  const r = await call('create_slack_channels'); assert.equal(r.created.length, 7); assert.equal(r.alerts.find((x) => x.event === 'share').channel.name, 'general'); assert.ok(r.alerts.every((x) => x.channel));
   assert.ok(!JSON.stringify(await call('get_slack_alerts')).includes('xoxb')); assert.match((await call('send_slack_example', { event: 'like' })).message, /blog-likes/);
 });
 await ok('slack: deployments come in with a secret only', async () => {
@@ -267,6 +268,23 @@ await ok('imagekit: upload, serve, count and delete', async () => {
   const up = (await call('list_uploads', { sort: 'largest' })).uploads.find((u) => u.id === m.id); assert.ok(up.bytes.total > up.bytes.main && up.bytes.main > 0); assert.deepEqual(up.usedBy, []);
   await call('delete_media', { mediaId: m.id }); assert.equal(kit.size, 0); assert.ok((await call('get_storage')).server.free > 0);
 });
+await ok('email templates: own words, wrong ones refused, and back again', async () => {
+  await refuses('update_mail_template', { kind: 'new_post', texts: { subject: 'Hi {password}' } }, /password/); await refuses('update_mail_template', { kind: 'new_post', texts: { subject: '' } }, /empty/);
+  await call('update_mail_template', { kind: 'new_post', texts: { subject: 'Look: {title}' } }); const seen = await call('preview_mail_template', { kind: 'new_post' }); assert.match(seen.subject, /^Look: [^{]/);
+  assert.equal((await call('preview_mail_template', { kind: 'new_post', texts: { button: 'Go <b>now</b>' } })).subject, seen.subject); assert.match((await panel('preview_mail_template', { kind: 'new_post', texts: { button: 'Go <b>now</b>' } })).html, /Go &lt;b&gt;now&lt;\/b&gt;/);
+  await call('update_mail_template', { kind: 'new_post', texts: { subject: null } }); assert.ok(!/^Look/.test((await call('preview_mail_template', { kind: 'new_post' })).subject));
+});
+await ok('reports: logged, announced, and nothing goes offline by itself', async () => {
+  const x = await call('create_post', { title: `Contested ${tag}`, excerpt: 'Somebody will report this.', content: 'Text', category: 'News', emailSubscribers: false, publish: true }), url = x.url, bad = { reason: 'wrong', details: 'This is not how it works.' };
+  assert.equal((await open('report', { ...bad, url }, { origin: 'https://evil.test' })).status, 403); assert.equal((await open('report', { url, reason: 'wrong', details: 'no' })).status, 422); assert.equal((await open('takedown', { url, role: 'owner', work: 'My photo', details: 'Take my photo away please.' })).status, 422);
+  assert.equal((await open('report', { ...bad, url, website: 'http://bot.example' })).status, 200); assert.equal((await call('list_reports')).total, 0); // the bot field
+  assert.equal((await open('report', { ...bad, url: 'https://example.com/x' })).status, 422);
+  assert.equal((await open('report', { ...bad, url, name: 'Nosy', email: 'nosy@gmail.com' })).status, 200); assert.equal((await open('takedown', { url, role: 'owner', work: 'My photo at example.com', details: 'Take my photo away please.', name: 'Real Owner', email: 'owner@gmail.com', sure: true })).status, 200);
+  const list = await call('list_reports'); assert.equal(list.total, 2); assert.ok(!/nosy@|Nosy|owner@gmail|Real Owner/.test(JSON.stringify(list))); assert.match(JSON.stringify(await panel('list_reports')), /nosy@gmail\.com/); assert.equal((await page(`/blog/${x.slug}`)).status, 200);
+  await heard('blog-reports', /Contested/); await until('a mail to the owner', () => inbox.find((m) => m.to.text === email && /Contested/.test(m.subject + m.text)));
+  const [r] = list.reports; await call('decide_report', { id: r.id, decision: 'take_down', note: 'Fair' }); assert.equal((await page(`/blog/${x.slug}`)).status, 404); await call('decide_report', { id: r.id, decision: 'keep' }); assert.equal((await page(`/blog/${x.slug}`)).status, 200);
+  for (const q of list.reports) await call('delete_report', { id: q.id }); assert.equal((await call('list_reports', { status: 'any' })).total, 0); await call('trash_post', { post: x.id });
+});
 await ok('google analytics: on public pages only, and never on pages with a personal link', async () => {
   await (async () => { const m = await MongoClient.connect(mongo); await m.db(dbName).collection('secrets').updateOne({ _id: 'keys' }, { $set: { analyticsId: 'G-TEST123456' } }); await m.close(); })();
   await panel('disconnect_integration', { service: 'imagekit' }); // also empties the key cache
@@ -277,8 +295,9 @@ await ok('profile: username, then sign in with it', async () => {
   const r = await j('/api/auth/profile', { name: 'Admin', username: 'boss', email, current: password }, { cookie }); assert.equal(r.status, 200, await r.clone().text());
   assert.equal((await j('/api/auth/login', { login: 'boss', password })).status, 200); assert.equal((await j('/api/auth/login', { login: 'boss', password: 'nope' })).status, 401);
 });
-await ok('pages all open', async () => { for (const p of ['/', '/blog', '/reels', '/videos', '/topics', '/authors', '/about', '/privacy', '/search?q=x', '/llms.txt', '/robots.txt', '/early.js', '/og.jpg', '/logos/smtp.svg']) assert.equal((await page(p)).status, 200, p); });
-await ok('admin pages all open', async () => { for (const p of ['', '/posts', '/posts/new', `/posts/${post.id}`, '/videos', '/files', '/uploads', '/comments', '/comments?status=any', '/newsletter', '/newsletter?tab=mails', '/newsletter?tab=settings', '/topics', '/authors', '/integrations', '/slack', '/mcp-connection', '/activity', '/settings', '/profile']) { const r = await fetch(`${admin}${p}`, { headers: { cookie } }); assert.equal(r.status, 200, p); } });
+await ok('pages all open', async () => { for (const p of ['/', '/blog', '/reels', '/videos', '/topics', '/authors', '/about', '/privacy', '/report', '/takedown', '/search?q=x', '/llms.txt', '/robots.txt', '/early.js', '/og.jpg', '/logos/smtp.svg']) assert.equal((await page(p)).status, 200, p); });
+await ok('admin pages all open', async () => { for (const p of ['', '/posts', '/posts/new', `/posts/${post.id}`, '/videos', '/files', '/uploads', '/comments', '/comments?status=any', '/newsletter', '/newsletter?tab=mails', '/newsletter?tab=settings', '/topics', '/categories', '/tags', '/authors', '/reports', '/integrations', '/slack', '/mcp-connection', '/activity', '/redirects', '/settings', '/settings/emails', '/profile']) { const r = await fetch(`${admin}${p}`, { headers: { cookie } }); assert.equal(r.status, 200, p); } });
+await clickThrough({ ok, admin, site, cookie, call, panel, tag, login: { login: email, password }, png: await sharp({ create: { width: 640, height: 400, channels: 3, background: '#ffd400' } }).png().toBuffer() });
 await ok('trash and delete', async () => { await refuses('delete_post_forever', { post: post.id }, /trash first/); await call('trash_post', { post: post.id }); assert.equal((await page(`/blog/moved-${tag}`)).status, 404); await call('delete_post_forever', { post: post.id }); await call('delete_media', { mediaId: img.id }); assert.equal((await fetch(site + img.url)).status, 404); });
 await ok('disconnecting an app cuts access', async () => { await form({}); await fetch(admin + '/oauth/revoke', { method: 'POST', body: new URLSearchParams({ token: access }) }); await assert.rejects(call('get_overview')); });
 console.log(`${n} passed, ${failed} failed`);

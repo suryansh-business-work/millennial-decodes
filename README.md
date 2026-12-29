@@ -8,15 +8,16 @@ One app serves two hostnames: the public site, and an admin panel with an MCP se
 
 - **Site**: Astro with server rendering, TypeScript, MongoDB. Reels feed, own video player with chapters and an outro, topics, tags, related posts, search, RSS, sitemap, structured data.
 - **Community**: likes, shares and comments. Comments pass reCAPTCHA and an AI check before they appear.
-- **Newsletter**: double opt-in, a mail for every new post, a weekly mail with random posts, preferences, unsubscribe with a reason, delivery logs. Templates in MJML.
-- **Admin**: posts, videos, uploads and disk space, topics, comments, newsletter, Slack alerts, integrations with a connection test, profile, activity log.
+- **Newsletter**: double opt-in, a mail for every new post, a weekly mail with random posts, preferences, unsubscribe with a reason, delivery logs. Templates in MJML, and the owner can change every word of them under **Settings > Email templates**.
+- **Reports**: visitors can report content or ask to have it taken down (`/report`, `/takedown`). Every request is logged and announced. Nothing goes offline by itself: the owner decides, with one button to take it down or bring it back.
+- **Admin**: a React app in `src/admin`, built with MUI, React Hook Form and Yup. It holds the blog (posts, categories, tags, authors, comments, newsletter), videos, media and disk space, reports, connections (integrations with a test, Slack, MCP), settings, redirects, an activity log and the profile. It calls the same actions as the MCP server, from `src/lib/actions.ts`.
 - **Accessibility**: checked against WCAG 2.2 AA with axe, plus a reading menu for text size, contrast, motion and spacing.
 
 Service keys (OpenAI, reCAPTCHA, Google Analytics, ImageKit, SMTP, Slack) are not environment variables. They are added in **Admin > Integrations**, tested, and stored in the database.
 
 ## Run it on your computer
 
-Needs Node 22.24 or newer and ffmpeg.
+Needs Node 22.24 or newer and ffmpeg. The tests also need Google Chrome.
 
 ```bash
 npm ci
@@ -29,7 +30,7 @@ npm run dev        # in a second terminal: http://localhost:4321, admin on http:
 | --- | --- |
 | `npm run check` | Type check |
 | `npm run build` | Production build in `dist` |
-| `npm test` | Starts the build with a test database and fake services, and checks it from the outside |
+| `npm test` | Starts the build with a test database and fake services, and checks it from the outside. Then it clicks through the admin panel in Chrome and checks every page with axe. `ONLY=chrome npm test` runs only that part |
 | `npm run publish:video` | Publishes the articles in `content` with their pictures and videos (English and Hindi) over MCP. Run it again to update. Add `-- ready` to publish only what changed and has both languages. |
 | `node scripts/read-reel.mjs <folder>` | Fills in the transcripts and chapter times of an article from the source folder of its reel |
 

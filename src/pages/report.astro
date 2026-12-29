@@ -1,0 +1,8 @@
+---
+import ReportForm from '@/components/ReportForm.astro';
+import Site from '@/layouts/Site.astro';
+---
+<Site title="Report content" description="Tell us when an article, a video or a comment on this site is wrong, hurtful or not allowed." path="/report" noindex={!!Astro.url.search}>
+  <div class="band"><div class="wrap"><h1 class="fat">Report content</h1><p class="lead">Is something here wrong, hurtful or not allowed? Tell us. A person reads every report.</p></div></div>
+  <section class="block wrap letter"><ReportForm kind="report" /><p>Is it your own work, or does it show you? Then <a href={`/takedown${Astro.url.search}`}>ask us to take it down</a>.</p></section>
+</Site>

@@ -26,7 +26,7 @@ const wide = v.media ? v.media.width > v.media.height : !/\/shorts\//.test(v.soc
 ---
 <Site title={v.title} description={v.description || v.title} path={v.url} type="video.other" image={v.media?.ogUrl} videoUrl={v.media?.url} ld={[videoNode(v), crumbsNode(crumbs)]}>
   <div class:list={['wrap', 'watchpage', { wide }]}>
-    <div class="screenside"><Player video={v} /><Engage thread={v._id} url={v.url} title={v.title} n={n[v._id]} /></div>
+    <div class="screenside"><Player video={v} /><Engage thread={v._id} url={v.url} title={v.title} n={n[v._id]} /><p class="wrong"><a href={`/report?about=${v.url}`}>Report this video</a></p></div>
     <div class="info">
       <div><Crumbs items={crumbs.slice(0, -1)} linkAll /><h1>{v.title}</h1><p class="lead">{v.description}</p><p class="mute" style="margin-top:.8rem"><time datetime={v.publishedAt?.toISOString()}>{fmtDate(v.publishedAt)}</time>, in {spoken}</p></div>
       {posts[0] && <div class="teaser"><h2>The full story</h2><p>{posts[0].excerpt}</p>{posts[0].takeaways?.length ? <ul>{posts[0].takeaways.map((t) => <li>{t}</li>)}</ul> : null}<a class="btn go" href={posts[0].url}>Read it, {posts[0].readingMinutes} minutes</a></div>}

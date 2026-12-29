@@ -50,6 +50,7 @@ function share(bar: HTMLElement) {
   const to: Record<string, string> = { whatsapp: `https://wa.me/?text=${t}%20${u}`, linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`, facebook: `https://www.facebook.com/sharer/sharer.php?u=${u}`, x: `https://x.com/intent/post?text=${t}&url=${u}` };
   for (const a of pop.querySelectorAll<HTMLAnchorElement>('a[data-to]')) a.href = to[a.dataset.to!]!;
   pop.querySelector('[data-what]')!.textContent = sharing.title;
+  pop.querySelector<HTMLAnchorElement>('[data-report-it]')!.href = `/report?about=${encodeURIComponent(new URL(sharing.url).pathname)}`;
   pop.querySelector<HTMLElement>('[data-to=more]')!.parentElement!.hidden = !navigator.share;
   pop.showModal();
 }
@@ -137,6 +138,7 @@ class Talk {
     top.append(t);
     const r = h('button', '', 'Reply'); r.type = 'button'; r.dataset.answer = c.id; r.dataset.name = c.name; acts.append(r);
     if (c.mine && !c.team) { const d = h('button', '', 'Delete'); d.type = 'button'; d.dataset.remove = c.id; acts.append(d); }
+    if (!c.mine && !c.team) { const f = h('a', '', 'Report'); f.href = `/report?comment=${c.id}`; f.setAttribute('aria-label', `Report the comment by ${c.name}`); acts.append(f); }
     box.append(top, body, acts);
     if (!inner) { const rs = h('div', 'answers'); rs.append(...(c.replies ?? []).map((x) => this.draw(x, true))); box.append(rs); }
     a.append(face, box);
