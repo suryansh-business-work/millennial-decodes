@@ -123,7 +123,7 @@ section.block { padding: 3.2rem 0; }
 .reels .reel:hover .shades, .reels .reel:focus-visible .shades { translate: -50% 0; opacity: 1; }
 .shelf .btn { color: var(--i); }
 .shelf .shot { border-color: var(--w); box-shadow: none; }
-.shelf .reels { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 232px; overflow-x: auto; padding: 1.4rem .4rem 1.2rem; scroll-snap-type: x proximity; scrollbar-color: var(--p) transparent; }
+.shelf .reels { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 232px; overflow: auto hidden; padding: 1.4rem .4rem 1.2rem; scroll-snap-type: x proximity; scrollbar-color: var(--p) transparent; }
 .shelf .item { scroll-snap-align: start; }
 
 /* Topics and tags */

@@ -11,7 +11,7 @@
   @keyframes up { from { opacity: 0; transform: translateY(22px); } } @keyframes slide-in { from { opacity: 0; transform: translateX(120px) rotate(10deg); } }
   .band:not(.hero) h1 { animation: up .45s ease-out backwards; } .band:not(.hero) .lead { animation: up .45s ease-out .1s backwards; }
 
-  .rise { opacity: 0; transform: translateY(46px) rotate(1.4deg); } .cloud .rise { transform: scale(.5); } .toplist .rise { transform: translateX(-40px); }
+  .rise { opacity: 0; transform: translateY(46px) rotate(1.4deg); } .cloud .rise { transform: scale(.5); } .toplist .rise { transform: translateX(-40px); } .shelf .rise { transform: scale(.9); } /* moving down would make the row scroll up and down */
   .rise.in { opacity: 1; transform: none; transition: opacity .45s ease-out, transform .6s cubic-bezier(.3, 1.35, .5, 1); }
 
   @supports (animation-timeline: view()) {

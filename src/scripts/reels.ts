@@ -5,25 +5,28 @@ import { like, openTalk, refresh } from './talk';
 const feed = document.querySelector<HTMLElement>('[data-feed]');
 if (feed) {
   const sheet = document.getElementById('talk-sheet')!, talk = sheet.querySelector<HTMLElement>('[data-comments]');
-  let sound = sessionStorage.getItem('md-sound') === '1', now: HTMLElement | null = null, stopped = false;
+  // Reels start with sound. "quiet" is the viewer's own choice, "held" means the browser wants a tap first.
+  let quiet = sessionStorage.getItem('md-quiet') === '1', held = false, now: HTMLElement | null = null, stopped = false;
   const clips = () => [...feed.querySelectorAll<HTMLElement>('.clip')];
   const video = (c: HTMLElement) => c.querySelector('video')!;
   const load = (c?: HTMLElement | null, how: 'auto' | 'metadata' = 'auto') => { if (!c) return; const v = video(c); if (!v.src) v.src = v.dataset.src!; v.preload = how; };
 
-  const hear = (on: boolean) => {
-    sound = on; sessionStorage.setItem('md-sound', on ? '1' : '0');
+  const heard = () => !quiet && !held;
+  const tell = () => {
+    const on = heard();
     for (const c of clips()) { video(c).muted = !on; const b = c.querySelector('[data-sound]')!; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Sound is on. Mute' : 'Sound is off. Turn it on'); }
-    document.querySelector('.unmute')?.remove();
+    if (on || quiet) document.querySelector('.unmute')?.remove();
   };
+  const hear = (on: boolean) => { quiet = !on; held = false; sessionStorage.setItem('md-quiet', on ? '0' : '1'); tell(); };
   async function play(c: HTMLElement) {
-    const v = video(c); v.muted = !sound;
+    const v = video(c); v.muted = !heard();
     try { await v.play(); } catch (e) {
       // Browsers block sound before the first tap: start silent and offer the sound.
-      if ((e as Error).name === 'NotAllowedError' && !v.muted) { v.muted = true; await v.play().catch(() => {}); offer(c); }
+      if ((e as Error).name === 'NotAllowedError' && !v.muted) { held = true; tell(); if (now !== c) return; offer(c); await v.play().catch(() => {}); }
     }
   }
   function offer(c: HTMLElement) {
-    if (document.querySelector('.unmute')) return;
+    document.querySelector('.unmute')?.remove();
     const b = h('button', 'unmute', 'Tap for sound'); b.type = 'button'; b.onclick = (e) => { e.stopPropagation(); hear(true); };
     c.querySelector('.screen')!.append(b);
   }
@@ -33,7 +36,7 @@ if (feed) {
     now = c; stopped = false; c.classList.add('here');
     load(c); load(c.nextElementSibling?.matches('.clip') ? (c.nextElementSibling as HTMLElement) : null, 'metadata');
     if (!calm.matches) void play(c); // people who ask for less motion start each reel themselves
-    if (!sound) offer(c);
+    if (held) offer(c);
     history.replaceState(null, '', `/reels?v=${c.dataset.slug}`);
     if (sheet.classList.contains('open') && talk) openTalk(talk, c.dataset.id!);
     const all = clips(), at = all.indexOf(c);
@@ -48,7 +51,7 @@ if (feed) {
     c.querySelector('.scrub')!.append(scrubber(v));
     for (const e of ['play', 'pause']) v.addEventListener(e, () => c.classList.toggle('on', !v.paused));
     v.addEventListener('waiting', () => c.classList.add('slow')); v.addEventListener('playing', () => c.classList.remove('slow'));
-    v.muted = !sound;
+    v.muted = !heard();
     languages(v);
     // The outro stays for a few seconds, then the reel starts again, unless somebody is busy with it.
     const card = outro(v, c);
@@ -85,20 +88,31 @@ if (feed) {
     sheet.classList.toggle('open', open); sheet.inert = !open; document.body.classList.toggle('talking', open);
     if (open && now) { openTalk(talk, now.dataset.id!); sheet.querySelector<HTMLElement>('[data-shut]')!.focus({ preventScroll: true }); } else now?.querySelector<HTMLElement>('[data-talk]')?.focus({ preventScroll: true });
   };
+  // The first tap or key anywhere turns the held sound on. A tap on the reel does only that, so it doesn't pause as well.
+  document.addEventListener('click', (e) => {
+    const t = e.target as Element; if (!held || t.closest('[data-sound], .unmute')) return;
+    hear(true); if (now && t.closest('[data-toggle]') && !video(now).paused) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (!held || ['m', 'Escape', 'Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key) || e.ctrlKey || e.metaKey || e.altKey) return;
+    // Enter or space on a button ends in a click, which the listener above takes care of.
+    if ([' ', 'Enter'].includes(e.key) && (e.target as Element).closest('button, a')) return;
+    hear(true); if ([' ', 'k'].includes(e.key) && now && !video(now).paused && !(e.target as Element).closest('input, textarea')) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
   document.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLElement>('[data-hop], [data-sound], [data-talk], [data-shut]'); if (!b) return;
-    if (b.dataset.hop) hop(Number(b.dataset.hop)); else if ('sound' in b.dataset) hear(!sound); else setSheet('talk' in b.dataset ? !sheet.classList.contains('open') : false);
+    if (b.dataset.hop) hop(Number(b.dataset.hop)); else if ('sound' in b.dataset) hear(!heard()); else setSheet('talk' in b.dataset ? !sheet.classList.contains('open') : false);
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') return setSheet(false);
     if ((e.target as Element).closest('input, textarea, dialog, .sheet') || e.ctrlKey || e.metaKey || e.altKey) return;
-    const f: Record<string, () => void> = { ArrowDown: () => hop(1), ArrowUp: () => hop(-1), PageDown: () => hop(1), PageUp: () => hop(-1), m: () => hear(!sound), l: () => now && void like(now.dataset.id!), c: () => setSheet(!sheet.classList.contains('open')), k: () => now?.querySelector<HTMLElement>('[data-toggle]')!.click() };
+    const f: Record<string, () => void> = { ArrowDown: () => hop(1), ArrowUp: () => hop(-1), PageDown: () => hop(1), PageUp: () => hop(-1), m: () => hear(!heard()), l: () => now && void like(now.dataset.id!), c: () => setSheet(!sheet.classList.contains('open')), k: () => now?.querySelector<HTMLElement>('[data-toggle]')!.click() };
     if (e.key === ' ' && !(e.target as Element).closest('button, a')) { e.preventDefault(); f.k!(); return; }
     if (f[e.key]) { e.preventDefault(); f[e.key]!(); }
   });
   document.addEventListener('visibilitychange', () => { if (!now || calm.matches) return; if (document.hidden) video(now).pause(); else if (!stopped) void play(now); });
   clips().forEach(ready);
-  hear(sound);
+  tell();
   if (feed.dataset.start) feed.querySelector(`[data-slug="${CSS.escape(feed.dataset.start)}"]`)?.scrollIntoView({ behavior: 'instant' });
   feed.focus({ preventScroll: true });
 }
