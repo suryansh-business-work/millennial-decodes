@@ -1,0 +1,17 @@
+You joined the line right on time. So did nine hundred copies of the same slime. Eight hundred tickets. You're number 901.
+
+From above, the line is sorted by arrival time. Earliest goes first. That's a sorted set. It finds your number in a blink.
+
+Why wait at all? The booth can only serve 500 a minute. Let everyone in at once, and it falls over. So the gate opens only as fast as the booth works. That's backpressure.
+
+Now, about that slime. Round one! One bot opened nine hundred tabs, and every tab got a place. So Boo changes one rule. One checked phone number, one place. Nine hundred copies, one phone. Pop! One slime.
+
+Round two! He paints himself a fake wristband. But real bands carry the server's signature. Change one digit, and it breaks. That's a signed token.
+
+Round three! Now he hammers on the door. Too many knocks? You wait. That's a rate limit.
+
+And Gribble? He's not 901 anymore. He's number two. His ticket's held for ten minutes. No payment, and it goes back on sale.
+
+So are bots gone? No. A hundred real SIMs still get a hundred places. But now, every fake place costs money. And camping early? Many sales shuffle everyone waiting at the start.
+
+So Gribble gets in, right behind the slime. Who's very, very tall. Which ticket did you miss? Follow for more system design, made simple.

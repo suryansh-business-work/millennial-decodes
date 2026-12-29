@@ -1,0 +1,138 @@
+{
+  "videoFolder": "2027-01-22 - Video 26 - Monster Music Fest (Concert Ticket Queue)",
+  "title": "You were on time. Why are you number 901?",
+  "slug": "how-online-ticket-queues-work",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "Gribble pressed the button at ten sharp, and so did nine hundred copies of one slime. How online ticket queues work, how they fight bots, and why coming early may not help.",
+  "category": "System Design",
+  "tags": [
+    "System Design",
+    "Tickets",
+    "Bots",
+    "Queues",
+    "Concerts"
+  ],
+  "featured": false,
+  "takeaways": [
+    "The line is a list sorted by arrival time, so it finds your number almost at once.",
+    "The gate lets in only as many people as the ticket booth can serve.",
+    "One checked phone number gets one place, however many tabs are open.",
+    "Bots are not gone, but every fake place now costs money.",
+    "Many sales shuffle everyone who is waiting when the sale starts."
+  ],
+  "social": {},
+  "videoTitle": "900 copies of one slime took your place",
+  "videoDescription": "Gribble wants a festival ticket, but Copycat the slime has nine hundred places in line. Three rounds in the ring show how ticket queues fight bots.",
+  "posterAtSeconds": 1,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "Number 901"
+    },
+    {
+      "at": 8.4,
+      "title": "From above"
+    },
+    {
+      "at": 16.1,
+      "title": "Why wait?"
+    },
+    {
+      "at": 27.1,
+      "title": "Round one: tabs"
+    },
+    {
+      "at": 41.7,
+      "title": "Round two: wristband"
+    },
+    {
+      "at": 51.4,
+      "title": "Round three: knocks"
+    },
+    {
+      "at": 58.3,
+      "title": "Number two"
+    },
+    {
+      "at": 66.3,
+      "title": "Are the bots gone?"
+    },
+    {
+      "at": 77.8,
+      "title": "Welcome"
+    }
+  ],
+  "seo": {
+    "title": "How Online Ticket Queues Work (and Fight Bots)",
+    "description": "Why are thousands ahead of you when you were on time? Waiting rooms, sorted lines, signed tokens and rate limits, explained at a monster festival.",
+    "keywords": [
+      "how online ticket queues work",
+      "virtual waiting room",
+      "ticket bots",
+      "ticket queue random",
+      "concert ticket queue",
+      "backpressure explained",
+      "rate limiting"
+    ]
+  },
+  "faq": [
+    {
+      "question": "Why are so many people ahead of me when I joined on time?",
+      "answer": "Many people join in the same second, and some of them may be bots with many places. In many sales the order is also shuffled when the sale begins."
+    },
+    {
+      "question": "Should I refresh the page while I wait?",
+      "answer": "Usually not. The page updates on its own, and refreshing very often can make you look like a bot. Follow what the page says."
+    },
+    {
+      "question": "Does it help to open many tabs?",
+      "answer": "Often it does not, because many sites give one place to one account or phone number. Some may even treat it as cheating."
+    },
+    {
+      "question": "Why do tickets come back after a show is sold out?",
+      "answer": "A chosen ticket is held for some minutes. If the buyer does not pay in time, it goes back on sale."
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 1,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Number 901"
+      },
+      {
+        "at": 8.1,
+        "title": "From above"
+      },
+      {
+        "at": 17.4,
+        "title": "Why wait?"
+      },
+      {
+        "at": 29.2,
+        "title": "Round one: tabs"
+      },
+      {
+        "at": 45.1,
+        "title": "Round two: wristband"
+      },
+      {
+        "at": 55,
+        "title": "Round three: knocks"
+      },
+      {
+        "at": 62.5,
+        "title": "Number two"
+      },
+      {
+        "at": 71.4,
+        "title": "Are the bots gone?"
+      },
+      {
+        "at": 82.8,
+        "title": "Welcome"
+      }
+    ]
+  }
+}

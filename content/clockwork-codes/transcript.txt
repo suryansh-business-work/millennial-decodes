@@ -1,0 +1,17 @@
+A thief just cut the wire between two mountains. No signal. Yet both owls show the same code. So what did she steal? Nothing. That wire was empty.
+
+Tilda's your authenticator app. Otto's the website. They met once, the day you scanned that setup QR. It held a secret. Each kept a copy, and it's never sent again.
+
+But a secret never changes, so they mix in the time. Count the seconds since 1970. About 1.8 billion. Divide by thirty, and that number holds still for thirty seconds.
+
+Secret and number go into one machine, called a hash. Out comes a scramble that nobody can reverse. A fixed rule turns it into six digits.
+
+Same secret, same clock, so both get the same code. You type yours, the website compares. That's TOTP.
+
+So Magpie grabs a code, and flies. But a minute later, it's dead.
+
+Your code keeps failing? Check your phone's clock. Seconds off is usually fine. Minutes off isn't.
+
+But two tricks do work. A photo of that setup QR, and she can make every code. Or a fake door. You type a code, she rushes it to the real one. So never screenshot that QR, and check the address first.
+
+Still, it beats SMS. There's no text to steal. And Magpie's nest? Full of codes. All expired. Still getting codes by SMS? Tell me why. Follow for more system design, made simple.

@@ -1,0 +1,138 @@
+{
+  "videoFolder": "2027-01-21 - Video 25 - Clockwork Twins (Authenticator Codes)",
+  "title": "How your authenticator app knows the code without internet",
+  "slug": "how-authenticator-app-codes-work-offline",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "Two owls on two mountains show the same six digits, though a thief has cut the wire between them. How authenticator codes work offline, and the two tricks that can still steal them.",
+  "category": "How Things Work",
+  "tags": [
+    "Security",
+    "Two-Step Login",
+    "TOTP",
+    "Passwords",
+    "Phishing"
+  ],
+  "featured": false,
+  "takeaways": [
+    "The app and the website share a secret once, in the setup QR. It is never sent again.",
+    "Both mix the secret with the time, so both get the same code without talking.",
+    "The code changes every 30 seconds. If it keeps failing, check the clock on your phone.",
+    "Never screenshot the setup QR. Whoever has it can make all your codes.",
+    "A fake page can still use a fresh code, so check the address before you type."
+  ],
+  "social": {},
+  "videoTitle": "She cut the wire, and stole nothing",
+  "videoDescription": "Magpie the thief wants the shiny codes of two clockwork owls. How authenticator codes work without any signal.",
+  "posterAtSeconds": 1,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "The cut wire"
+    },
+    {
+      "at": 9.6,
+      "title": "They met once"
+    },
+    {
+      "at": 19.6,
+      "title": "Seconds since 1970"
+    },
+    {
+      "at": 30.6,
+      "title": "The machine"
+    },
+    {
+      "at": 39.8,
+      "title": "Same code"
+    },
+    {
+      "at": 48.5,
+      "title": "Grab and fly"
+    },
+    {
+      "at": 53.1,
+      "title": "Check your clock"
+    },
+    {
+      "at": 59.2,
+      "title": "Two tricks that work"
+    },
+    {
+      "at": 71.5,
+      "title": "Better than SMS"
+    }
+  ],
+  "seo": {
+    "title": "How Authenticator App Codes Work Offline",
+    "description": "Why does your authenticator app work without internet? The shared secret, the 30-second clock and TOTP in plain words, plus two real risks.",
+    "keywords": [
+      "how authenticator app works",
+      "totp explained",
+      "authenticator code offline",
+      "2fa code not working",
+      "authenticator vs sms",
+      "setup qr code security",
+      "time based one time password"
+    ]
+  },
+  "faq": [
+    {
+      "question": "How can an authenticator app work without internet?",
+      "answer": "The app already has a secret from the setup QR code, and it knows the time. It calculates the code from these two, and the website does the same."
+    },
+    {
+      "question": "Why does my authenticator code keep failing?",
+      "answer": "Most often the clock on the phone is wrong. Set the time to automatic. A few seconds do not matter, but minutes do."
+    },
+    {
+      "question": "Is an authenticator app safer than SMS?",
+      "answer": "Yes, in most cases. The code never travels over the phone network, so a stolen phone number does not help a thief. A fake page can still catch both."
+    },
+    {
+      "question": "Can I take a screenshot of the setup QR code?",
+      "answer": "Better not. The secret is inside it, and anyone who gets the picture can create your codes. Keep the backup codes in a safe place instead."
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 1,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "The cut wire"
+      },
+      {
+        "at": 9.6,
+        "title": "They met once"
+      },
+      {
+        "at": 20.7,
+        "title": "Seconds since 1970"
+      },
+      {
+        "at": 34,
+        "title": "The machine"
+      },
+      {
+        "at": 45.1,
+        "title": "Same code"
+      },
+      {
+        "at": 53.1,
+        "title": "Grab and fly"
+      },
+      {
+        "at": 58.8,
+        "title": "Check your clock"
+      },
+      {
+        "at": 66,
+        "title": "Two tricks that work"
+      },
+      {
+        "at": 80.2,
+        "title": "Better than SMS"
+      }
+    ]
+  }
+}
