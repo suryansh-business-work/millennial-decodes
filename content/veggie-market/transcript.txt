@@ -1,0 +1,17 @@
+Pea bought eight tomatoes in one second. From two sellers she will never meet. Swap tomatoes for shares, and that's the stock market. So who's hiding under these bags?
+
+It starts with one tap. Eight tomatoes, up to forty one each. Pea's so excited, she taps three times. Same key on every tap, so it's still one order.
+
+First, her broker locks three hundred and twenty eight rupees. So she can't spend it twice.
+
+Then a private road takes her order to the exchange.
+
+Inside, two lists. Buyers here, sellers there. Highest buyer on top. Cheapest seller on top.
+
+Judge Pumpkin is the matching engine. Forty two rupees? Too expensive. Next! Two sellers want forty. Carrot has more, and he's louder. But Beet came first, so Beet sells first. Three from Beet, five from Carrot. Sold!
+
+Pea offered forty one, but pays forty. Eight rupees come back. And the names? Neither side ever sees them.
+
+Her app says done. But the tomatoes haven't moved. They arrive next trading day. That's T plus one. A clearing house in between guarantees the deal.
+
+Next evening, two neighbours complain. A stranger bought our tomatoes! So she did meet them. She'll just never know. Your turn. Nine tomatoes, on sale at forty. You want twelve, up to forty one. What happens? Follow for more system design, made simple.

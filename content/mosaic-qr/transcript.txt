@@ -1,0 +1,17 @@
+Crunch. Rubble just put his foot through a giant QR code. There's a big hole. And the door still opens. How can it read a code with a piece missing?
+
+First, it looks for these three corner guards. The empty corner tells it which way is up. So turn it, tilt it. Doesn't matter.
+
+Next, the ruler. A dotted line between the guards. Dark, light, dark, light. It shows where every tile belongs.
+
+Then it reads. Dark is one, light is zero. One, zero, one, and then, the hole.
+
+But Tessa hid spare tiles in this floor. Three, plus five, plus a lost one. The spare says: twelve. So the lost one was four. Real codes use harder maths, called Reed-Solomon.
+
+Now Rubble thinks it's unbreakable. So he dances. Even the toughest QR only repairs about thirty percent. One stomp too many, and the door stays shut.
+
+Tessa fixes it, and Rubble runs in for the treasure. But there's only a sign: Tile Shop. That's all a QR holds. Some text, often an address.
+
+The payment QR in the shop? No money inside, only who gets paid. So read the name before you pay. And you never scan to receive money.
+
+Rubble builds Tessa a new code. Then he trips. Crunch. It still scans. Pause, try it, and tell me what it says. Follow for more system design, made simple.

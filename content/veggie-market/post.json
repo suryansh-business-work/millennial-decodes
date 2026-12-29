@@ -1,0 +1,138 @@
+{
+  "videoFolder": "2027-01-20 - Video 24 - Veggie Market (Stock Order Matching)",
+  "title": "Who actually sold you that share?",
+  "slug": "how-stock-orders-are-matched",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "Pea buys eight tomatoes in one second from two sellers she will never meet. Swap tomatoes for shares, and you have the stock market: order book, matching engine and T+1.",
+  "category": "How Things Work",
+  "tags": [
+    "Stock Market",
+    "System Design",
+    "Finance",
+    "Matching Engine",
+    "Settlement"
+  ],
+  "featured": false,
+  "takeaways": [
+    "One key per order means three taps still make one order.",
+    "The broker blocks the highest possible cost before the order leaves.",
+    "The order book is two sorted lists: best buyers and best sellers on top.",
+    "The better price goes first. At the same price, the earlier order does.",
+    "The goods arrive on the next trading day, and a clearing house guarantees the deal."
+  ],
+  "social": {},
+  "videoTitle": "She bought from two sellers she will never meet",
+  "videoDescription": "Pea buys tomatoes, Judge Pumpkin decides who sells. How a stock order is matched, explained in a vegetable market. Education only, not investment advice.",
+  "posterAtSeconds": 1,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "Eight tomatoes"
+    },
+    {
+      "at": 10.2,
+      "title": "One tap, three taps"
+    },
+    {
+      "at": 20.2,
+      "title": "The locked jar"
+    },
+    {
+      "at": 25.5,
+      "title": "A private road"
+    },
+    {
+      "at": 28.6,
+      "title": "The order book"
+    },
+    {
+      "at": 35.9,
+      "title": "Judge Pumpkin"
+    },
+    {
+      "at": 50.8,
+      "title": "Eight rupees back"
+    },
+    {
+      "at": 57.7,
+      "title": "T plus one"
+    },
+    {
+      "at": 67,
+      "title": "Your turn"
+    }
+  ],
+  "seo": {
+    "title": "How Stock Orders Are Matched, Simply Explained",
+    "description": "What happens after you tap Buy? Order book, matching engine, price-time priority and T+1 settlement, explained with tomatoes.",
+    "keywords": [
+      "how stock orders are matched",
+      "order book explained",
+      "matching engine",
+      "price time priority",
+      "t+1 settlement",
+      "limit order",
+      "clearing house"
+    ]
+  },
+  "faq": [
+    {
+      "question": "What is an order book?",
+      "answer": "It is a pair of sorted lists for one share. One shows what buyers offer, the other what sellers ask, with the best prices on top."
+    },
+    {
+      "question": "What is price-time priority?",
+      "answer": "The order with the better price is served first. If two orders have the same price, the one that came earlier is served first."
+    },
+    {
+      "question": "What does T+1 mean?",
+      "answer": "Trade day plus one. Shares and money change hands on the next trading day after the trade."
+    },
+    {
+      "question": "Can I see who sold me a share?",
+      "answer": "No. You see the price and the quantity, but not the name of the other side, and they do not see yours."
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 1,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Eight tomatoes"
+      },
+      {
+        "at": 12.1,
+        "title": "One tap, three taps"
+      },
+      {
+        "at": 22,
+        "title": "The locked jar"
+      },
+      {
+        "at": 27.7,
+        "title": "A private road"
+      },
+      {
+        "at": 31.3,
+        "title": "The order book"
+      },
+      {
+        "at": 39,
+        "title": "Judge Pumpkin"
+      },
+      {
+        "at": 55.3,
+        "title": "Eight rupees back"
+      },
+      {
+        "at": 63,
+        "title": "T plus one"
+      },
+      {
+        "at": 72.7,
+        "title": "Your turn"
+      }
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "videoFolder": "2027-01-19 - Video 23 - Mosaic Temple (QR Codes)",
+  "title": "Why a torn QR code still scans",
+  "slug": "how-qr-codes-work-when-damaged",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "A clumsy golem puts his foot through a giant QR code, and the door still opens. How three corners, a dotted ruler and some spare tiles make it work, and what a payment QR really holds.",
+  "category": "How Things Work",
+  "tags": [
+    "QR Code",
+    "Error Correction",
+    "UPI",
+    "Everyday Tech",
+    "Scam Safety"
+  ],
+  "featured": false,
+  "takeaways": [
+    "The three big corner squares let a camera find the code and tell which way is up.",
+    "A dotted line between the corners works as a ruler for the grid.",
+    "Spare data is hidden in the code, so missing parts can be calculated.",
+    "Even the toughest level repairs only about 30 percent.",
+    "A payment QR holds no money, only who gets paid. Read the name, and never scan to receive money."
+  ],
+  "social": {},
+  "videoTitle": "He broke the QR code, and it still opened",
+  "videoDescription": "Rubble the golem steps through a giant QR code. Tessa the gecko shows how it can still be read, and where the limit is.",
+  "posterAtSeconds": 1,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "Crunch"
+    },
+    {
+      "at": 9.2,
+      "title": "Three guards"
+    },
+    {
+      "at": 16.7,
+      "title": "The ruler"
+    },
+    {
+      "at": 24.1,
+      "title": "One and zero"
+    },
+    {
+      "at": 30.9,
+      "title": "Spare tiles"
+    },
+    {
+      "at": 43.1,
+      "title": "How much is too much?"
+    },
+    {
+      "at": 53,
+      "title": "Behind the door"
+    },
+    {
+      "at": 62.5,
+      "title": "The payment QR"
+    },
+    {
+      "at": 71,
+      "title": "The last crash"
+    }
+  ],
+  "seo": {
+    "title": "How QR Codes Work, Even When Damaged",
+    "description": "Why does a torn or dirty QR code still scan? Finder patterns, timing lines and error correction in plain words, plus how to stay safe when you pay.",
+    "keywords": [
+      "how qr codes work",
+      "damaged qr code",
+      "qr code error correction",
+      "reed solomon",
+      "finder pattern",
+      "qr code 30 percent",
+      "upi qr code safety"
+    ]
+  },
+  "faq": [
+    {
+      "question": "Why does a QR code work when a part is missing?",
+      "answer": "It stores spare data next to the message. If some parts can not be read, the phone calculates them from the rest."
+    },
+    {
+      "question": "How much of a QR code can be damaged?",
+      "answer": "It depends on the level chosen when the code was made: about 7, 15, 25 or 30 percent of the data. The big corner squares should stay readable."
+    },
+    {
+      "question": "Why are there three big squares in a QR code?",
+      "answer": "They help the camera to find the code. Because the fourth corner is different, the phone also knows which way is up."
+    },
+    {
+      "question": "Do I have to scan a QR code to receive money on UPI?",
+      "answer": "No. Scanning and typing your UPI PIN sends money. If somebody asks you to do it to receive a payment, it is a scam."
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 1,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Crunch"
+      },
+      {
+        "at": 9.9,
+        "title": "Three guards"
+      },
+      {
+        "at": 18.7,
+        "title": "The ruler"
+      },
+      {
+        "at": 27.1,
+        "title": "One and zero"
+      },
+      {
+        "at": 34.5,
+        "title": "Spare tiles"
+      },
+      {
+        "at": 48.2,
+        "title": "How much is too much?"
+      },
+      {
+        "at": 58.7,
+        "title": "Behind the door"
+      },
+      {
+        "at": 68,
+        "title": "The payment QR"
+      },
+      {
+        "at": 79,
+        "title": "The last crash"
+      }
+    ]
+  }
+}
