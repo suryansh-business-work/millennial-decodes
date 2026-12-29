@@ -1,0 +1,17 @@
+One of these lights just blinked. You missed it. Somebody's hiding out there. He's never lost at hide and seek.
+
+A black beetle, on a black night. But when he crosses a firefly, the light drops a little. That's a transit. Planets do it to stars, too.
+
+So Iris picks one light, and draws a dot every half hour. NASA's Kepler telescope did that for over 150,000 stars.
+
+But a planet like Earth blocks about one part in ten thousand. And starlight wobbles. Can you see the dip? Me neither.
+
+Professor Glow has a trick. Fold it. The beetle flies in circles, so he's always back after the same time. Cut the strip there, stack the pieces, take the average. The wobble cancels out. The dip stays. Got you!
+
+Careful. Two stars can cover each other, too. A planet's dip is a U, flat at the bottom. Two stars often make a V.
+
+Thousands of dips to check? That's a job for AI. It slides small windows along the line. Edges first, then the whole shape. Then it scores the dip, from zero to one.
+
+In 2017, it caught a planet that everyone had missed. Kepler 90 i, number eight around its star. Astronomers checked. Nobody has ever seen it. Only the dip.
+
+And the beetle? He wants a rematch. What would you name him? Follow for more system design, made simple.

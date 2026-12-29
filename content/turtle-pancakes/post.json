@@ -1,0 +1,138 @@
+{
+  "videoFolder": "2027-01-17 - Video 21 - Turtle Beach (Pancake Sorting)",
+  "title": "Six turtles, four flips, and how to prove \"impossible\"",
+  "slug": "pancake-sorting-turtle-puzzle",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "A bird bets it can sort a pile of turtles in four flips. A tiny turtle knows that nobody can, without trying once. The pancake sorting puzzle and the neat proof behind it.",
+  "category": "Brain Gym",
+  "tags": [
+    "Puzzle",
+    "Algorithms",
+    "Logic",
+    "Bill Gates",
+    "Maths"
+  ],
+  "featured": false,
+  "takeaways": [
+    "In pancake sorting, one flip turns over everything above the paddle.",
+    "Moving the biggest to its place each time always works, but it wastes flips.",
+    "Count the wrong gaps: places where two neighbours in the pile are not neighbours in size.",
+    "One flip changes only one gap, so five wrong gaps need at least five flips.",
+    "For a pile of 100, nobody knows how many flips the worst case needs."
+  ],
+  "social": {},
+  "videoTitle": "Four flips? Nobody can",
+  "videoDescription": "Skip the beach bird bets on four flips. Tiny Dot counts the gaps and proves it cannot be done. Pancake sorting, explained with six turtles.",
+  "posterAtSeconds": 4,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "The bet"
+    },
+    {
+      "at": 11.8,
+      "title": "One paddle, one rule"
+    },
+    {
+      "at": 18.5,
+      "title": "Nine flips"
+    },
+    {
+      "at": 27.6,
+      "title": "625 ways"
+    },
+    {
+      "at": 33.7,
+      "title": "Count the gaps"
+    },
+    {
+      "at": 43.4,
+      "title": "One flip, one gap"
+    },
+    {
+      "at": 55,
+      "title": "Done in five"
+    },
+    {
+      "at": 66.4,
+      "title": "Nastier piles"
+    },
+    {
+      "at": 77.1,
+      "title": "Skip pays up"
+    }
+  ],
+  "seo": {
+    "title": "Pancake Sorting Explained With Six Turtles",
+    "description": "What is pancake sorting? A simple proof that a pile needs at least five flips, the way to do it in five, and the paper Bill Gates wrote about it.",
+    "keywords": [
+      "pancake sorting",
+      "pancake sorting problem",
+      "pancake flipping puzzle",
+      "bill gates pancake paper",
+      "lower bound proof",
+      "prefix reversal",
+      "pancake sorting algorithm"
+    ]
+  },
+  "faq": [
+    {
+      "question": "What is pancake sorting?",
+      "answer": "It is a puzzle about putting a pile in order of size with one move only: you turn over everything above a chosen point. The question is how few flips you need."
+    },
+    {
+      "question": "How do you know the minimum number of flips?",
+      "answer": "Count the places where two touching items are not neighbours in size, including the bottom item and the ground. One flip can repair only one of them, so you need at least that many flips."
+    },
+    {
+      "question": "Did Bill Gates really write a paper on this?",
+      "answer": "Yes. In 1979 he and Christos Papadimitriou published \"Bounds for Sorting by Prefix Reversal\", which gave a limit on how many flips a pile can need."
+    },
+    {
+      "question": "How many flips does the worst pile need?",
+      "answer": "The exact number is known only for small piles. For six items it is seven, and for nineteen it is twenty-two. For a hundred, only a range is known."
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 4,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "The bet"
+      },
+      {
+        "at": 10.8,
+        "title": "One paddle, one rule"
+      },
+      {
+        "at": 17,
+        "title": "Nine flips"
+      },
+      {
+        "at": 25.9,
+        "title": "625 ways"
+      },
+      {
+        "at": 32.2,
+        "title": "Count the gaps"
+      },
+      {
+        "at": 41.2,
+        "title": "One flip, one gap"
+      },
+      {
+        "at": 52.7,
+        "title": "Done in five"
+      },
+      {
+        "at": 66.4,
+        "title": "Nastier piles"
+      },
+      {
+        "at": 78.8,
+        "title": "Skip pays up"
+      }
+    ]
+  }
+}

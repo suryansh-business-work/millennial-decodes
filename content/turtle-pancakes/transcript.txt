@@ -1,0 +1,17 @@
+Six turtles. One paddle. One very bad bet. Skip says he'll sort this pile in four flips. Tiny Dot, up on top, says nobody can. Loser carries everyone to the sea.
+
+The job? Smallest on top, biggest at the bottom. Slide the paddle in, and everything above it turns over.
+
+So Skip flips the biggest to the top, then to the bottom. Then the next one. Nine flips. Sorted, but very dizzy.
+
+Bad luck? Four flips can go 625 ways. Dot doesn't try a single one.
+
+She counts gaps. Three next to four? Good gap. One next to five? Wrong gap. The sand counts too. It wants the biggest. Five wrong gaps.
+
+Now flip. The ones that turn keep their neighbours. Only the gap at the paddle can change. So five wrong gaps need five flips, at least. Four was impossible. That's a lower bound.
+
+Can five be done? Take the top turtle, find the next size up, and flip right above it. Again. Again. Biggest on top? Flip them all. And five! Nobody can beat that.
+
+Some piles are nastier, and need even more. Young Bill Gates studied this puzzle. His paper came out in 1979. And the worst pile of a hundred? Still unknown.
+
+So Skip pays up. Until somebody sneezes. New pile. How many wrong gaps do you count? Follow for more system design, made simple.

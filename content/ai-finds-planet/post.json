@@ -1,0 +1,139 @@
+{
+  "videoFolder": "2027-01-18 - Video 22 - Firefly Valley (AI Finds a Planet)",
+  "title": "The planet nobody has seen, and the AI that found it",
+  "slug": "how-ai-found-a-hidden-planet",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "A black beetle hides in the dark until he crosses a light. That is how we find planets around other stars, and how a small neural network found one that people had missed.",
+  "category": "AI",
+  "tags": [
+    "Space",
+    "Neural Networks",
+    "Kepler",
+    "NASA",
+    "Astronomy"
+  ],
+  "featured": false,
+  "takeaways": [
+    "A planet that passes in front of its star makes the star a little darker. That is a transit.",
+    "An Earth in front of a Sun blocks only about one part in 10,000 of the light.",
+    "Cut the data into laps and stack them: the random wobble cancels and the dip stays.",
+    "A planet usually makes a U-shaped dip. Two stars often make a V.",
+    "In 2017 a small neural network pointed to Kepler-90 i, and astronomers confirmed it."
+  ],
+  "social": {},
+  "videoTitle": "He never lost at hide and seek, until now",
+  "videoDescription": "Iris the moth and Professor Glow catch a beetle they cannot see. The same trick, plus a small AI, found the planet Kepler-90 i.",
+  "posterAtSeconds": 4,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "One light blinked"
+    },
+    {
+      "at": 7,
+      "title": "The transit"
+    },
+    {
+      "at": 16.1,
+      "title": "A dot every half hour"
+    },
+    {
+      "at": 23.8,
+      "title": "Too much wobble"
+    },
+    {
+      "at": 31.7,
+      "title": "Fold the strip"
+    },
+    {
+      "at": 45.7,
+      "title": "Planet or two stars?"
+    },
+    {
+      "at": 54.8,
+      "title": "The AI reads the line"
+    },
+    {
+      "at": 65.8,
+      "title": "Kepler-90 i"
+    },
+    {
+      "at": 77.4,
+      "title": "Rematch"
+    }
+  ],
+  "seo": {
+    "title": "How AI Found a Hidden Planet: Kepler-90 i",
+    "description": "How do we find planets we cannot see? Transits, light curves and phase folding in plain words, and how a neural network found Kepler-90 i.",
+    "keywords": [
+      "kepler-90i",
+      "how ai finds planets",
+      "transit method",
+      "exoplanet detection",
+      "light curve",
+      "phase folding",
+      "neural network exoplanet",
+      "kepler space telescope"
+    ]
+  },
+  "faq": [
+    {
+      "question": "How do astronomers find planets they cannot see?",
+      "answer": "Mostly by watching the star. If a planet passes in front of it, the star gets slightly darker, and this repeats after every orbit."
+    },
+    {
+      "question": "What is Kepler-90 i?",
+      "answer": "It is a hot, rocky planet around the star Kepler-90. It goes around once every 14.4 days and was announced by NASA in December 2017 as the eighth planet found in that system."
+    },
+    {
+      "question": "Did AI discover the planet alone?",
+      "answer": "No. A neural network picked out a weak signal in data from the Kepler telescope. Two researchers then checked other explanations before it was accepted as a planet."
+    },
+    {
+      "question": "Is there a photo of Kepler-90 i?",
+      "answer": "No. It is known only from the light it blocks. The pictures you see online are drawings."
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 4,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "One light blinked"
+      },
+      {
+        "at": 7.1,
+        "title": "The transit"
+      },
+      {
+        "at": 17,
+        "title": "A dot every half hour"
+      },
+      {
+        "at": 25.5,
+        "title": "Too much wobble"
+      },
+      {
+        "at": 34.3,
+        "title": "Fold the strip"
+      },
+      {
+        "at": 48.9,
+        "title": "Planet or two stars?"
+      },
+      {
+        "at": 57.7,
+        "title": "The AI reads the line"
+      },
+      {
+        "at": 68.4,
+        "title": "Kepler-90 i"
+      },
+      {
+        "at": 81.4,
+        "title": "Rematch"
+      }
+    ]
+  }
+}
