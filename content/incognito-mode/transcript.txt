@@ -1,0 +1,15 @@
+The perfect crime. He closed the private window, and swept away every footprint. Well. Every footprint at his own door. The rest of the snow still remembers.
+
+So Detective Hare starts at the far end. The website. It saw an internet address walk in. Then he logged in, so it got a name, too.
+
+Next, the road. His internet provider carried every step. The page itself was locked. That's HTTPS. But the site's name usually hangs outside the lock.
+
+Same story at the Wi-Fi router. On office Wi-Fi, the admin may even see that name.
+
+Then the prints go indoors, to his own computer. It can remember site addresses. That's the DNS cache. Private mode doesn't clear it. And the receipt he downloaded? Still in the folder.
+
+Five places, five prints. What did private mode clean? Only the sixth. His browser. Close every private window, and history and cookies are gone. The trail ends at his door. Open up, Fennec!
+
+Inside? Balloons, cake, and a brand new lantern. Oh. It was her birthday present. For that, private mode is great. It hides surprises from whoever shares your computer.
+
+It just can't hide you from the road. Case closed. Surprise ruined. Which print did you not expect? Follow for more system design, made simple.

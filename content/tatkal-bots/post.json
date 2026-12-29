@@ -96,5 +96,46 @@
       "question": "Do I need Aadhaar to book a Tatkal ticket online?",
       "answer": "Yes. Since July 2025 online Tatkal booking needs an account verified with Aadhaar and a one-time code. Rules can change, so check the official site before you travel."
     }
-  ]
+  ],
+  "hindi": {
+    "posterAtSeconds": 5.2,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "One second after ten"
+      },
+      {
+        "at": 12.1,
+        "title": "Two in three are bots"
+      },
+      {
+        "at": 24.7,
+        "title": "Watch the footprints"
+      },
+      {
+        "at": 42.1,
+        "title": "Count Snail is real"
+      },
+      {
+        "at": 50.8,
+        "title": "The music box"
+      },
+      {
+        "at": 63.7,
+        "title": "The hall opens early"
+      },
+      {
+        "at": 74.7,
+        "title": "A line you can see"
+      },
+      {
+        "at": 84.5,
+        "title": "Only our idea"
+      },
+      {
+        "at": 92.9,
+        "title": "The metronome"
+      }
+    ]
+  }
 }

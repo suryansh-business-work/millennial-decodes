@@ -1,0 +1,133 @@
+{
+  "videoFolder": "2027-01-07 - Video 11 - Snow Tracks (Incognito Mode)",
+  "title": "Five footprints your private window leaves behind",
+  "slug": "what-incognito-mode-does-not-hide",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "A private window forgets your history and your cookies. The website, your provider, the Wi-Fi and even your own computer may still remember. A detective hare follows the trail.",
+  "category": "How Things Work",
+  "tags": [
+    "Privacy",
+    "Incognito Mode",
+    "HTTPS",
+    "DNS",
+    "Browser",
+    "Everyday Tech"
+  ],
+  "featured": false,
+  "takeaways": [
+    "Private mode cleans one place, your browser: history and cookies are gone when the last private window is closed.",
+    "The website sees your internet address, and your name as soon as you log in.",
+    "Your provider and the owner of the Wi-Fi usually see the name of the site, but not the page.",
+    "Downloads stay, and the computer can remember addresses in its DNS cache.",
+    "It is made for one thing: hiding something from the next person at the same computer."
+  ],
+  "social": {},
+  "videoTitle": "He closed the private window. The snow still remembers.",
+  "videoDescription": "Fennec sweeps away his footprints, and Detective Hare follows the trail from the website back to his door. Five prints, one clean place, and a surprise.",
+  "posterAtSeconds": 0.9,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "The perfect crime"
+    },
+    {
+      "at": 10,
+      "title": "The website"
+    },
+    {
+      "at": 18.8,
+      "title": "The road"
+    },
+    {
+      "at": 28.9,
+      "title": "The Wi-Fi"
+    },
+    {
+      "at": 34.9,
+      "title": "Your own computer"
+    },
+    {
+      "at": 45.9,
+      "title": "What private mode cleans"
+    },
+    {
+      "at": 57.7,
+      "title": "The surprise"
+    },
+    {
+      "at": 68.2,
+      "title": "Case closed"
+    }
+  ],
+  "seo": {
+    "title": "What incognito mode hides, and what it does not",
+    "description": "Private browsing clears history and cookies on your device. See who can still know where you were: websites, your provider, the Wi-Fi and your own PC.",
+    "keywords": [
+      "what does incognito mode hide",
+      "is incognito mode really private",
+      "can wifi owner see incognito history",
+      "private browsing explained",
+      "dns cache"
+    ]
+  },
+  "faq": [
+    {
+      "question": "Can my internet provider see what I do in incognito mode?",
+      "answer": "It can usually see the names of the sites you visit, but not the pages, because HTTPS locks the content. Private mode makes no difference here."
+    },
+    {
+      "question": "Can the owner of the Wi-Fi see my incognito history?",
+      "answer": "Not the history in your browser. But the router can see the names of the sites, and on office or hostel networks this is often kept in a log."
+    },
+    {
+      "question": "Does incognito mode delete downloads?",
+      "answer": "No. Files you download and bookmarks you save stay on your computer until you delete them yourself."
+    },
+    {
+      "question": "Is incognito mode the same as a VPN?",
+      "answer": "No. Private mode forgets things on your own device. A VPN hides from your provider and the Wi-Fi which sites you visit, but then the VPN company can see it instead."
+    },
+    {
+      "question": "What is private mode good for?",
+      "answer": "For everything the next person at the same computer should not see, for logging in on somebody else's computer, and for using two accounts at the same time."
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 0.9,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "The perfect crime"
+      },
+      {
+        "at": 11.2,
+        "title": "The website"
+      },
+      {
+        "at": 20.7,
+        "title": "The road"
+      },
+      {
+        "at": 33.2,
+        "title": "The Wi-Fi"
+      },
+      {
+        "at": 39.5,
+        "title": "Your own computer"
+      },
+      {
+        "at": 53.1,
+        "title": "What private mode cleans"
+      },
+      {
+        "at": 67.5,
+        "title": "The surprise"
+      },
+      {
+        "at": 81.2,
+        "title": "Case closed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "videoFolder": "2027-01-09 - Video 13 - Caravan of Stars (How GPS Works)",
+  "title": "Your blue dot needs four satellites, Einstein and a black hole",
+  "slug": "how-gps-finds-you",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "Your phone finds you by listening, not by sending. How a delay becomes a distance, why three satellites are not enough, and what a quasar has to do with the way to the well.",
+  "category": "How Things Work",
+  "tags": [
+    "GPS",
+    "Satellites",
+    "Relativity",
+    "Space",
+    "Maps",
+    "Everyday Tech"
+  ],
+  "featured": false,
+  "takeaways": [
+    "Satellites say where they are and what time it is. Your phone only listens and sends nothing back.",
+    "The delay of the message times the speed of light is the distance to the satellite.",
+    "Three distances give a place. The fourth satellite corrects the cheap clock in your phone.",
+    "Clocks in orbit run about 38 microseconds a day ahead, so they are built to tick a little slowly.",
+    "Far away quasars serve as fixed points to measure how the Earth is turned."
+  ],
+  "social": {},
+  "videoTitle": "This camel has a perfect map, and she is completely lost",
+  "videoDescription": "Orin the gecko bets his hat that he can find Saffi the camel by listening to the sky. GPS with circles in the sand, a cactus, Einstein and a quasar.",
+  "posterAtSeconds": 1,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "Lost with a perfect map"
+    },
+    {
+      "at": 9.7,
+      "title": "The sky never stops talking"
+    },
+    {
+      "at": 18.6,
+      "title": "Delay becomes distance"
+    },
+    {
+      "at": 24.3,
+      "title": "Three circles"
+    },
+    {
+      "at": 32.9,
+      "title": "The cactus and the cheap clock"
+    },
+    {
+      "at": 41.5,
+      "title": "Einstein's twist"
+    },
+    {
+      "at": 54.4,
+      "title": "The ground moves"
+    },
+    {
+      "at": 62.2,
+      "title": "The quasar"
+    },
+    {
+      "at": 72.1,
+      "title": "The blue dot"
+    }
+  ],
+  "seo": {
+    "title": "How GPS works, explained simply with a lost camel",
+    "description": "How your phone turns satellite signals into a blue dot: delay, distance, why you need four satellites, and why GPS needs relativity and quasars.",
+    "keywords": [
+      "how gps works",
+      "why gps needs 4 satellites",
+      "gps relativity 38 microseconds",
+      "trilateration explained",
+      "does gps work without internet"
+    ]
+  },
+  "faq": [
+    {
+      "question": "Does GPS work without internet?",
+      "answer": "Yes. Your phone only has to receive the satellites. Without internet the map may be missing, so download it before you go somewhere remote."
+    },
+    {
+      "question": "Why does GPS need four satellites?",
+      "answer": "Three distances are enough for the place. But the clock in your phone is not exact, and this error is a fourth unknown. The fourth satellite makes it possible to correct it."
+    },
+    {
+      "question": "Can GPS satellites track me?",
+      "answer": "No. They only send. Your phone works out the position by itself. Somebody else can only see it if an app on your phone passes it on."
+    },
+    {
+      "question": "What does relativity have to do with GPS?",
+      "answer": "Clocks in orbit run about 38 microseconds a day ahead of clocks on the ground. Without a correction the distances would be wrong by more than 11 kilometres after one day."
+    },
+    {
+      "question": "Why is my blue dot in the wrong place?",
+      "answer": "Often the signal has bounced off a building or is weak indoors. A detour makes it arrive later, and for your phone later means further away."
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 1,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Lost with a perfect map"
+      },
+      {
+        "at": 10.7,
+        "title": "The sky never stops talking"
+      },
+      {
+        "at": 21.2,
+        "title": "Delay becomes distance"
+      },
+      {
+        "at": 27.3,
+        "title": "Three circles"
+      },
+      {
+        "at": 37.8,
+        "title": "The cactus and the cheap clock"
+      },
+      {
+        "at": 49.6,
+        "title": "Einstein's twist"
+      },
+      {
+        "at": 66.2,
+        "title": "The ground moves"
+      },
+      {
+        "at": 74.6,
+        "title": "The quasar"
+      },
+      {
+        "at": 85.7,
+        "title": "The blue dot"
+      }
+    ]
+  }
+}

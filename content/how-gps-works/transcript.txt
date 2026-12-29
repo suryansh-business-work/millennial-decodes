@@ -1,0 +1,17 @@
+This camel has a perfect map. And she's completely lost. The well's on it. Saffi isn't. Orin bets his hat he can find her by listening to the sky.
+
+Satellites up there never stop talking. Each one says where it is, and the exact time. Your phone sends nothing back. It just listens.
+
+The message arrives a tiny bit late. That delay, times the speed of light, is your distance.
+
+So draw a circle around lamp one. Saffi's somewhere on it. Lamp two leaves two spots. Lamp three picks one.
+
+But the dot lands on a cactus, thirty meters off. Blame your phone's cheap clock. A fourth satellite spots the error and fixes it.
+
+Now it gets weird. Up there, time itself runs faster. 38 microseconds a day, just as Einstein predicted. Ignore it, and tomorrow your map is ten kilometers off. So those clocks are built to tick slightly slow.
+
+And the ground won't sit still. Earth's spin changes, continents drift. So you need something that looks perfectly still.
+
+A quasar. A giant black hole, feasting, billions of light years away. Telescopes far apart time its signal to see how Earth has turned.
+
+All that, for one blue dot. And there's Saffi. Right beside the well. The whole time. Go check the first second. Orin wins. She eats the hat anyway. Follow for more system design, made simple.
