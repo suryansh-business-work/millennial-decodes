@@ -9,7 +9,7 @@ import { act, useData } from '../api';
 import { Choice, Form, Num, Text, Toggle, Words } from '../fields';
 import { PROFILES, filled } from '../names';
 import { usePanel } from '../panel';
-import { list, number, profileRules, text } from '../rules';
+import { number, profileRules, text } from '../rules';
 import { A, Bones, Card, Hint, Page, Trouble } from '../ui';
 
 type Part = { s: any; save(v: object): Promise<void> };

@@ -72,8 +72,14 @@ jobs:
           install -m 600 /dev/null ~/.ssh/deploy
           printf '%s\n' "$KEY" > ~/.ssh/deploy
           printf 'blog %s\n' "$HOST_KEY" > ~/.ssh/known_hosts
-          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes -o HostKeyAlias=blog -o StrictHostKeyChecking=yes \
-            -o ConnectTimeout=20 -o ConnectionAttempts=3 -o ServerAliveInterval=15 "root@$HOST" "release $DIGEST"
+          server() { ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes -o HostKeyAlias=blog -o StrictHostKeyChecking=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 "root@$HOST" "$@"; }
+          # The way to the server is sometimes cut for a minute. Ask until it answers (it refuses "hello" with code 2), then release once.
+          for try in $(seq 10); do
+            code=0; server hello 2>/tmp/ssh.log || code=$?
+            [ $code = 255 ] || break
+            echo "No connection, try $try of 10: $(tail -n 1 /tmp/ssh.log)"; sleep 20
+          done
+          server "release $DIGEST"
         env:
           KEY: ${{ secrets.VPS_SSH_KEY }}
           HOST: ${{ secrets.VPS_HOST }}
