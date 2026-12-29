@@ -1,0 +1,17 @@
+A blanket just landed at her door. Eight minutes! But this delivery didn't start eight minutes ago. It started last week. So let's rewind the clock.
+
+Just before the door, Dot's running. But only from around the corner. That's a dark store: no shoppers, just online orders.
+
+Inside, nobody searches. Every item has its spot, and the app shows the way.
+
+And before that? Six blankets. One gets her name, so nobody else can buy it. Everyone else now sees five.
+
+One second after her tap: which store should send it? Not the closest one. There's a stream in between, and the bridge is far. So every store gets a line around the homes it can reach in time: a geofence.
+
+Hundreds of lines to check? Too slow. So cut the map into squares. In her square, only three stores are left to check.
+
+And now, the real trick. Last week. Granny Mite studies old orders, and the weather. Cold nights coming? Blankets! They move in early, plus a few extra, in case she's wrong. So the long trip was already done.
+
+But what if one blanket is left, and two neighbours tap in the same second? Check and take, in one single step. First tap gets it. The other sees: sold out.
+
+Next night, she wants a pillow. It's already around the corner. Granny guessed. What do you order at midnight? Follow for more system design, made simple.

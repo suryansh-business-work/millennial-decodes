@@ -1,0 +1,17 @@
+Two eggs, thirty-six windows. Eight drops are always enough. Why? The job: find the highest window where a clay egg survives the fall. It lands safe? Use it again. It cracks? Gone.
+
+Sounds easy, until you meet Jinx. He's pure bad luck. He always picks the answer that hurts you most.
+
+So Ember starts in the middle, window eighteen. Crack. One egg left. Now she has to crawl up from window one. Worst case, that's eighteen drops.
+
+Okay, equal steps. Six, twelve, eighteen, all the way up. Jinx just waits until the top. Eleven drops.
+
+Here's the trick. Say you only get eight drops. Every safe landing uses one up. So each jump has to shrink by one.
+
+First drop, window eight. It cracks? Seven windows below, seven drops left. It survives? Jump seven, to fifteen. Cracks there? Six windows, six drops. Still eight.
+
+Then six, five, four, three, two, one. Stack the jumps and you get a staircase. Exactly thirty-six windows. Zap any window you like, Jinx. It's never more than eight.
+
+Now try a hundred. Thirteen jumps only reach ninety-one. Fourteen reach a hundred and five. So, fourteen drops. Coders call it worst case thinking. Don't hope for luck. Plan for Jinx.
+
+Jinx did smash the last egg. With his own head. Two hundred windows. How many drops? Tell me in the comments. Follow for more system design, made simple.

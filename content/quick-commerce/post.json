@@ -1,0 +1,141 @@
+{
+  "videoFolder": "2027-01-12 - Video 16 - Ant Colony (Quick Commerce)",
+  "title": "Your eight minute delivery started last week",
+  "slug": "how-quick-commerce-delivers-in-minutes",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "A blanket arrives eight minutes after the tap. We run the clock backwards: the dark store around the corner, the crooked line on the map, one reserved blanket, and a granny who guessed.",
+  "category": "System Design",
+  "tags": [
+    "Quick Commerce",
+    "Dark Stores",
+    "Geofencing",
+    "System Design",
+    "Databases",
+    "Everyday Tech"
+  ],
+  "featured": false,
+  "takeaways": [
+    "Fast delivery is mostly early delivery: the goods were brought near you days before.",
+    "A dark store has no shoppers. Every item has a fixed place, so nobody has to search.",
+    "The closest store is not always the right one. A geofence follows the roads, not the straight line.",
+    "Cutting the map into squares leaves only a few stores to check exactly.",
+    "Checking and taking the last item must be one single step, or it gets sold twice."
+  ],
+  "social": {},
+  "videoTitle": "A blanket in eight minutes? This ant started last week",
+  "videoDescription": "Dot the ant delivers a blanket in eight minutes, and we rewind the clock: dark store, geofence, map squares, a stock lock, and Granny Mite with her abacus.",
+  "posterAtSeconds": 0.6,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "Eight minutes?!"
+    },
+    {
+      "at": 8.6,
+      "title": "The dark store"
+    },
+    {
+      "at": 16.2,
+      "title": "Nobody searches"
+    },
+    {
+      "at": 22.3,
+      "title": "Her name on it"
+    },
+    {
+      "at": 29.2,
+      "title": "Which store?"
+    },
+    {
+      "at": 41.3,
+      "title": "Cut the map"
+    },
+    {
+      "at": 48.7,
+      "title": "Last week"
+    },
+    {
+      "at": 63.1,
+      "title": "One blanket, two taps"
+    },
+    {
+      "at": 74.3,
+      "title": "The pillow"
+    }
+  ],
+  "seo": {
+    "title": "How quick commerce delivers in minutes, explained simply",
+    "description": "Dark stores, geofences, spatial index, stock reservation and demand forecasts: how an order can reach your door in minutes, told by an ant.",
+    "keywords": [
+      "how quick commerce works",
+      "what is a dark store",
+      "geofence explained",
+      "spatial index",
+      "10 minute delivery system design"
+    ]
+  },
+  "faq": [
+    {
+      "question": "What is a dark store?",
+      "answer": "A small warehouse in the neighbourhood that looks like a closed shop. No customers come in, it only packs online orders."
+    },
+    {
+      "question": "How can an order arrive in a few minutes?",
+      "answer": "The item was already close to you. The companies estimate what an area will buy and move it to the nearby store days before."
+    },
+    {
+      "question": "What is a geofence?",
+      "answer": "A line on the map around the area a store can reach in time. It follows roads, bridges and barriers, so it is usually not a circle."
+    },
+    {
+      "question": "What happens when two people buy the last item at the same time?",
+      "answer": "The system checks and takes the item in one single step. The first order gets it, and the second one sees that it is sold out."
+    },
+    {
+      "question": "What is safety stock?",
+      "answer": "A few extra items on top of the expected demand, in case more people order than predicted."
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 0.6,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Eight minutes?!"
+      },
+      {
+        "at": 9.6,
+        "title": "The dark store"
+      },
+      {
+        "at": 19.4,
+        "title": "Nobody searches"
+      },
+      {
+        "at": 26.9,
+        "title": "Her name on it"
+      },
+      {
+        "at": 35.1,
+        "title": "Which store?"
+      },
+      {
+        "at": 50.4,
+        "title": "Cut the map"
+      },
+      {
+        "at": 58.7,
+        "title": "Last week"
+      },
+      {
+        "at": 76.7,
+        "title": "One blanket, two taps"
+      },
+      {
+        "at": 88.1,
+        "title": "The pillow"
+      }
+    ]
+  }
+}

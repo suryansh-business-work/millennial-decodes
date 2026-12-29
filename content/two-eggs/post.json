@@ -1,0 +1,140 @@
+{
+  "videoFolder": "2027-01-10 - Video 14 - Dragon Tower (Two Eggs Puzzle)",
+  "title": "Two eggs, 36 windows: why eight drops are always enough",
+  "slug": "two-eggs-puzzle-explained",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "A dragon, a tower, two clay eggs and a cloud made of bad luck. Why starting in the middle is a trap, and how a staircase solves one of the best known interview puzzles.",
+  "category": "Brain Gym",
+  "tags": [
+    "Puzzles",
+    "Algorithms",
+    "Worst Case",
+    "Coding Interview",
+    "Maths"
+  ],
+  "featured": false,
+  "takeaways": [
+    "A plan is only as good as its worst case, so imagine somebody who always picks the most unpleasant answer.",
+    "Halving is great when mistakes are free. With two eggs a mistake costs half of what you have.",
+    "A safe landing also uses up a drop, so each jump has to be one shorter than the last.",
+    "The jumps form a staircase: 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 36.",
+    "For any tower look for the smallest n with n(n+1)/2 at least as big as the number of floors."
+  ],
+  "social": {},
+  "videoTitle": "Two eggs, 36 windows, and a cloud that hates you",
+  "videoDescription": "Ember the dragon looks for the highest safe window with two clay eggs, while Jinx the cloud brings all the bad luck he can. The egg drop puzzle as a staircase.",
+  "posterAtSeconds": 2.4,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "Two eggs, 36 windows"
+    },
+    {
+      "at": 12.1,
+      "title": "Meet Jinx"
+    },
+    {
+      "at": 19.4,
+      "title": "Start in the middle?"
+    },
+    {
+      "at": 29.1,
+      "title": "Equal steps"
+    },
+    {
+      "at": 37,
+      "title": "Jumps that shrink"
+    },
+    {
+      "at": 44.9,
+      "title": "Window 8, then 15"
+    },
+    {
+      "at": 58.2,
+      "title": "The staircase"
+    },
+    {
+      "at": 71,
+      "title": "Now a hundred"
+    },
+    {
+      "at": 83.9,
+      "title": "Your turn"
+    }
+  ],
+  "seo": {
+    "title": "Two eggs puzzle explained with a dragon and a staircase",
+    "description": "The egg drop puzzle in plain words: why starting in the middle fails, why jumps shrink by one, and why 100 floors need 14 drops.",
+    "keywords": [
+      "two eggs puzzle",
+      "egg drop problem",
+      "2 eggs 100 floors",
+      "worst case thinking",
+      "triangular numbers"
+    ]
+  },
+  "faq": [
+    {
+      "question": "Why does the two eggs puzzle with 100 floors need 14 drops?",
+      "answer": "Because 14 + 13 + 12 and so on down to 1 is 105, which covers 100 floors. With 13 drops you only reach 91."
+    },
+    {
+      "question": "Why not start in the middle?",
+      "answer": "If the first egg breaks there, the other one has to test every floor below one by one. With 36 windows that can take 18 drops instead of 8."
+    },
+    {
+      "question": "Why does each jump get one floor shorter?",
+      "answer": "Every safe drop uses up one try. So the number of floors you may still have to check one by one has to shrink by one as well."
+    },
+    {
+      "question": "What is the formula for two eggs?",
+      "answer": "Find the smallest n for which n times (n + 1) divided by 2 is at least the number of floors. That n is the number of drops in the worst case."
+    },
+    {
+      "question": "What changes with more eggs?",
+      "answer": "You can take bigger risks. For 100 floors, three eggs need 9 drops, and with as many eggs as you like 7 are enough, by halving each time."
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 2.4,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Two eggs, 36 windows"
+      },
+      {
+        "at": 15.2,
+        "title": "Meet Jinx"
+      },
+      {
+        "at": 22.5,
+        "title": "Start in the middle?"
+      },
+      {
+        "at": 35.3,
+        "title": "Equal steps"
+      },
+      {
+        "at": 44.6,
+        "title": "Jumps that shrink"
+      },
+      {
+        "at": 54.3,
+        "title": "Window 8, then 15"
+      },
+      {
+        "at": 68.7,
+        "title": "The staircase"
+      },
+      {
+        "at": 82.1,
+        "title": "Now a hundred"
+      },
+      {
+        "at": 96.6,
+        "title": "Your turn"
+      }
+    ]
+  }
+}
