@@ -12,6 +12,6 @@ So can an empty tag sneak through too? Not for long. The gate never checks your 
 
 But out on the highway, the network is unreliable. So every lane keeps its own copy of the list. That's a cache. If the network dies, cars keep moving, and the records wait until it's back. The catch? A copy can be out of date. Your balance can hit zero, and the lane won't know yet.
 
-So NPCI, the network behind FASTag, set a one hour rule. Listed less than an hour before you crossed? The toll is valid, and you pay. Listed for more than an hour, and the gate still opened? The payment is rejected, and the toll takes the loss. But recharge within ten minutes of crossing, and it goes through after all.
+So NPCI, the network behind FASTag, set a one hour rule. Listed less than an hour before you crossed? The toll is valid, and you pay. Listed for more than an hour, and the gate still opened? The payment is rejected, and a notice can come to you later. But recharge within ten minutes of crossing, and it goes through after all.
 
 So next time, count the seconds until that text arrives, and tell me in the comments. Send this to the friend who thinks the toll was free. And follow for more system design, made simple.

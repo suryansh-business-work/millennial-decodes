@@ -64,7 +64,7 @@
       "title": "The one-hour rule"
     },
     {
-      "at": 118.4,
+      "at": 118.8,
       "title": "Your turn"
     }
   ],
@@ -113,31 +113,31 @@
         "title": "What FASTag does"
       },
       {
-        "at": 19.4,
+        "at": 21.5,
         "title": "The strict version"
       },
       {
-        "at": 38.1,
+        "at": 39.5,
         "title": "A tiny record in a queue"
       },
       {
-        "at": 54.8,
+        "at": 55.3,
         "title": "Sent twice, paid once"
       },
       {
-        "at": 77.8,
+        "at": 79.5,
         "title": "Can an empty tag get through?"
       },
       {
-        "at": 95,
+        "at": 97.4,
         "title": "When the network is gone"
       },
       {
-        "at": 114.4,
+        "at": 116.7,
         "title": "The one-hour rule"
       },
       {
-        "at": 136.1,
+        "at": 138.5,
         "title": "Your turn"
       }
     ]

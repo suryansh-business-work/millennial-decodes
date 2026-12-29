@@ -101,31 +101,31 @@
         "title": "The interview"
       },
       {
-        "at": 21,
+        "at": 21.1,
         "title": "Logging in: Redis"
       },
       {
-        "at": 39.5,
+        "at": 40.8,
         "title": "Search: Elasticsearch"
       },
       {
-        "at": 57.1,
+        "at": 58.2,
         "title": "The menu: MongoDB"
       },
       {
-        "at": 72.6,
+        "at": 73.6,
         "title": "Payment: Postgres"
       },
       {
-        "at": 94.2,
+        "at": 96.5,
         "title": "The courier map: Cassandra"
       },
       {
-        "at": 113,
+        "at": 117,
         "title": "Garlic bread: a vector database"
       },
       {
-        "at": 130.7,
+        "at": 134.1,
         "title": "The real mistake"
       }
     ]
