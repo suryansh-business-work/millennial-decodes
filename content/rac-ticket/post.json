@@ -94,5 +94,46 @@
       "question": "Who gets a free berth first, RAC or the waiting list?",
       "answer": "RAC. Passengers with an RAC ticket come before those on the waiting list."
     }
-  ]
+  ],
+  "hindi": {
+    "posterAtSeconds": 1.3,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Half a hammock"
+      },
+      {
+        "at": 8.3,
+        "title": "What RAC means"
+      },
+      {
+        "at": 20.6,
+        "title": "One line, everybody hops"
+      },
+      {
+        "at": 33.7,
+        "title": "From seven to four"
+      },
+      {
+        "at": 37.4,
+        "title": "Chart time"
+      },
+      {
+        "at": 50.3,
+        "title": "The second chart"
+      },
+      {
+        "at": 58,
+        "title": "Who is really here?"
+      },
+      {
+        "at": 68.7,
+        "title": "A whole bed"
+      },
+      {
+        "at": 74.1,
+        "title": "Your highest RAC"
+      }
+    ]
+  }
 }

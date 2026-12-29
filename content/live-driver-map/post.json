@@ -91,5 +91,42 @@
       "question": "Do I need Redis for this?",
       "answer": "No. You need something fast that keeps data in memory and can expire entries. Redis is a common choice. For a small number of drivers, a normal database with a geo index is often enough."
     }
-  ]
+  ],
+  "hindi": {
+    "posterAtSeconds": 3.3,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "One bee, ten on the map"
+      },
+      {
+        "at": 8,
+        "title": "Why counting is too slow"
+      },
+      {
+        "at": 17.9,
+        "title": "Cells and counters"
+      },
+      {
+        "at": 29.9,
+        "title": "Bug one: standing still"
+      },
+      {
+        "at": 41.8,
+        "title": "Bug two: the ghost bee"
+      },
+      {
+        "at": 55.8,
+        "title": "Why six sides"
+      },
+      {
+        "at": 63,
+        "title": "Finding a ride"
+      },
+      {
+        "at": 70.5,
+        "title": "Counted once"
+      }
+    ]
+  }
 }

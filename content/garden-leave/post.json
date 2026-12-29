@@ -90,5 +90,42 @@
       "question": "Is garden leave the same as being fired?",
       "answer": "No. It says how you spend your notice period. It can follow a layoff, and it can follow your own resignation."
     }
-  ]
+  ],
+  "hindi": {
+    "posterAtSeconds": 2.6,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "Full pay, no work"
+      },
+      {
+        "at": 9.9,
+        "title": "The badge says no"
+      },
+      {
+        "at": 18.8,
+        "title": "Salary on, access off"
+      },
+      {
+        "at": 26.1,
+        "title": "Reason one: data"
+      },
+      {
+        "at": 37.5,
+        "title": "Reason two: the rival"
+      },
+      {
+        "at": 48.1,
+        "title": "How long does it last?"
+      },
+      {
+        "at": 65.1,
+        "title": "What Basil does first"
+      },
+      {
+        "at": 75.9,
+        "title": "Eight weeks later"
+      }
+    ]
+  }
 }

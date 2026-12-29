@@ -90,5 +90,42 @@
       "question": "Did the story with the wedding really happen?",
       "answer": "No, we made it up to explain the idea. Goal drift itself has been measured in studies."
     }
-  ]
+  ],
+  "hindi": {
+    "posterAtSeconds": 4.6,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "A wedding and no bridge"
+      },
+      {
+        "at": 9.4,
+        "title": "What an AI agent does"
+      },
+      {
+        "at": 19.8,
+        "title": "Fifteen reasonable steps"
+      },
+      {
+        "at": 34.6,
+        "title": "Goal drift"
+      },
+      {
+        "at": 45.6,
+        "title": "Three guards"
+      },
+      {
+        "at": 56.4,
+        "title": "Round two"
+      },
+      {
+        "at": 65.3,
+        "title": "What guards can't do"
+      },
+      {
+        "at": 71.1,
+        "title": "The first to cross the bridge"
+      }
+    ]
+  }
 }

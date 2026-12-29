@@ -91,5 +91,46 @@
       "question": "Does the trick work with two bad bottles?",
       "answer": "No. The two patterns lie on top of each other and point to a wrong bottle. For that case you need more testers and a different plan."
     }
-  ]
+  ],
+  "hindi": {
+    "posterAtSeconds": 1.4,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "One in a thousand"
+      },
+      {
+        "at": 9.7,
+        "title": "Fern's groups"
+      },
+      {
+        "at": 18.1,
+        "title": "Numbers in zeros and ones"
+      },
+      {
+        "at": 29.1,
+        "title": "One frog, one digit"
+      },
+      {
+        "at": 34.2,
+        "title": "Bottle 700"
+      },
+      {
+        "at": 41.1,
+        "title": "All night long"
+      },
+      {
+        "at": 45,
+        "title": "Read the frogs"
+      },
+      {
+        "at": 59.3,
+        "title": "Why ten are enough"
+      },
+      {
+        "at": 73.2,
+        "title": "The catch"
+      }
+    ]
+  }
 }

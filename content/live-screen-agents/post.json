@@ -1,0 +1,140 @@
+{
+  "videoFolder": "2027-01-04 - Video 8 - Submarine Bridge (Computer Use AI)",
+  "title": "Photo, think, click, repeat: how AI uses your computer, and why it now watches live",
+  "slug": "how-ai-uses-your-computer-live",
+  "language": "en",
+  "videoLanguage": "en",
+  "excerpt": "Two agents race for a ferry ticket. One takes a photo before every click, the other watches the screen like a video. Why that changes the speed, what it costs, and why the best agent stops at the red lever.",
+  "category": "AI",
+  "tags": [
+    "AI Agents",
+    "Computer Use",
+    "Streaming",
+    "Prompt Injection",
+    "Automation"
+  ],
+  "featured": false,
+  "takeaways": [
+    "The old way is a loop: screenshot, answer, click, new screenshot. Every step is a round trip.",
+    "Between two screenshots the agent is blind, so it misses short messages.",
+    "With live video it keeps watching while it acts. That makes it faster, not automatically more accurate.",
+    "A good agent asks a person before it pays, sends or deletes.",
+    "Live costs by the minute, even when nothing happens."
+  ],
+  "social": {},
+  "videoTitle": "Every click used to cost one photo",
+  "videoDescription": "Ping the crab books a ferry ticket with screenshots, Captain Coral watches the screen live. A race about round trips, audio tokens and one red lever.",
+  "posterAtSeconds": 1.2,
+  "chapters": [
+    {
+      "at": 0,
+      "title": "The race"
+    },
+    {
+      "at": 9,
+      "title": "The screenshot loop"
+    },
+    {
+      "at": 23,
+      "title": "Four round trips"
+    },
+    {
+      "at": 31.4,
+      "title": "The live window"
+    },
+    {
+      "at": 42.5,
+      "title": "Audio tokens"
+    },
+    {
+      "at": 52.4,
+      "title": "Are you sure?"
+    },
+    {
+      "at": 60.6,
+      "title": "Who holds the wheel"
+    },
+    {
+      "at": 68.4,
+      "title": "Why a ferry?"
+    },
+    {
+      "at": 75.6,
+      "title": "Your boring task"
+    }
+  ],
+  "seo": {
+    "title": "How AI uses your computer: screenshots or live video",
+    "description": "Computer use explained with a race: the screenshot loop, live video, audio tokens, and why a good AI agent asks before it pays.",
+    "keywords": [
+      "computer use ai",
+      "ai agent screenshot loop",
+      "live video ai agent",
+      "audio tokens",
+      "prompt injection"
+    ]
+  },
+  "faq": [
+    {
+      "question": "What is computer use in AI?",
+      "answer": "An AI model looks at the screen and says where to click or what to type. A small program on the computer carries it out. That way it can use programs that were made only for people."
+    },
+    {
+      "question": "What is the screenshot loop?",
+      "answer": "The agent takes a picture of the screen, the model decides on the next action, the action is carried out, and a new picture is taken. It repeats until the task is done."
+    },
+    {
+      "question": "Why is live video faster than screenshots?",
+      "answer": "The agent does not have to stop and ask for a new picture after every action. It keeps seeing the screen while it acts."
+    },
+    {
+      "question": "What are audio tokens?",
+      "answer": "Small pieces of sound that go directly into the model. Your speech is not turned into text first, which saves time and keeps the tone of voice."
+    },
+    {
+      "question": "Is it safe to let an AI use my computer?",
+      "answer": "Only with care. It can click wrong, and texts on web pages can mislead it. Close what it does not need to see, and let it ask before it pays, sends or deletes."
+    }
+  ],
+  "hindi": {
+    "posterAtSeconds": 1.2,
+    "chapters": [
+      {
+        "at": 0,
+        "title": "The race"
+      },
+      {
+        "at": 7.5,
+        "title": "The screenshot loop"
+      },
+      {
+        "at": 23,
+        "title": "Four round trips"
+      },
+      {
+        "at": 33,
+        "title": "The live window"
+      },
+      {
+        "at": 43.2,
+        "title": "Audio tokens"
+      },
+      {
+        "at": 53,
+        "title": "Are you sure?"
+      },
+      {
+        "at": 61.5,
+        "title": "Who holds the wheel"
+      },
+      {
+        "at": 70,
+        "title": "Why a ferry?"
+      },
+      {
+        "at": 79,
+        "title": "Your boring task"
+      }
+    ]
+  }
+}

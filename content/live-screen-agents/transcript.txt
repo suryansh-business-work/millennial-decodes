@@ -1,0 +1,17 @@
+Every click used to cost one photo. Now the AI just watches the screen, live. So let's race. The job: one ferry ticket.
+
+Ping goes first, the old way. He sends a screenshot to the AI model. It answers: click here. Ping clicks. The screen changes. So he needs a new photo. Photo, think, click, repeat. That's the screenshot loop.
+
+Time, seat, name, pay. Four clicks, four round trips. And between photos, Ping is blind. A popup flashes by? He misses it.
+
+Now Captain Coral opens the big window. Her screen reaches the model as live video. She clicks, and never stops watching. Popup? Seen it. Closed. Next!
+
+You can even talk to her. Your voice isn't typed out first. It goes in as audio tokens, tiny pieces of sound. One step less, so she reacts faster.
+
+Then comes the red lever. Payment. And she stops. Are you sure? A good agent asks before it pays, sends or deletes.
+
+And if Ping grabs the wheel, every arm lets go. One catch: live video eats more data, and it can still click wrong.
+
+Anyway, Coral won. Ticket booked. One question, Captain. We live in a submarine. Why did we book a ferry?
+
+What boring task would you hand over first? Follow for more system design, made simple.
